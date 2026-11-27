@@ -1,0 +1,135 @@
+; Calendar arithmetic in a separate code segment.
+DATASEG SEGMENT PARA PUBLIC 'DATA'
+    EXTRN YEAR:WORD,MONTH:WORD,DAYS:WORD
+    EXTRN MONTHLEN:BYTE
+DATASEG ENDS
+
+CALCSEG SEGMENT PARA PUBLIC 'CODE'
+    ASSUME CS:CALCSEG,DS:DATASEG
+    PUBLIC GET_DAYS,FIRST_DAY,MONTH_DAYS,IS_LEAP
+    PUBLIC GET_DAYS_RET,FIRST_DAY_RET,MONTH_DAYS_RET
+    PUBLIC LOCAL_CALL,LOCAL_RETURN
+; Data-segment parameters and result; DS must already address DATASEG.
+GET_DAYS PROC FAR
+    PUSH AX
+    PUSH BX
+    MOV AX,YEAR
+    MOV BX,MONTH
+LOCAL_CALL:
+    CALL MONTH_DAYS
+LOCAL_RETURN:
+    MOV DAYS,AX
+    POP BX
+    POP AX
+GET_DAYS_RET:
+    RET
+GET_DAYS ENDP
+
+; Stack parameters: caller pushes month, then year.
+; After PUSH BP: [BP+2] return IP, [BP+4] return CS,
+; [BP+6] year, [BP+8] month. Return weekday in AX (Sunday=0).
+FIRST_DAY PROC FAR
+    PUSH BP
+    MOV BP,SP
+    PUSH BX
+    PUSH CX
+    PUSH DX
+    PUSH SI
+    PUSH DI
+    MOV SI,1900
+    MOV DI,1
+YEAR_LOOP:
+    CMP SI,[BP+6]
+    JAE YEARS_DONE
+    MOV AX,SI
+    CALL IS_LEAP
+    ADD DI,AX
+    INC DI
+    CMP DI,7
+    JB YEAR_REDUCED
+    SUB DI,7
+YEAR_REDUCED:
+    INC SI
+    JMP SHORT YEAR_LOOP
+YEARS_DONE:
+    MOV BX,1
+MONTH_LOOP:
+    CMP BX,[BP+8]
+    JAE MONTHS_DONE
+    MOV AX,[BP+6]
+    CALL MONTH_DAYS
+    ADD AX,DI
+    XOR DX,DX
+    MOV CX,7
+    DIV CX
+    MOV DI,DX
+    INC BX
+    JMP SHORT MONTH_LOOP
+MONTHS_DONE:
+    MOV AX,DI
+    POP DI
+    POP SI
+    POP DX
+    POP CX
+    POP BX
+    POP BP
+FIRST_DAY_RET:
+    RET 4
+FIRST_DAY ENDP
+
+; Register parameters AX=year, BX=month (1..12); result AX=days.
+MONTH_DAYS PROC NEAR
+    PUSH BX
+    PUSH DX
+    MOV DX,AX
+    DEC BX
+    XOR AX,AX
+    MOV AL,MONTHLEN[BX]
+    CMP BX,1
+    JNE MD_DONE
+    MOV AX,DX
+    CALL IS_LEAP
+    ADD AX,28
+MD_DONE:
+    POP DX
+    POP BX
+MONTH_DAYS_RET:
+    RET
+MONTH_DAYS ENDP
+
+; AX year -> AX 0/1. Gregorian rule, including century years.
+IS_LEAP PROC NEAR
+    PUSH BX
+    PUSH CX
+    PUSH DX
+    MOV CX,AX
+    XOR DX,DX
+    MOV BX,400
+    DIV BX
+    OR DX,DX
+    JZ LEAP_YES
+    MOV AX,CX
+    XOR DX,DX
+    MOV BX,100
+    DIV BX
+    OR DX,DX
+    JZ LEAP_NO
+    MOV AX,CX
+    XOR DX,DX
+    MOV BX,4
+    DIV BX
+    OR DX,DX
+    JNZ LEAP_NO
+LEAP_YES:
+    MOV AX,1
+    JMP SHORT LEAP_DONE
+LEAP_NO:
+    XOR AX,AX
+LEAP_DONE:
+    POP DX
+    POP CX
+    POP BX
+    RET
+IS_LEAP ENDP
+CALCSEG ENDS
+END

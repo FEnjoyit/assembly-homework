@@ -1,0 +1,198 @@
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-1
+
+
+				; Main module. MAINSEG is combined with H7INPUT
+				/H7OUT by LINK. 
+				INCLUDE H7MAC.INC 
+			     C	; Common macros: expanded by MASM, not linked a
+				s procedures. 
+			     C	EXIT_DOS MACRO status 
+			     C	    MOV AX,4C00H+status 
+			     C	    INT 21H 
+			     C	ENDM 
+			     C	 
+			     C	READ_LINE MACRO buffer 
+			     C	    MOV BYTE PTR buffer[1],0 
+			     C	    LEA DX,buffer 
+			     C	    MOV AH,0AH 
+			     C	    INT 21H 
+			     C	ENDM 
+			     C	 
+			     C	; Preserve the caller's CX/DX; every expansion 
+				gets unique branch labels. 
+			     C	PAD_SPACES MACRO amount 
+			     C	    LOCAL PAD_LOOP,PAD_DONE 
+			     C	    PUSH CX 
+			     C	    PUSH DX 
+			     C	    MOV CX,amount 
+			     C	    JCXZ PAD_DONE 
+			     C	PAD_LOOP: 
+			     C	    MOV DL,' ' 
+			     C	    CALL PRINT_CHAR 
+			     C	    LOOP PAD_LOOP 
+			     C	PAD_DONE: 
+			     C	    POP DX 
+			     C	    POP CX 
+			     C	ENDM 
+				 
+ 0000				STACKSEG SEGMENT PARA STACK 'STACK' 
+ 0000  0100[			    DW 256 DUP (?) 
+	   ????			
+			 ]	
+				
+ 0200				STACKSEG ENDS 
+ 0000				DATASEG SEGMENT PARA PUBLIC 'DATA' 
+				    EXTRN YEAR:WORD,MONTH:WORD,WEEKDAY:WORD 
+				    EXTRN YPROMPT:BYTE,MPROMPT:BYTE,BADMSG:BYTE
+				 
+ 0000				DATASEG ENDS 
+				 
+ 0000				CALCSEG SEGMENT PARA PUBLIC 'CODE' 
+				    EXTRN GET_DAYS:FAR,FIRST_DAY:FAR 
+ 0000				CALCSEG ENDS 
+ 0000				MAINSEG SEGMENT PARA PUBLIC 'CODE' 
+				    ASSUME CS:MAINSEG,DS:DATASEG,SS:STACKSEG 
+				    EXTRN READ_NUM:NEAR,PRINT_STR:NEAR,PRINT_CA
+				L:NEAR 
+				    PUBLIC START,DATA_CALL,DATA_RETURN,STACK_CA
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-2
+
+
+				LL,STACK_RETURN 
+				    PUBLIC NEAR_CALL,NEAR_RETURN 
+ 0000				START: 
+ 0000  B8 ---- R		    MOV AX,DATASEG 
+ 0003  8E D8			    MOV DS,AX 
+ 0005				YEAR_AGAIN: 
+ 0005  8D 16 0000 E		    LEA DX,YPROMPT 
+ 0009  B9 0004			    MOV CX,4 
+ 000C  E8 0000 E		    CALL READ_NUM 
+ 000F  72 0F			    JC YEAR_BAD 
+ 0011  3D 076C			    CMP AX,1900 
+ 0014  72 0A			    JB YEAR_BAD 
+ 0016  3D 0833			    CMP AX,2099 
+ 0019  77 05			    JA YEAR_BAD 
+ 001B  A3 0000 E		    MOV YEAR,AX 
+ 001E  EB 09			    JMP SHORT MONTH_AGAIN 
+ 0020				YEAR_BAD: 
+ 0020  8D 16 0000 E		    LEA DX,BADMSG 
+ 0024  E8 0000 E		    CALL PRINT_STR 
+ 0027  EB DC			    JMP YEAR_AGAIN 
+ 0029				MONTH_AGAIN: 
+ 0029  8D 16 0000 E		    LEA DX,MPROMPT 
+ 002D  B9 0002			    MOV CX,2 
+ 0030  E8 0000 E		    CALL READ_NUM 
+ 0033  72 0F			    JC MONTH_BAD 
+ 0035  3D 0001			    CMP AX,1 
+ 0038  72 0A			    JB MONTH_BAD 
+ 003A  3D 000C			    CMP AX,12 
+ 003D  77 05			    JA MONTH_BAD 
+ 003F  A3 0000 E		    MOV MONTH,AX 
+ 0042  EB 09			    JMP SHORT CALCULATE 
+ 0044				MONTH_BAD: 
+ 0044  8D 16 0000 E		    LEA DX,BADMSG 
+ 0048  E8 0000 E		    CALL PRINT_STR 
+ 004B  EB DC			    JMP MONTH_AGAIN 
+ 004D				CALCULATE: 
+ 004D				DATA_CALL: 
+ 004D  9A 0000 ---- E		    CALL FAR PTR GET_DAYS 
+ 0052				DATA_RETURN: 
+ 0052  A1 0000 E		    MOV AX,MONTH 
+ 0055  50			    PUSH AX 
+ 0056  A1 0000 E		    MOV AX,YEAR 
+ 0059  50			    PUSH AX 
+ 005A				STACK_CALL: 
+ 005A  9A 0000 ---- E		    CALL FAR PTR FIRST_DAY 
+ 005F				STACK_RETURN: 
+ 005F  A3 0000 E		    MOV WEEKDAY,AX 
+ 0062				NEAR_CALL: 
+ 0062  E8 0000 E		    CALL PRINT_CAL 
+ 0065				NEAR_RETURN: 
+				    EXIT_DOS 0 
+ 0065  B8 4C00               1	    MOV AX,4C00H+0 
+ 0068  CD 21                 1	    INT 21H 
+				 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-3
+
+
+ 006A				MAINSEG ENDS 
+				END START 
+
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Symbols-1
+
+
+Macros:
+
+		N a m e			Lines
+
+EXIT_DOS . . . . . . . . . . . .  	   2
+PAD_SPACES . . . . . . . . . . .  	  11
+READ_LINE  . . . . . . . . . . .  	   4
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+CALCSEG  . . . . . . . . . . . .  	0000	PARA	PUBLIC	'CODE'
+DATASEG  . . . . . . . . . . . .  	0000	PARA	PUBLIC	'DATA'
+MAINSEG  . . . . . . . . . . . .  	006A	PARA	PUBLIC	'CODE'
+STACKSEG . . . . . . . . . . . .  	0200	PARA	STACK	'STACK'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+BADMSG . . . . . . . . . . . . .  	V BYTE	0000	DATASEG	External
+
+CALCULATE  . . . . . . . . . . .  	L NEAR	004D	MAINSEG
+
+DATA_CALL  . . . . . . . . . . .  	L NEAR	004D	MAINSEG	Global
+DATA_RETURN  . . . . . . . . . .  	L NEAR	0052	MAINSEG	Global
+
+FIRST_DAY  . . . . . . . . . . .  	L FAR 	0000	CALCSEG	External
+
+GET_DAYS . . . . . . . . . . . .  	L FAR 	0000	CALCSEG	External
+
+MONTH  . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+MONTH_AGAIN  . . . . . . . . . .  	L NEAR	0029	MAINSEG
+MONTH_BAD  . . . . . . . . . . .  	L NEAR	0044	MAINSEG
+MPROMPT  . . . . . . . . . . . .  	V BYTE	0000	DATASEG	External
+
+NEAR_CALL  . . . . . . . . . . .  	L NEAR	0062	MAINSEG	Global
+NEAR_RETURN  . . . . . . . . . .  	L NEAR	0065	MAINSEG	Global
+
+PRINT_CAL  . . . . . . . . . . .  	L NEAR	0000	MAINSEG	External
+PRINT_STR  . . . . . . . . . . .  	L NEAR	0000	MAINSEG	External
+
+READ_NUM . . . . . . . . . . . .  	L NEAR	0000	MAINSEG	External
+
+STACK_CALL . . . . . . . . . . .  	L NEAR	005A	MAINSEG	Global
+STACK_RETURN . . . . . . . . . .  	L NEAR	005F	MAINSEG	Global
+START  . . . . . . . . . . . . .  	L NEAR	0000	MAINSEG	Global
+
+WEEKDAY  . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+
+YEAR . . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+YEAR_AGAIN . . . . . . . . . . .  	L NEAR	0005	MAINSEG
+YEAR_BAD . . . . . . . . . . . .  	L NEAR	0020	MAINSEG
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Symbols-2
+
+
+YPROMPT  . . . . . . . . . . . .  	V BYTE	0000	DATASEG	External
+
+@FILENAME  . . . . . . . . . . .  	TEXT  H7MAIN		
+
+
+     98 Source  Lines
+    101 Total   Lines
+     35 Symbols
+
+  51030 + 422474 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

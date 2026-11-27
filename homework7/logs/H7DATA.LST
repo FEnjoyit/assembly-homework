@@ -1,0 +1,140 @@
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-1
+
+
+				; Shared data module; definitions exist only he
+				re. 
+ 0000				DATASEG SEGMENT PARA PUBLIC 'DATA' 
+				    PUBLIC YEAR,MONTH,DAYS,WEEKDAY,YPROMPT,MPRO
+				MPT,BADMSG 
+				    PUBLIC HEADER,INPUTBUF,MONTHLEN,NAMES 
+ 0000  0000			    YEAR DW 0 
+ 0002  0000			    MONTH DW 0 
+ 0004  0000			    DAYS DW 0 
+ 0006  0000			    WEEKDAY DW 0 
+ 0008  50 6C 65 61 73 65 20	    YPROMPT DB 'Please input year (1900-2099): 
+				$' 
+       69 6E 70 75 74 20 79	
+       65 61 72 20 28 31 39	
+       30 30 2D 32 30 39 39	
+       29 3A 20 24		
+ 0028  50 6C 65 61 73 65 20	    MPROMPT DB 'Please input month (1-12): $' 
+       69 6E 70 75 74 20 6D	
+       6F 6E 74 68 20 28 31	
+       2D 31 32 29 3A 20 24	
+ 0044  49 6E 76 61 6C 69 64	    BADMSG DB 'Invalid input. Please try again.
+				',13,10,'$' 
+       20 69 6E 70 75 74 2E	
+       20 50 6C 65 61 73 65	
+       20 74 72 79 20 61 67	
+       61 69 6E 2E 0D 0A 24	
+ 0067  53 75 20 4D 6F 20 54	    HEADER DB 'Su Mo Tu We Th Fr Sa',13,10,'$' 
+       75 20 57 65 20 54 68	
+       20 46 72 20 53 61 0D	
+       0A 24			
+ 007E  50 00			    INPUTBUF DB 80,0,80 DUP (0) 
+       0050[			
+	   00			
+			 ]	
+				
+ 00D0  1F 1C 1F 1E 1F 1E 1F	    MONTHLEN DB 31,28,31,30,31,30,31,31,30,31,3
+				0,31 
+       1F 1E 1F 1E 1F		
+ 00DC  00F4 R 00FC R 0105 R	    NAMES DW OFFSET JAN,OFFSET FEB,OFFSET MAR,O
+				FFSET APR 
+       010B R			
+ 00E4  0111 R 0115 R 011A R	          DW OFFSET MAY,OFFSET JUN,OFFSET JUL,O
+				FFSET AUG 
+       011F R			
+ 00EC  0126 R 0130 R 0138 R	          DW OFFSET SEP,OFFSET OCT,OFFSET NOV,O
+				FFSET DECEM 
+       0141 R			
+ 00F4  4A 61 6E 75 61 72 79	    JAN DB 'January$' 
+       24			
+ 00FC  46 65 62 72 75 61 72	    FEB DB 'February$' 
+       79 24			
+ 0105  4D 61 72 63 68 24	    MAR DB 'March$' 
+ 010B  41 70 72 69 6C 24	    APR DB 'April$' 
+ 0111  4D 61 79 24		    MAY DB 'May$' 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-2
+
+
+ 0115  4A 75 6E 65 24		    JUN DB 'June$' 
+ 011A  4A 75 6C 79 24		    JUL DB 'July$' 
+ 011F  41 75 67 75 73 74 24	    AUG DB 'August$' 
+ 0126  53 65 70 74 65 6D 62	    SEP DB 'September$' 
+       65 72 24			
+ 0130  4F 63 74 6F 62 65 72	    OCT DB 'October$' 
+       24			
+ 0138  4E 6F 76 65 6D 62 65	    NOV DB 'November$' 
+       72 24			
+ 0141  44 65 63 65 6D 62 65	    DECEM DB 'December$' 
+       72 24			
+ 014A				DATASEG ENDS 
+				END 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Symbols-1
+
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+DATASEG  . . . . . . . . . . . .  	014A	PARA	PUBLIC	'DATA'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+APR  . . . . . . . . . . . . . .  	L BYTE	010B	DATASEG
+AUG  . . . . . . . . . . . . . .  	L BYTE	011F	DATASEG
+
+BADMSG . . . . . . . . . . . . .  	L BYTE	0044	DATASEG	Global
+
+DAYS . . . . . . . . . . . . . .  	L WORD	0004	DATASEG	Global
+DECEM  . . . . . . . . . . . . .  	L BYTE	0141	DATASEG
+
+FEB  . . . . . . . . . . . . . .  	L BYTE	00FC	DATASEG
+
+HEADER . . . . . . . . . . . . .  	L BYTE	0067	DATASEG	Global
+
+INPUTBUF . . . . . . . . . . . .  	L BYTE	007E	DATASEG	Global
+
+JAN  . . . . . . . . . . . . . .  	L BYTE	00F4	DATASEG
+JUL  . . . . . . . . . . . . . .  	L BYTE	011A	DATASEG
+JUN  . . . . . . . . . . . . . .  	L BYTE	0115	DATASEG
+
+MAR  . . . . . . . . . . . . . .  	L BYTE	0105	DATASEG
+MAY  . . . . . . . . . . . . . .  	L BYTE	0111	DATASEG
+MONTH  . . . . . . . . . . . . .  	L WORD	0002	DATASEG	Global
+MONTHLEN . . . . . . . . . . . .  	L BYTE	00D0	DATASEG	Global
+MPROMPT  . . . . . . . . . . . .  	L BYTE	0028	DATASEG	Global
+
+NAMES  . . . . . . . . . . . . .  	L WORD	00DC	DATASEG	Global
+NOV  . . . . . . . . . . . . . .  	L BYTE	0138	DATASEG
+
+OCT  . . . . . . . . . . . . . .  	L BYTE	0130	DATASEG
+
+SEP  . . . . . . . . . . . . . .  	L BYTE	0126	DATASEG
+
+WEEKDAY  . . . . . . . . . . . .  	L WORD	0006	DATASEG	Global
+
+YEAR . . . . . . . . . . . . . .  	L WORD	0000	DATASEG	Global
+YPROMPT  . . . . . . . . . . . .  	L BYTE	0008	DATASEG	Global
+
+@FILENAME  . . . . . . . . . . .  	TEXT  H7DATA		
+
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Symbols-2
+
+
+
+     31 Source  Lines
+     31 Total   Lines
+     27 Symbols
+
+  51150 + 438738 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

@@ -1,0 +1,32 @@
+tm 1
+t
+t
+e ds:0 ea 07 0b 00
+r bx
+1234
+r cx
+5678
+r si
+1357
+r di
+2468
+r bp
+369c
+r ip
+4d
+t
+g 9
+u cs:ip l3
+r
+d ss:sp lc
+t
+r
+d ss:sp lc
+g 79
+r
+d ss:sp lc
+t
+r
+d ss:sp lc
+g
+q

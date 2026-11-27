@@ -1,0 +1,278 @@
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-1
+
+
+				; Calendar formatting and character output, lin
+				ked into MAINSEG. 
+				INCLUDE H7MAC.INC 
+			     C	; Common macros: expanded by MASM, not linked a
+				s procedures. 
+			     C	EXIT_DOS MACRO status 
+			     C	    MOV AX,4C00H+status 
+			     C	    INT 21H 
+			     C	ENDM 
+			     C	 
+			     C	READ_LINE MACRO buffer 
+			     C	    MOV BYTE PTR buffer[1],0 
+			     C	    LEA DX,buffer 
+			     C	    MOV AH,0AH 
+			     C	    INT 21H 
+			     C	ENDM 
+			     C	 
+			     C	; Preserve the caller's CX/DX; every expansion 
+				gets unique branch labels. 
+			     C	PAD_SPACES MACRO amount 
+			     C	    LOCAL PAD_LOOP,PAD_DONE 
+			     C	    PUSH CX 
+			     C	    PUSH DX 
+			     C	    MOV CX,amount 
+			     C	    JCXZ PAD_DONE 
+			     C	PAD_LOOP: 
+			     C	    MOV DL,' ' 
+			     C	    CALL PRINT_CHAR 
+			     C	    LOOP PAD_LOOP 
+			     C	PAD_DONE: 
+			     C	    POP DX 
+			     C	    POP CX 
+			     C	ENDM 
+				 
+ 0000				DATASEG SEGMENT PARA PUBLIC 'DATA' 
+				    EXTRN YEAR:WORD,MONTH:WORD,DAYS:WORD,WEEKDA
+				Y:WORD 
+				    EXTRN NAMES:WORD,HEADER:BYTE 
+ 0000				DATASEG ENDS 
+				 
+ 0000				MAINSEG SEGMENT PARA PUBLIC 'CODE' 
+				    ASSUME CS:MAINSEG,DS:DATASEG 
+				    PUBLIC PRINT_CAL,PRINT_DEC,PRINT_CHAR,PRINT
+				_STR,NEWLINE 
+				    PUBLIC PRINT_CAL_RET,PRINT_CHAR_RET,MACRO_S
+				TART,MACRO_END 
+				; Reads YEAR, MONTH, DAYS, WEEKDAY from the dat
+				a segment. 
+ 0000				PRINT_CAL PROC NEAR 
+ 0000  50			    PUSH AX 
+ 0001  53			    PUSH BX 
+ 0002  51			    PUSH CX 
+ 0003  52			    PUSH DX 
+ 0004  56			    PUSH SI 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-2
+
+
+ 0005  E8 00BD R		    CALL NEWLINE 
+ 0008  A1 0000 E		    MOV AX,YEAR 
+ 000B  E8 008E R		    CALL PRINT_DEC 
+ 000E				MACRO_START: 
+				    PAD_SPACES 2 
+ 000E  51                    1	    PUSH CX 
+ 000F  52                    1	    PUSH DX 
+ 0010  B9 0002               1	    MOV CX,2 
+ 0013  E3 07                 1	    JCXZ ??0001 
+ 0015                        1	??0000: 
+ 0015  B2 20                 1	    MOV DL,' ' 
+ 0017  E8 00AF R             1	    CALL PRINT_CHAR 
+ 001A  E2 F9                 1	    LOOP ??0000 
+ 001C                        1	??0001: 
+ 001C  5A                    1	    POP DX 
+ 001D  59                    1	    POP CX 
+ 001E				MACRO_END: 
+ 001E  8B 1E 0000 E		    MOV BX,MONTH 
+ 0022  4B			    DEC BX 
+ 0023  D1 E3			    SHL BX,1 
+ 0025  8B 97 0000 E		    MOV DX,NAMES[BX] 
+ 0029  E8 00B6 R		    CALL PRINT_STR 
+ 002C  E8 00BD R		    CALL NEWLINE 
+ 002F  8D 16 0000 E		    LEA DX,HEADER 
+ 0033  E8 00B6 R		    CALL PRINT_STR 
+ 0036  8B 0E 0000 E		    MOV CX,WEEKDAY 
+ 003A  E3 12			    JCXZ DATES_BEGIN 
+ 003C				LEADING_BLANK: 
+				    PAD_SPACES 3 
+ 003C  51                    1	    PUSH CX 
+ 003D  52                    1	    PUSH DX 
+ 003E  B9 0003               1	    MOV CX,3 
+ 0041  E3 07                 1	    JCXZ ??0003 
+ 0043                        1	??0002: 
+ 0043  B2 20                 1	    MOV DL,' ' 
+ 0045  E8 00AF R             1	    CALL PRINT_CHAR 
+ 0048  E2 F9                 1	    LOOP ??0002 
+ 004A                        1	??0003: 
+ 004A  5A                    1	    POP DX 
+ 004B  59                    1	    POP CX 
+ 004C  E2 EE			    LOOP LEADING_BLANK 
+ 004E				DATES_BEGIN: 
+ 004E  BE 0001			    MOV SI,1 
+ 0051  8B 1E 0000 E		    MOV BX,WEEKDAY 
+ 0055				DATE_LOOP: 
+ 0055  83 FE 0A			    CMP SI,10 
+ 0058  73 05			    JAE TWO_DIGITS 
+ 005A  B2 20			    MOV DL,' ' 
+ 005C  E8 00AF R		    CALL PRINT_CHAR 
+ 005F				TWO_DIGITS: 
+ 005F  8B C6			    MOV AX,SI 
+ 0061  E8 008E R		    CALL PRINT_DEC 
+ 0064  43			    INC BX 
+ 0065  83 FB 07			    CMP BX,7 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-3
+
+
+ 0068  74 0D			    JE WEEK_END 
+ 006A  3B 36 0000 E		    CMP SI,DAYS 
+ 006E  74 0E			    JE LAST_LINE 
+ 0070  B2 20			    MOV DL,' ' 
+ 0072  E8 00AF R		    CALL PRINT_CHAR 
+ 0075  EB 0A			    JMP SHORT NEXT_DATE 
+ 0077				WEEK_END: 
+ 0077  E8 00BD R		    CALL NEWLINE 
+ 007A  33 DB			    XOR BX,BX 
+ 007C  EB 03			    JMP SHORT NEXT_DATE 
+ 007E				LAST_LINE: 
+ 007E  E8 00BD R		    CALL NEWLINE 
+ 0081				NEXT_DATE: 
+ 0081  46			    INC SI 
+ 0082  3B 36 0000 E		    CMP SI,DAYS 
+ 0086  76 CD			    JBE DATE_LOOP 
+ 0088  5E			    POP SI 
+ 0089  5A			    POP DX 
+ 008A  59			    POP CX 
+ 008B  5B			    POP BX 
+ 008C  58			    POP AX 
+ 008D				PRINT_CAL_RET: 
+ 008D  C3			    RET 
+ 008E				PRINT_CAL ENDP 
+				 
+				; Register parameter AX, all general registers 
+				preserved. 
+ 008E				PRINT_DEC PROC NEAR 
+ 008E  50			    PUSH AX 
+ 008F  53			    PUSH BX 
+ 0090  51			    PUSH CX 
+ 0091  52			    PUSH DX 
+ 0092  BB 000A			    MOV BX,10 
+ 0095  33 C9			    XOR CX,CX 
+ 0097				DEC_DIVIDE: 
+ 0097  33 D2			    XOR DX,DX 
+ 0099  F7 F3			    DIV BX 
+ 009B  52			    PUSH DX 
+ 009C  41			    INC CX 
+ 009D  0B C0			    OR AX,AX 
+ 009F  75 F6			    JNZ DEC_DIVIDE 
+ 00A1				DEC_WRITE: 
+ 00A1  5A			    POP DX 
+ 00A2  80 C2 30			    ADD DL,'0' 
+ 00A5  E8 00AF R		    CALL PRINT_CHAR 
+ 00A8  E2 F7			    LOOP DEC_WRITE 
+ 00AA  5A			    POP DX 
+ 00AB  59			    POP CX 
+ 00AC  5B			    POP BX 
+ 00AD  58			    POP AX 
+ 00AE  C3			    RET 
+ 00AF				PRINT_DEC ENDP 
+ 00AF				PRINT_CHAR PROC NEAR 
+ 00AF  50			    PUSH AX 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-4
+
+
+ 00B0  B4 02			    MOV AH,02H 
+ 00B2  CD 21			    INT 21H 
+ 00B4  58			    POP AX 
+ 00B5				PRINT_CHAR_RET: 
+ 00B5  C3			    RET 
+ 00B6				PRINT_CHAR ENDP 
+ 00B6				PRINT_STR PROC NEAR 
+ 00B6  50			    PUSH AX 
+ 00B7  B4 09			    MOV AH,09H 
+ 00B9  CD 21			    INT 21H 
+ 00BB  58			    POP AX 
+ 00BC  C3			    RET 
+ 00BD				PRINT_STR ENDP 
+ 00BD				NEWLINE PROC NEAR 
+ 00BD  52			    PUSH DX 
+ 00BE  B2 0D			    MOV DL,13 
+ 00C0  E8 00AF R		    CALL PRINT_CHAR 
+ 00C3  B2 0A			    MOV DL,10 
+ 00C5  E8 00AF R		    CALL PRINT_CHAR 
+ 00C8  5A			    POP DX 
+ 00C9  C3			    RET 
+ 00CA				NEWLINE ENDP 
+ 00CA				MAINSEG ENDS 
+				END 
+
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Symbols-1
+
+
+Macros:
+
+		N a m e			Lines
+
+EXIT_DOS . . . . . . . . . . . .  	   2
+PAD_SPACES . . . . . . . . . . .  	  11
+READ_LINE  . . . . . . . . . . .  	   4
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+DATASEG  . . . . . . . . . . . .  	0000	PARA	PUBLIC	'DATA'
+MAINSEG  . . . . . . . . . . . .  	00CA	PARA	PUBLIC	'CODE'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+DATES_BEGIN  . . . . . . . . . .  	L NEAR	004E	MAINSEG
+DATE_LOOP  . . . . . . . . . . .  	L NEAR	0055	MAINSEG
+DAYS . . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+DEC_DIVIDE . . . . . . . . . . .  	L NEAR	0097	MAINSEG
+DEC_WRITE  . . . . . . . . . . .  	L NEAR	00A1	MAINSEG
+
+HEADER . . . . . . . . . . . . .  	V BYTE	0000	DATASEG	External
+
+LAST_LINE  . . . . . . . . . . .  	L NEAR	007E	MAINSEG
+LEADING_BLANK  . . . . . . . . .  	L NEAR	003C	MAINSEG
+
+MACRO_END  . . . . . . . . . . .  	L NEAR	001E	MAINSEG	Global
+MACRO_START  . . . . . . . . . .  	L NEAR	000E	MAINSEG	Global
+MONTH  . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+
+NAMES  . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+NEWLINE  . . . . . . . . . . . .  	N PROC	00BD	MAINSEG	Global	Length = 000D
+NEXT_DATE  . . . . . . . . . . .  	L NEAR	0081	MAINSEG
+
+PRINT_CAL  . . . . . . . . . . .  	N PROC	0000	MAINSEG	Global	Length = 008E
+PRINT_CAL_RET  . . . . . . . . .  	L NEAR	008D	MAINSEG	Global
+PRINT_CHAR . . . . . . . . . . .  	N PROC	00AF	MAINSEG	Global	Length = 0007
+PRINT_CHAR_RET . . . . . . . . .  	L NEAR	00B5	MAINSEG	Global
+PRINT_DEC  . . . . . . . . . . .  	N PROC	008E	MAINSEG	Global	Length = 0021
+PRINT_STR  . . . . . . . . . . .  	N PROC	00B6	MAINSEG	Global	Length = 0007
+
+TWO_DIGITS . . . . . . . . . . .  	L NEAR	005F	MAINSEG
+
+WEEKDAY  . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+WEEK_END . . . . . . . . . . . .  	L NEAR	0077	MAINSEG
+
+YEAR . . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+
+??0000 . . . . . . . . . . . . .  	L NEAR	0015	MAINSEG
+??0001 . . . . . . . . . . . . .  	L NEAR	001C	MAINSEG
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Symbols-2
+
+
+??0002 . . . . . . . . . . . . .  	L NEAR	0043	MAINSEG
+??0003 . . . . . . . . . . . . .  	L NEAR	004A	MAINSEG
+@FILENAME  . . . . . . . . . . .  	TEXT  H7OUT		
+
+
+    155 Source  Lines
+    178 Total   Lines
+     37 Symbols
+
+  51010 + 422494 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

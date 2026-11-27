@@ -1,0 +1,148 @@
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-1
+
+
+				; Keyboard input and decimal parsing, linked in
+				to MAINSEG. 
+				INCLUDE H7MAC.INC 
+			     C	; Common macros: expanded by MASM, not linked a
+				s procedures. 
+			     C	EXIT_DOS MACRO status 
+			     C	    MOV AX,4C00H+status 
+			     C	    INT 21H 
+			     C	ENDM 
+			     C	 
+			     C	READ_LINE MACRO buffer 
+			     C	    MOV BYTE PTR buffer[1],0 
+			     C	    LEA DX,buffer 
+			     C	    MOV AH,0AH 
+			     C	    INT 21H 
+			     C	ENDM 
+			     C	 
+			     C	; Preserve the caller's CX/DX; every expansion 
+				gets unique branch labels. 
+			     C	PAD_SPACES MACRO amount 
+			     C	    LOCAL PAD_LOOP,PAD_DONE 
+			     C	    PUSH CX 
+			     C	    PUSH DX 
+			     C	    MOV CX,amount 
+			     C	    JCXZ PAD_DONE 
+			     C	PAD_LOOP: 
+			     C	    MOV DL,' ' 
+			     C	    CALL PRINT_CHAR 
+			     C	    LOOP PAD_LOOP 
+			     C	PAD_DONE: 
+			     C	    POP DX 
+			     C	    POP CX 
+			     C	ENDM 
+				 
+ 0000				DATASEG SEGMENT PARA PUBLIC 'DATA' 
+				    EXTRN INPUTBUF:BYTE 
+ 0000				DATASEG ENDS 
+				 
+ 0000				MAINSEG SEGMENT PARA PUBLIC 'CODE' 
+				    ASSUME CS:MAINSEG,DS:DATASEG 
+				    PUBLIC READ_NUM 
+				    EXTRN PRINT_STR:NEAR,NEWLINE:NEAR 
+				; DS:DX prompt, CX maximum digits; AX result, C
+				F=1 invalid. 
+ 0000				READ_NUM PROC NEAR 
+ 0000  53			    PUSH BX 
+ 0001  51			    PUSH CX 
+ 0002  52			    PUSH DX 
+ 0003  56			    PUSH SI 
+ 0004  57			    PUSH DI 
+ 0005  8B F9			    MOV DI,CX 
+ 0007  E8 0000 E		    CALL PRINT_STR 
+				    READ_LINE INPUTBUF 
+ 000A  C6 06 0001 E 00       1	    MOV BYTE PTR INPUTBUF[1],0 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-2
+
+
+ 000F  8D 16 0000 E          1	    LEA DX,INPUTBUF 
+ 0013  B4 0A                 1	    MOV AH,0AH 
+ 0015  CD 21                 1	    INT 21H 
+ 0017  E8 0000 E		    CALL NEWLINE 
+ 001A  33 C9			    XOR CX,CX 
+ 001C  8A 0E 0001 E		    MOV CL,INPUTBUF[1] 
+ 0020  E3 2A			    JCXZ READ_BAD 
+ 0022  3B CF			    CMP CX,DI 
+ 0024  77 26			    JA READ_BAD 
+ 0026  8D 36 0002 E		    LEA SI,INPUTBUF[2] 
+ 002A  33 C0			    XOR AX,AX 
+ 002C  BB 000A			    MOV BX,10 
+ 002F				READ_DIGIT: 
+ 002F  8A 14			    MOV DL,[SI] 
+ 0031  80 FA 30			    CMP DL,'0' 
+ 0034  72 16			    JB READ_BAD 
+ 0036  80 FA 39			    CMP DL,'9' 
+ 0039  77 11			    JA READ_BAD 
+ 003B  80 EA 30			    SUB DL,'0' 
+ 003E  32 F6			    XOR DH,DH 
+ 0040  8B FA			    MOV DI,DX 
+ 0042  F7 E3			    MUL BX 
+ 0044  03 C7			    ADD AX,DI 
+ 0046  46			    INC SI 
+ 0047  E2 E6			    LOOP READ_DIGIT 
+ 0049  F8			    CLC 
+ 004A  EB 01			    JMP SHORT READ_DONE 
+ 004C				READ_BAD: 
+ 004C  F9			    STC 
+ 004D				READ_DONE: 
+ 004D  5F			    POP DI 
+ 004E  5E			    POP SI 
+ 004F  5A			    POP DX 
+ 0050  59			    POP CX 
+ 0051  5B			    POP BX 
+ 0052  C3			    RET 
+ 0053				READ_NUM ENDP 
+				 
+ 0053				MAINSEG ENDS 
+				END 
+
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Symbols-1
+
+
+Macros:
+
+		N a m e			Lines
+
+EXIT_DOS . . . . . . . . . . . .  	   2
+PAD_SPACES . . . . . . . . . . .  	  11
+READ_LINE  . . . . . . . . . . .  	   4
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+DATASEG  . . . . . . . . . . . .  	0000	PARA	PUBLIC	'DATA'
+MAINSEG  . . . . . . . . . . . .  	0053	PARA	PUBLIC	'CODE'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+INPUTBUF . . . . . . . . . . . .  	V BYTE	0000	DATASEG	External
+
+NEWLINE  . . . . . . . . . . . .  	L NEAR	0000	MAINSEG	External
+
+PRINT_STR  . . . . . . . . . . .  	L NEAR	0000	MAINSEG	External
+
+READ_BAD . . . . . . . . . . . .  	L NEAR	004C	MAINSEG
+READ_DIGIT . . . . . . . . . . .  	L NEAR	002F	MAINSEG
+READ_DONE  . . . . . . . . . . .  	L NEAR	004D	MAINSEG
+READ_NUM . . . . . . . . . . . .  	N PROC	0000	MAINSEG	Global	Length = 0053
+
+@FILENAME  . . . . . . . . . . .  	TEXT  H7INPUT		
+
+
+     85 Source  Lines
+     90 Total   Lines
+     16 Symbols
+
+  50960 + 422544 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

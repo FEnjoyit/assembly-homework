@@ -1,0 +1,211 @@
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-1
+
+
+				; Calendar arithmetic in a separate code segmen
+				t. 
+ 0000				DATASEG SEGMENT PARA PUBLIC 'DATA' 
+				    EXTRN YEAR:WORD,MONTH:WORD,DAYS:WORD 
+				    EXTRN MONTHLEN:BYTE 
+ 0000				DATASEG ENDS 
+				 
+ 0000				CALCSEG SEGMENT PARA PUBLIC 'CODE' 
+				    ASSUME CS:CALCSEG,DS:DATASEG 
+				    PUBLIC GET_DAYS,FIRST_DAY,MONTH_DAYS,IS_LEA
+				P 
+				    PUBLIC GET_DAYS_RET,FIRST_DAY_RET,MONTH_DAY
+				S_RET 
+				    PUBLIC LOCAL_CALL,LOCAL_RETURN 
+				; Data-segment parameters and result; DS must a
+				lready address DATASEG. 
+ 0000				GET_DAYS PROC FAR 
+ 0000  50			    PUSH AX 
+ 0001  53			    PUSH BX 
+ 0002  A1 0000 E		    MOV AX,YEAR 
+ 0005  8B 1E 0000 E		    MOV BX,MONTH 
+ 0009				LOCAL_CALL: 
+ 0009  E8 005F R		    CALL MONTH_DAYS 
+ 000C				LOCAL_RETURN: 
+ 000C  A3 0000 E		    MOV DAYS,AX 
+ 000F  5B			    POP BX 
+ 0010  58			    POP AX 
+ 0011				GET_DAYS_RET: 
+ 0011  CB			    RET 
+ 0012				GET_DAYS ENDP 
+				 
+				; Stack parameters: caller pushes month, then y
+				ear. 
+				; After PUSH BP: [BP+2] return IP, [BP+4] retur
+				n CS, 
+				; [BP+6] year, [BP+8] month. Return weekday in 
+				AX (Sunday=0). 
+ 0012				FIRST_DAY PROC FAR 
+ 0012  55			    PUSH BP 
+ 0013  8B EC			    MOV BP,SP 
+ 0015  53			    PUSH BX 
+ 0016  51			    PUSH CX 
+ 0017  52			    PUSH DX 
+ 0018  56			    PUSH SI 
+ 0019  57			    PUSH DI 
+ 001A  BE 076C			    MOV SI,1900 
+ 001D  BF 0001			    MOV DI,1 
+ 0020				YEAR_LOOP: 
+ 0020  3B 76 06			    CMP SI,[BP+6] 
+ 0023  73 13			    JAE YEARS_DONE 
+ 0025  8B C6			    MOV AX,SI 
+ 0027  E8 007A R		    CALL IS_LEAP 
+ 002A  03 F8			    ADD DI,AX 
+ 002C  47			    INC DI 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-2
+
+
+ 002D  83 FF 07			    CMP DI,7 
+ 0030  72 03			    JB YEAR_REDUCED 
+ 0032  83 EF 07			    SUB DI,7 
+ 0035				YEAR_REDUCED: 
+ 0035  46			    INC SI 
+ 0036  EB E8			    JMP SHORT YEAR_LOOP 
+ 0038				YEARS_DONE: 
+ 0038  BB 0001			    MOV BX,1 
+ 003B				MONTH_LOOP: 
+ 003B  3B 5E 08			    CMP BX,[BP+8] 
+ 003E  73 14			    JAE MONTHS_DONE 
+ 0040  8B 46 06			    MOV AX,[BP+6] 
+ 0043  E8 005F R		    CALL MONTH_DAYS 
+ 0046  03 C7			    ADD AX,DI 
+ 0048  33 D2			    XOR DX,DX 
+ 004A  B9 0007			    MOV CX,7 
+ 004D  F7 F1			    DIV CX 
+ 004F  8B FA			    MOV DI,DX 
+ 0051  43			    INC BX 
+ 0052  EB E7			    JMP SHORT MONTH_LOOP 
+ 0054				MONTHS_DONE: 
+ 0054  8B C7			    MOV AX,DI 
+ 0056  5F			    POP DI 
+ 0057  5E			    POP SI 
+ 0058  5A			    POP DX 
+ 0059  59			    POP CX 
+ 005A  5B			    POP BX 
+ 005B  5D			    POP BP 
+ 005C				FIRST_DAY_RET: 
+ 005C  CA 0004			    RET 4 
+ 005F				FIRST_DAY ENDP 
+				 
+				; Register parameters AX=year, BX=month (1..12)
+				; result AX=days. 
+ 005F				MONTH_DAYS PROC NEAR 
+ 005F  53			    PUSH BX 
+ 0060  52			    PUSH DX 
+ 0061  8B D0			    MOV DX,AX 
+ 0063  4B			    DEC BX 
+ 0064  33 C0			    XOR AX,AX 
+ 0066  8A 87 0000 E		    MOV AL,MONTHLEN[BX] 
+ 006A  83 FB 01			    CMP BX,1 
+ 006D  75 08			    JNE MD_DONE 
+ 006F  8B C2			    MOV AX,DX 
+ 0071  E8 007A R		    CALL IS_LEAP 
+ 0074  05 001C			    ADD AX,28 
+ 0077				MD_DONE: 
+ 0077  5A			    POP DX 
+ 0078  5B			    POP BX 
+ 0079				MONTH_DAYS_RET: 
+ 0079  C3			    RET 
+ 007A				MONTH_DAYS ENDP 
+				 
+				; AX year -> AX 0/1. Gregorian rule, including 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Page     1-3
+
+
+				century years. 
+ 007A				IS_LEAP PROC NEAR 
+ 007A  53			    PUSH BX 
+ 007B  51			    PUSH CX 
+ 007C  52			    PUSH DX 
+ 007D  8B C8			    MOV CX,AX 
+ 007F  33 D2			    XOR DX,DX 
+ 0081  BB 0190			    MOV BX,400 
+ 0084  F7 F3			    DIV BX 
+ 0086  0B D2			    OR DX,DX 
+ 0088  74 1A			    JZ LEAP_YES 
+ 008A  8B C1			    MOV AX,CX 
+ 008C  33 D2			    XOR DX,DX 
+ 008E  BB 0064			    MOV BX,100 
+ 0091  F7 F3			    DIV BX 
+ 0093  0B D2			    OR DX,DX 
+ 0095  74 12			    JZ LEAP_NO 
+ 0097  8B C1			    MOV AX,CX 
+ 0099  33 D2			    XOR DX,DX 
+ 009B  BB 0004			    MOV BX,4 
+ 009E  F7 F3			    DIV BX 
+ 00A0  0B D2			    OR DX,DX 
+ 00A2  75 05			    JNZ LEAP_NO 
+ 00A4				LEAP_YES: 
+ 00A4  B8 0001			    MOV AX,1 
+ 00A7  EB 02			    JMP SHORT LEAP_DONE 
+ 00A9				LEAP_NO: 
+ 00A9  33 C0			    XOR AX,AX 
+ 00AB				LEAP_DONE: 
+ 00AB  5A			    POP DX 
+ 00AC  59			    POP CX 
+ 00AD  5B			    POP BX 
+ 00AE  C3			    RET 
+ 00AF				IS_LEAP ENDP 
+ 00AF				CALCSEG ENDS 
+				END 
+Microsoft (R) Macro Assembler Version 5.00                  11/27/26 16:09:19
+                                                             Symbols-1
+
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+CALCSEG  . . . . . . . . . . . .  	00AF	PARA	PUBLIC	'CODE'
+DATASEG  . . . . . . . . . . . .  	0000	PARA	PUBLIC	'DATA'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+DAYS . . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+
+FIRST_DAY  . . . . . . . . . . .  	F PROC	0012	CALCSEG	Global	Length = 004D
+FIRST_DAY_RET  . . . . . . . . .  	L NEAR	005C	CALCSEG	Global
+
+GET_DAYS . . . . . . . . . . . .  	F PROC	0000	CALCSEG	Global	Length = 0012
+GET_DAYS_RET . . . . . . . . . .  	L NEAR	0011	CALCSEG	Global
+
+IS_LEAP  . . . . . . . . . . . .  	N PROC	007A	CALCSEG	Global	Length = 0035
+
+LEAP_DONE  . . . . . . . . . . .  	L NEAR	00AB	CALCSEG
+LEAP_NO  . . . . . . . . . . . .  	L NEAR	00A9	CALCSEG
+LEAP_YES . . . . . . . . . . . .  	L NEAR	00A4	CALCSEG
+LOCAL_CALL . . . . . . . . . . .  	L NEAR	0009	CALCSEG	Global
+LOCAL_RETURN . . . . . . . . . .  	L NEAR	000C	CALCSEG	Global
+
+MD_DONE  . . . . . . . . . . . .  	L NEAR	0077	CALCSEG
+MONTH  . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+MONTHLEN . . . . . . . . . . . .  	V BYTE	0000	DATASEG	External
+MONTHS_DONE  . . . . . . . . . .  	L NEAR	0054	CALCSEG
+MONTH_DAYS . . . . . . . . . . .  	N PROC	005F	CALCSEG	Global	Length = 001B
+MONTH_DAYS_RET . . . . . . . . .  	L NEAR	0079	CALCSEG	Global
+MONTH_LOOP . . . . . . . . . . .  	L NEAR	003B	CALCSEG
+
+YEAR . . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+YEARS_DONE . . . . . . . . . . .  	L NEAR	0038	CALCSEG
+YEAR_LOOP  . . . . . . . . . . .  	L NEAR	0020	CALCSEG
+YEAR_REDUCED . . . . . . . . . .  	L NEAR	0035	CALCSEG
+
+@FILENAME  . . . . . . . . . . .  	TEXT  H7CALC		
+
+
+    135 Source  Lines
+    135 Total   Lines
+     28 Symbols
+
+  51002 + 438886 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

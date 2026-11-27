@@ -1,0 +1,35 @@
+tm 1
+t
+t
+e ds:0 d0 07 02 00
+r bx
+1234
+r cx
+5678
+r si
+1357
+r di
+2468
+r bp
+369c
+r ip
+4d
+g 5a
+u cs:ip l5
+r
+d ss:sp lc
+t
+r
+d ss:sp lc
+t
+t
+r
+d ss:bp la
+g 5c
+r
+d ss:sp lc
+t
+r
+d ss:sp lc
+g
+q
