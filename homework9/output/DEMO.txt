@@ -1,0 +1,14 @@
+16-bit ADD/SUB + INTO; custom INT 4 handler
+32767 + 1: bits=8000 CF=0 OF=1 traps=1 OVERFLOW; exact=32768 (outside signed 16-bit range)
+-32768 + -1: bits=7FFF CF=1 OF=1 traps=1 OVERFLOW; exact=-32769 (outside signed 16-bit range)
+-1 + 1: bits=0000 CF=1 OF=0 traps=0 OK; result=0
+123 + 456: bits=0243 CF=0 OF=0 traps=0 OK; result=579
+32767 + 0: bits=7FFF CF=0 OF=0 traps=0 OK; result=32767
+-32768 + 0: bits=8000 CF=0 OF=0 traps=0 OK; result=-32768
+0 - 1: bits=FFFF CF=1 OF=0 traps=0 OK; result=-1
+-32768 - 1: bits=7FFF CF=0 OF=1 traps=1 OVERFLOW; exact=-32769 (outside signed 16-bit range)
+32767 - -1: bits=8000 CF=1 OF=1 traps=1 OVERFLOW; exact=32768 (outside signed 16-bit range)
+-1 - -1: bits=0000 CF=0 OF=0 traps=0 OK; result=0
+30000 + 30000: bits=EA60 CF=0 OF=1 traps=1 OVERFLOW; exact=60000 (outside signed 16-bit range)
+-20000 + -20000: bits=63C0 CF=1 OF=1 traps=1 OVERFLOW; exact=-40000 (outside signed 16-bit range)
+INT 4 restored: yes; total traps=6

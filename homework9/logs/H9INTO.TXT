@@ -1,0 +1,1159 @@
+Module: D:\Homework\6\HUI\dos\work\H9INTO.C
+GROUP: 'DGROUP' CONST,CONST2,_DATA,_BSS
+
+Segment: _TEXT BYTE USE16 00000547 bytes
+
+/* Open Watcom C16, 8086, DOS small model. Arithmetic runs in inline ASM. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+#include <dos.h>
+
+volatile unsigned overflow_seen = 0;
+volatile unsigned trap_count = 0;
+unsigned result_bits = 0, arithmetic_flags = 0;
+int left_value = 0, right_value = 0;
+typedef void (__interrupt __far *vector_t)(void);
+vector_t old_vector;
+
+/* The compiler saves registers, establishes DS, and emits IRET. No DOS I/O. */
+void __interrupt __far overflow_handler(void)
+0000				overflow_handler_:
+0000  50				push		ax
+0001  51				push		cx
+0002  52				push		dx
+0003  53				push		bx
+0004  54				push		sp
+0005  55				push		bp
+0006  56				push		si
+0007  57				push		di
+0008  1E				push		ds
+0009  06				push		es
+000A  50				push		ax
+000B  50				push		ax
+000C  89 E5				mov		bp,sp
+000E  81 EC 02 00			sub		sp,0x0002
+0012  FC				cld		
+0013  B8 00 00				mov		ax,DGROUP:CONST
+0016  8E D8				mov		ds,ax
+
+{
+    overflow_seen = 1;
+0018				L$1:
+0018  C7 06 00 00 01 00			mov		word ptr _overflow_seen,0x0001
+
+    ++trap_count;
+001E  FF 06 00 00			inc		word ptr _trap_count
+
+}
+0022				L$2:
+0022  89 EC				mov		sp,bp
+0024  58				pop		ax
+0025  58				pop		ax
+0026  07				pop		es
+0027  1F				pop		ds
+0028  5F				pop		di
+0029  5E				pop		si
+002A  5D				pop		bp
+002B  5B				pop		bx
+002C  5B				pop		bx
+002D  5A				pop		dx
+002E  59				pop		cx
+002F  58				pop		ax
+0030  CF				iret		
+
+
+void installed_marker(void) { __asm { nop } }
+
+Routine Size: 49 bytes,    Routine Base: _TEXT + 0000
+
+0031				installed_marker_:
+0031  53				push		bx
+0032  51				push		cx
+0033  52				push		dx
+0034  56				push		si
+0035  57				push		di
+0036  55				push		bp
+0037  89 E5				mov		bp,sp
+0039  81 EC 02 00			sub		sp,0x0002
+003D				L$3:
+003D  90				nop		
+003E				L$4:
+003E  89 EC				mov		sp,bp
+0040  5D				pop		bp
+0041  5F				pop		di
+0042  5E				pop		si
+0043  5A				pop		dx
+0044  59				pop		cx
+0045  5B				pop		bx
+0046  C3				ret		
+
+void restored_marker(void) { __asm { nop } }
+
+Routine Size: 22 bytes,    Routine Base: _TEXT + 0031
+
+0047				restored_marker_:
+0047  53				push		bx
+0048  51				push		cx
+0049  52				push		dx
+004A  56				push		si
+004B  57				push		di
+004C  55				push		bp
+004D  89 E5				mov		bp,sp
+004F  81 EC 02 00			sub		sp,0x0002
+0053				L$5:
+0053  90				nop		
+0054				L$6:
+0054  89 EC				mov		sp,bp
+0056  5D				pop		bp
+0057  5F				pop		di
+0058  5E				pop		si
+0059  5A				pop		dx
+005A  59				pop		cx
+005B  5B				pop		bx
+005C  C3				ret		
+
+
+void checked_add(void)
+
+Routine Size: 22 bytes,    Routine Base: _TEXT + 0047
+
+005D				checked_add_:
+005D  53				push		bx
+005E  51				push		cx
+005F  52				push		dx
+0060  56				push		si
+0061  57				push		di
+0062  55				push		bp
+0063  89 E5				mov		bp,sp
+0065  81 EC 02 00			sub		sp,0x0002
+
+{
+    __asm {
+0069				L$7:
+0069  A1 00 00				mov		ax,word ptr _left_value
+006C  8B 1E 00 00			mov		bx,word ptr _right_value
+0070  03 C3				add		ax,bx
+0072  9C				pushf		
+0073  8F 06 00 00			pop		word ptr _arithmetic_flags
+0077  CE				into		
+0078  A3 00 00				mov		word ptr _result_bits,ax
+
+        mov ax,left_value
+        mov bx,right_value
+        add ax,bx
+        pushf
+        pop arithmetic_flags
+        into
+        mov result_bits,ax
+    }
+}
+007B				L$8:
+007B  89 EC				mov		sp,bp
+007D  5D				pop		bp
+007E  5F				pop		di
+007F  5E				pop		si
+0080  5A				pop		dx
+0081  59				pop		cx
+0082  5B				pop		bx
+0083  C3				ret		
+
+
+void checked_sub(void)
+
+Routine Size: 39 bytes,    Routine Base: _TEXT + 005D
+
+0084				checked_sub_:
+0084  53				push		bx
+0085  51				push		cx
+0086  52				push		dx
+0087  56				push		si
+0088  57				push		di
+0089  55				push		bp
+008A  89 E5				mov		bp,sp
+008C  81 EC 02 00			sub		sp,0x0002
+
+{
+    __asm {
+0090				L$9:
+0090  A1 00 00				mov		ax,word ptr _left_value
+0093  8B 1E 00 00			mov		bx,word ptr _right_value
+0097  2B C3				sub		ax,bx
+0099  9C				pushf		
+009A  8F 06 00 00			pop		word ptr _arithmetic_flags
+009E  CE				into		
+009F  A3 00 00				mov		word ptr _result_bits,ax
+
+        mov ax,left_value
+        mov bx,right_value
+        sub ax,bx
+        pushf
+        pop arithmetic_flags
+        into
+        mov result_bits,ax
+    }
+}
+00A2				L$10:
+00A2  89 EC				mov		sp,bp
+00A4  5D				pop		bp
+00A5  5F				pop		di
+00A6  5E				pop		si
+00A7  5A				pop		dx
+00A8  59				pop		cx
+00A9  5B				pop		bx
+00AA  C3				ret		
+
+
+/* Parse before installing the handler; all early errors leave INT 4 alone. */
+int parse_word(const char *text, int *out)
+
+Routine Size: 39 bytes,    Routine Base: _TEXT + 0084
+
+00AB				parse_word_:
+00AB  53				push		bx
+00AC  51				push		cx
+00AD  56				push		si
+00AE  57				push		di
+00AF  55				push		bp
+00B0  89 E5				mov		bp,sp
+00B2  81 EC 0C 00			sub		sp,0x000c
+00B6				L$11:
+00B6  89 46 FC				mov		word ptr -0x4[bp],ax
+00B9  89 56 F8				mov		word ptr -0x8[bp],dx
+
+{
+    char *end;
+    long value;
+    errno = 0;
+00BC  E8 00 00				call		__get_errno_ptr_
+00BF  89 C3				mov		bx,ax
+00C1  C7 07 00 00			mov		word ptr [bx],0x0000
+
+    value = strtol(text, &end, 10);
+00C5  BB 0A 00				mov		bx,0x000a
+00C8  8D 56 FA				lea		dx,-0x6[bp]
+00CB  8B 46 FC				mov		ax,word ptr -0x4[bp]
+00CE  E8 00 00				call		strtol_
+00D1  89 C3				mov		bx,ax
+00D3  89 D0				mov		ax,dx
+00D5  89 5E F4				mov		word ptr -0xc[bp],bx
+00D8  89 46 F6				mov		word ptr -0xa[bp],ax
+
+    if (!*text || *end || errno == ERANGE || value < -32768L || value > 32767L)
+00DB  8B 5E FC				mov		bx,word ptr -0x4[bp]
+00DE  80 3F 00				cmp		byte ptr [bx],0x00
+00E1  74 08				je		L$12
+00E3  8B 5E FA				mov		bx,word ptr -0x6[bp]
+00E6  80 3F 00				cmp		byte ptr [bx],0x00
+00E9  74 02				je		L$13
+00EB				L$12:
+00EB  EB 0A				jmp		L$14
+00ED				L$13:
+00ED  E8 00 00				call		__get_errno_ptr_
+00F0  89 C3				mov		bx,ax
+00F2  83 3F 0E				cmp		word ptr [bx],0x000e
+00F5  75 02				jne		L$15
+00F7				L$14:
+00F7  EB 13				jmp		L$16
+00F9				L$15:
+00F9  83 7E F6 FF			cmp		word ptr -0xa[bp],0xffff
+00FD  7C 0D				jl		L$16
+00FF  83 7E F6 FF			cmp		word ptr -0xa[bp],0xffff
+0103  75 09				jne		L$17
+0105  81 7E F4 00 80			cmp		word ptr -0xc[bp],0x8000
+010A  73 02				jae		L$17
+010C				L$16:
+010C  EB 13				jmp		L$18
+010E				L$17:
+010E  83 7E F6 00			cmp		word ptr -0xa[bp],0x0000
+0112  7F 0D				jg		L$18
+0114  83 7E F6 00			cmp		word ptr -0xa[bp],0x0000
+0118  75 0E				jne		L$19
+011A  81 7E F4 FF 7F			cmp		word ptr -0xc[bp],0x7fff
+011F  76 07				jbe		L$19
+
+        return 0;
+0121				L$18:
+0121  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+0126  EB 0D				jmp		L$20
+
+    *out = (int)value;
+0128				L$19:
+0128  8B 46 F4				mov		ax,word ptr -0xc[bp]
+012B  8B 5E F8				mov		bx,word ptr -0x8[bp]
+012E  89 07				mov		word ptr [bx],ax
+
+    return 1;
+0130  C7 46 FE 01 00			mov		word ptr -0x2[bp],0x0001
+
+}
+0135				L$20:
+0135  8B 46 FE				mov		ax,word ptr -0x2[bp]
+0138				L$21:
+0138  89 EC				mov		sp,bp
+013A  5D				pop		bp
+013B  5F				pop		di
+013C  5E				pop		si
+013D  59				pop		cx
+013E  5B				pop		bx
+013F  C3				ret		
+
+
+struct example { int a, b, subtract; };
+static const struct example examples[] = {
+    {32767,1,0}, {-32767-1,-1,0}, {-1,1,0}, {123,456,0},
+    {32767,0,0}, {-32767-1,0,0}, {0,1,1}, {-32767-1,1,1},
+    {32767,-1,1}, {-1,-1,1}, {30000,30000,0}, {-20000,-20000,0}
+};
+struct record {
+    int a, b, subtract;
+    unsigned bits, flags, traps, overflow;
+    long exact;
+};
+static struct record records[12];
+
+int main(int argc, char **argv)
+
+Routine Size: 149 bytes,    Routine Base: _TEXT + 00AB
+
+0140				main_:
+0140  53				push		bx
+0141  51				push		cx
+0142  56				push		si
+0143  57				push		di
+0144  55				push		bp
+0145  89 E5				mov		bp,sp
+0147  81 EC 34 00			sub		sp,0x0034
+014B				L$22:
+014B  89 46 F2				mov		word ptr -0xe[bp],ax
+014E  89 56 F0				mov		word ptr -0x10[bp],dx
+
+{
+    int a=0, b=0, subtract=0, single=0, restored;
+0151  C7 46 EC 00 00			mov		word ptr -0x14[bp],0x0000
+0156  C7 46 EE 00 00			mov		word ptr -0x12[bp],0x0000
+015B  C7 46 FC 00 00			mov		word ptr -0x4[bp],0x0000
+0160  C7 46 FE 00 00			mov		word ptr -0x2[bp],0x0000
+
+    unsigned i, count, start_count;
+    vector_t active, after;
+    if (argc != 1) {
+0165  83 7E F2 01			cmp		word ptr -0xe[bp],0x0001
+0169  75 03				jne		L$23
+016B  E9 81 00				jmp		L$33
+
+        if (argc != 4 || (strcmp(argv[1],"add") && strcmp(argv[1],"sub")) ||
+016E				L$23:
+016E  83 7E F2 04			cmp		word ptr -0xe[bp],0x0004
+0172  75 22				jne		L$25
+0174  BA 00 00				mov		dx,offset DGROUP:L$64
+0177  8B 5E F0				mov		bx,word ptr -0x10[bp]
+017A  8B 47 02				mov		ax,word ptr 0x2[bx]
+017D  E8 00 00				call		strcmp_
+0180  85 C0				test		ax,ax
+0182  74 10				je		L$24
+0184  BA 04 00				mov		dx,offset DGROUP:L$65
+0187  8B 5E F0				mov		bx,word ptr -0x10[bp]
+018A  8B 47 02				mov		ax,word ptr 0x2[bx]
+018D  E8 00 00				call		strcmp_
+0190  85 C0				test		ax,ax
+0192  75 02				jne		L$25
+0194				L$24:
+0194  EB 02				jmp		L$26
+0196				L$25:
+0196  EB 10				jmp		L$27
+0198				L$26:
+0198  8D 56 EC				lea		dx,-0x14[bp]
+019B  8B 5E F0				mov		bx,word ptr -0x10[bp]
+019E  8B 47 04				mov		ax,word ptr 0x4[bx]
+01A1  E8 00 00				call		parse_word_
+01A4  85 C0				test		ax,ax
+01A6  75 02				jne		L$28
+01A8				L$27:
+01A8  EB 10				jmp		L$29
+01AA				L$28:
+01AA  8D 56 EE				lea		dx,-0x12[bp]
+01AD  8B 5E F0				mov		bx,word ptr -0x10[bp]
+01B0  8B 47 06				mov		ax,word ptr 0x6[bx]
+01B3  E8 00 00				call		parse_word_
+01B6  85 C0				test		ax,ax
+01B8  75 0E				jne		L$30
+
+            !parse_word(argv[2],&a) || !parse_word(argv[3],&b)) {
+            puts("Usage: H9INTO [add|sub a b], signed integers -32768..32767.");
+01BA				L$29:
+01BA  B8 08 00				mov		ax,offset DGROUP:L$66
+01BD  E8 00 00				call		puts_
+
+            return 1;
+01C0  C7 46 EA 01 00			mov		word ptr -0x16[bp],0x0001
+01C5  E9 74 03				jmp		L$61
+
+        }
+        subtract = !strcmp(argv[1],"sub");
+01C8				L$30:
+01C8  BA 04 00				mov		dx,offset DGROUP:L$65
+01CB  8B 5E F0				mov		bx,word ptr -0x10[bp]
+01CE  8B 47 02				mov		ax,word ptr 0x2[bx]
+01D1  E8 00 00				call		strcmp_
+01D4  85 C0				test		ax,ax
+01D6  75 07				jne		L$31
+01D8  C7 46 E0 01 00			mov		word ptr -0x20[bp],0x0001
+01DD  EB 05				jmp		L$32
+01DF				L$31:
+01DF  C7 46 E0 00 00			mov		word ptr -0x20[bp],0x0000
+01E4				L$32:
+01E4  8B 46 E0				mov		ax,word ptr -0x20[bp]
+01E7  89 46 FC				mov		word ptr -0x4[bp],ax
+
+        single = 1;
+01EA  C7 46 FE 01 00			mov		word ptr -0x2[bp],0x0001
+
+    }
+    count = single ? 1U : sizeof(examples)/sizeof(examples[0]);
+01EF				L$33:
+01EF  83 7E FE 00			cmp		word ptr -0x2[bp],0x0000
+01F3  74 07				je		L$34
+01F5  C7 46 DE 01 00			mov		word ptr -0x22[bp],0x0001
+01FA  EB 05				jmp		L$35
+01FC				L$34:
+01FC  C7 46 DE 0C 00			mov		word ptr -0x22[bp],0x000c
+0201				L$35:
+0201  8B 46 DE				mov		ax,word ptr -0x22[bp]
+0204  89 46 F8				mov		word ptr -0x8[bp],ax
+
+    old_vector = _dos_getvect(4);
+0207  B8 04 00				mov		ax,0x0004
+020A  E8 00 00				call		_dos_getvect_
+020D  89 C1				mov		cx,ax
+020F  89 D0				mov		ax,dx
+0211  89 0E 00 00			mov		word ptr _old_vector,cx
+0215  A3 02 00				mov		word ptr _old_vector+0x2,ax
+
+    _dos_setvect(4,overflow_handler);
+0218  B9 00 00				mov		cx,seg overflow_handler_
+021B  BA 00 00				mov		dx,offset overflow_handler_
+021E  89 D0				mov		ax,dx
+0220  BA 04 00				mov		dx,0x0004
+0223  89 C3				mov		bx,ax
+0225  89 D0				mov		ax,dx
+0227  E8 00 00				call		_dos_setvect_
+
+    active = _dos_getvect(4);
+022A  B8 04 00				mov		ax,0x0004
+022D  E8 00 00				call		_dos_getvect_
+0230  89 C1				mov		cx,ax
+0232  89 D0				mov		ax,dx
+0234  89 4E E6				mov		word ptr -0x1a[bp],cx
+0237  89 46 E8				mov		word ptr -0x18[bp],ax
+
+    if (active != overflow_handler) {
+023A  BA 00 00				mov		dx,seg overflow_handler_
+023D  BE 00 00				mov		si,offset overflow_handler_
+0240  8B 4E E6				mov		cx,word ptr -0x1a[bp]
+0243  8B 46 E8				mov		ax,word ptr -0x18[bp]
+0246  89 F3				mov		bx,si
+0248  39 D0				cmp		ax,dx
+024A  75 04				jne		L$36
+024C  39 D9				cmp		cx,bx
+024E  74 1F				je		L$37
+
+        _dos_setvect(4,old_vector);
+0250				L$36:
+0250  A1 00 00				mov		ax,word ptr _old_vector
+0253  8B 0E 02 00			mov		cx,word ptr _old_vector+0x2
+0257  BA 04 00				mov		dx,0x0004
+025A  89 C3				mov		bx,ax
+025C  89 D0				mov		ax,dx
+025E  E8 00 00				call		_dos_setvect_
+
+        puts("Cannot install INT 4 handler.");
+0261  B8 44 00				mov		ax,offset DGROUP:L$67
+0264  E8 00 00				call		puts_
+
+        return 2;
+0267  C7 46 EA 02 00			mov		word ptr -0x16[bp],0x0002
+026C  E9 CD 02				jmp		L$61
+
+    }
+    installed_marker();
+026F				L$37:
+026F  E8 00 00				call		installed_marker_
+
+    /* No console or file I/O while our vector is installed. */
+    for (i=0; i < count; ++i) {
+0272  C7 46 F6 00 00			mov		word ptr -0xa[bp],0x0000
+0277				L$38:
+0277  8B 46 F6				mov		ax,word ptr -0xa[bp]
+027A  3B 46 F8				cmp		ax,word ptr -0x8[bp]
+027D  72 03				jb		L$39
+027F  E9 34 01				jmp		L$47
+
+        if (!single) {
+0282				L$39:
+0282  83 7E FE 00			cmp		word ptr -0x2[bp],0x0000
+0286  75 33				jne		L$41
+
+            a=examples[i].a; b=examples[i].b; subtract=examples[i].subtract;
+0288				L$40:
+0288  8B 46 F6				mov		ax,word ptr -0xa[bp]
+028B  BB 06 00				mov		bx,0x0006
+028E  F7 EB				imul		bx
+0290  89 C3				mov		bx,ax
+0292  8B 87 00 00			mov		ax,word ptr _examples[bx]
+0296  89 46 EC				mov		word ptr -0x14[bp],ax
+0299  8B 46 F6				mov		ax,word ptr -0xa[bp]
+029C  BB 06 00				mov		bx,0x0006
+029F  F7 EB				imul		bx
+02A1  89 C3				mov		bx,ax
+02A3  8B 87 02 00			mov		ax,word ptr _examples+0x2[bx]
+02A7  89 46 EE				mov		word ptr -0x12[bp],ax
+02AA  8B 46 F6				mov		ax,word ptr -0xa[bp]
+02AD  BB 06 00				mov		bx,0x0006
+02B0  F7 EB				imul		bx
+02B2  89 C3				mov		bx,ax
+02B4  8B 87 04 00			mov		ax,word ptr _examples+0x4[bx]
+02B8  89 46 FC				mov		word ptr -0x4[bp],ax
+
+        }
+        left_value=a; right_value=b;
+02BB				L$41:
+02BB  8B 46 EC				mov		ax,word ptr -0x14[bp]
+02BE  A3 00 00				mov		word ptr _left_value,ax
+02C1  8B 46 EE				mov		ax,word ptr -0x12[bp]
+02C4  A3 00 00				mov		word ptr _right_value,ax
+
+        overflow_seen=0; start_count=trap_count;
+02C7  C7 06 00 00 00 00			mov		word ptr _overflow_seen,0x0000
+02CD  A1 00 00				mov		ax,word ptr _trap_count
+02D0  89 46 FA				mov		word ptr -0x6[bp],ax
+
+        if (subtract) checked_sub(); else checked_add();
+02D3  83 7E FC 00			cmp		word ptr -0x4[bp],0x0000
+02D7  74 05				je		L$42
+02D9  E8 00 00				call		checked_sub_
+02DC  EB 03				jmp		L$43
+02DE				L$42:
+02DE  E8 00 00				call		checked_add_
+
+        records[i].a=a; records[i].b=b; records[i].subtract=subtract;
+02E1				L$43:
+02E1  8B 46 F6				mov		ax,word ptr -0xa[bp]
+02E4  BB 12 00				mov		bx,0x0012
+02E7  F7 EB				imul		bx
+02E9  89 C3				mov		bx,ax
+02EB  8B 46 EC				mov		ax,word ptr -0x14[bp]
+02EE  89 87 00 00			mov		word ptr _records[bx],ax
+02F2  8B 46 F6				mov		ax,word ptr -0xa[bp]
+02F5  BB 12 00				mov		bx,0x0012
+02F8  F7 EB				imul		bx
+02FA  89 C3				mov		bx,ax
+02FC  8B 46 EE				mov		ax,word ptr -0x12[bp]
+02FF  89 87 02 00			mov		word ptr _records+0x2[bx],ax
+0303  8B 46 F6				mov		ax,word ptr -0xa[bp]
+0306  BB 12 00				mov		bx,0x0012
+0309  F7 EB				imul		bx
+030B  89 C3				mov		bx,ax
+030D  8B 46 FC				mov		ax,word ptr -0x4[bp]
+0310  89 87 04 00			mov		word ptr _records+0x4[bx],ax
+
+        records[i].bits=result_bits; records[i].flags=arithmetic_flags;
+0314  8B 46 F6				mov		ax,word ptr -0xa[bp]
+0317  BB 12 00				mov		bx,0x0012
+031A  F7 EB				imul		bx
+031C  89 C3				mov		bx,ax
+031E  A1 00 00				mov		ax,word ptr _result_bits
+0321  89 87 06 00			mov		word ptr _records+0x6[bx],ax
+0325  8B 46 F6				mov		ax,word ptr -0xa[bp]
+0328  BB 12 00				mov		bx,0x0012
+032B  F7 EB				imul		bx
+032D  89 C3				mov		bx,ax
+032F  A1 00 00				mov		ax,word ptr _arithmetic_flags
+0332  89 87 08 00			mov		word ptr _records+0x8[bx],ax
+
+        records[i].traps=trap_count-start_count; records[i].overflow=overflow_seen;
+0336  8B 0E 00 00			mov		cx,word ptr _trap_count
+033A  2B 4E FA				sub		cx,word ptr -0x6[bp]
+033D  8B 46 F6				mov		ax,word ptr -0xa[bp]
+0340  BB 12 00				mov		bx,0x0012
+0343  F7 EB				imul		bx
+0345  89 C3				mov		bx,ax
+0347  89 8F 0A 00			mov		word ptr _records+0xa[bx],cx
+034B  8B 46 F6				mov		ax,word ptr -0xa[bp]
+034E  BB 12 00				mov		bx,0x0012
+0351  F7 EB				imul		bx
+0353  89 C3				mov		bx,ax
+0355  A1 00 00				mov		ax,word ptr _overflow_seen
+0358  89 87 0C 00			mov		word ptr _records+0xc[bx],ax
+
+        records[i].exact=subtract ? (long)a-(long)b : (long)a+(long)b;
+035C  83 7E FC 00			cmp		word ptr -0x4[bp],0x0000
+0360  74 1C				je		L$44
+0362  8B 46 EC				mov		ax,word ptr -0x14[bp]
+0365  99				cwd		
+0366  89 C6				mov		si,ax
+0368  89 D1				mov		cx,dx
+036A  8B 46 EE				mov		ax,word ptr -0x12[bp]
+036D  99				cwd		
+036E  89 C3				mov		bx,ax
+0370  89 D0				mov		ax,dx
+0372  29 DE				sub		si,bx
+0374  89 76 DA				mov		word ptr -0x26[bp],si
+0377  19 C1				sbb		cx,ax
+0379  89 4E DC				mov		word ptr -0x24[bp],cx
+037C  EB 1A				jmp		L$45
+037E				L$44:
+037E  8B 46 EC				mov		ax,word ptr -0x14[bp]
+0381  99				cwd		
+0382  89 C6				mov		si,ax
+0384  89 D1				mov		cx,dx
+0386  8B 46 EE				mov		ax,word ptr -0x12[bp]
+0389  99				cwd		
+038A  89 C3				mov		bx,ax
+038C  89 D0				mov		ax,dx
+038E  01 DE				add		si,bx
+0390  89 76 DA				mov		word ptr -0x26[bp],si
+0393  11 C1				adc		cx,ax
+0395  89 4E DC				mov		word ptr -0x24[bp],cx
+0398				L$45:
+0398  8B 46 F6				mov		ax,word ptr -0xa[bp]
+039B  BB 12 00				mov		bx,0x0012
+039E  F7 EB				imul		bx
+03A0  89 C3				mov		bx,ax
+03A2  8B 46 DA				mov		ax,word ptr -0x26[bp]
+03A5  89 87 0E 00			mov		word ptr _records+0xe[bx],ax
+03A9  8B 46 DC				mov		ax,word ptr -0x24[bp]
+03AC  89 87 10 00			mov		word ptr _records+0x10[bx],ax
+
+    }
+03B0				L$46:
+03B0  FF 46 F6				inc		word ptr -0xa[bp]
+03B3  E9 C1 FE				jmp		L$38
+
+    _dos_setvect(4,old_vector);
+03B6				L$47:
+03B6  A1 00 00				mov		ax,word ptr _old_vector
+03B9  8B 0E 02 00			mov		cx,word ptr _old_vector+0x2
+03BD  BA 04 00				mov		dx,0x0004
+03C0  89 C3				mov		bx,ax
+03C2  89 D0				mov		ax,dx
+03C4  E8 00 00				call		_dos_setvect_
+
+    after=_dos_getvect(4);
+03C7  B8 04 00				mov		ax,0x0004
+03CA  E8 00 00				call		_dos_getvect_
+03CD  89 C1				mov		cx,ax
+03CF  89 D0				mov		ax,dx
+03D1  89 4E E2				mov		word ptr -0x1e[bp],cx
+03D4  89 46 E4				mov		word ptr -0x1c[bp],ax
+
+    restored = (after == old_vector);
+03D7  8B 5E E2				mov		bx,word ptr -0x1e[bp]
+03DA  8B 56 E4				mov		dx,word ptr -0x1c[bp]
+03DD  8B 0E 00 00			mov		cx,word ptr _old_vector
+03E1  A1 02 00				mov		ax,word ptr _old_vector+0x2
+03E4  39 C2				cmp		dx,ax
+03E6  75 0B				jne		L$48
+03E8  39 CB				cmp		bx,cx
+03EA  75 07				jne		L$48
+03EC  C7 46 D8 01 00			mov		word ptr -0x28[bp],0x0001
+03F1  EB 05				jmp		L$49
+03F3				L$48:
+03F3  C7 46 D8 00 00			mov		word ptr -0x28[bp],0x0000
+03F8				L$49:
+03F8  8B 46 D8				mov		ax,word ptr -0x28[bp]
+03FB  89 46 F4				mov		word ptr -0xc[bp],ax
+
+    restored_marker();
+03FE  E8 00 00				call		restored_marker_
+
+    puts("16-bit ADD/SUB + INTO; custom INT 4 handler");
+0401  B8 62 00				mov		ax,offset DGROUP:L$68
+0404  E8 00 00				call		puts_
+
+    for (i=0; i<count; ++i) {
+0407  C7 46 F6 00 00			mov		word ptr -0xa[bp],0x0000
+040C				L$50:
+040C  8B 46 F6				mov		ax,word ptr -0xa[bp]
+040F  3B 46 F8				cmp		ax,word ptr -0x8[bp]
+0412  72 03				jb		L$51
+0414  E9 E5 00				jmp		L$56
+
+        printf("%d %c %d: bits=%04X CF=%u OF=%u traps=%u ",
+0417				L$51:
+0417  8B 46 F6				mov		ax,word ptr -0xa[bp]
+041A  BB 12 00				mov		bx,0x0012
+041D  F7 EB				imul		bx
+041F  89 C3				mov		bx,ax
+0421  FF B7 0A 00			push		word ptr _records+0xa[bx]
+0425  8B 46 F6				mov		ax,word ptr -0xa[bp]
+0428  BB 12 00				mov		bx,0x0012
+042B  F7 EB				imul		bx
+042D  89 C3				mov		bx,ax
+042F  B1 0B				mov		cl,0x0b
+0431  8B 87 08 00			mov		ax,word ptr _records+0x8[bx]
+0435  D3 E8				shr		ax,cl
+0437  25 01 00				and		ax,0x0001
+043A  89 46 D4				mov		word ptr -0x2c[bp],ax
+043D  FF 76 D4				push		word ptr -0x2c[bp]
+0440  8B 46 F6				mov		ax,word ptr -0xa[bp]
+0443  BB 12 00				mov		bx,0x0012
+0446  F7 EB				imul		bx
+0448  89 C3				mov		bx,ax
+044A  8B 87 08 00			mov		ax,word ptr _records+0x8[bx]
+044E  25 01 00				and		ax,0x0001
+0451  89 46 D6				mov		word ptr -0x2a[bp],ax
+0454  FF 76 D6				push		word ptr -0x2a[bp]
+0457  8B 46 F6				mov		ax,word ptr -0xa[bp]
+045A  BB 12 00				mov		bx,0x0012
+045D  F7 EB				imul		bx
+045F  89 C3				mov		bx,ax
+0461  FF B7 06 00			push		word ptr _records+0x6[bx]
+0465  8B 46 F6				mov		ax,word ptr -0xa[bp]
+0468  BB 12 00				mov		bx,0x0012
+046B  F7 EB				imul		bx
+046D  89 C3				mov		bx,ax
+046F  FF B7 02 00			push		word ptr _records+0x2[bx]
+0473  8B 46 F6				mov		ax,word ptr -0xa[bp]
+0476  BB 12 00				mov		bx,0x0012
+0479  F7 EB				imul		bx
+047B  89 C3				mov		bx,ax
+047D  83 BF 04 00 00			cmp		word ptr _records+0x4[bx],0x0000
+0482  74 07				je		L$52
+0484  C7 46 D2 2D 00			mov		word ptr -0x2e[bp],0x002d
+0489  EB 05				jmp		L$53
+048B				L$52:
+048B  C7 46 D2 2B 00			mov		word ptr -0x2e[bp],0x002b
+0490				L$53:
+0490  FF 76 D2				push		word ptr -0x2e[bp]
+0493  8B 46 F6				mov		ax,word ptr -0xa[bp]
+0496  BB 12 00				mov		bx,0x0012
+0499  F7 EB				imul		bx
+049B  89 C3				mov		bx,ax
+049D  FF B7 00 00			push		word ptr _records[bx]
+04A1  BB 8E 00				mov		bx,offset DGROUP:L$69
+04A4  53				push		bx
+04A5  E8 00 00				call		printf_
+04A8  83 C4 10				add		sp,0x0010
+
+            records[i].a,records[i].subtract?'-':'+',records[i].b,
+            records[i].bits,records[i].flags&1U,(records[i].flags>>11)&1U,records[i].traps);
+        if (records[i].overflow)
+04AB  8B 46 F6				mov		ax,word ptr -0xa[bp]
+04AE  BB 12 00				mov		bx,0x0012
+04B1  F7 EB				imul		bx
+04B3  89 C3				mov		bx,ax
+04B5  83 BF 0C 00 00			cmp		word ptr _records+0xc[bx],0x0000
+04BA  74 1E				je		L$54
+
+            printf("OVERFLOW; exact=%ld (outside signed 16-bit range)\n",records[i].exact);
+04BC  8B 46 F6				mov		ax,word ptr -0xa[bp]
+04BF  BB 12 00				mov		bx,0x0012
+04C2  F7 EB				imul		bx
+04C4  89 C3				mov		bx,ax
+04C6  FF B7 10 00			push		word ptr _records+0x10[bx]
+04CA  FF B7 0E 00			push		word ptr _records+0xe[bx]
+04CE  BB B8 00				mov		bx,offset DGROUP:L$70
+04D1  53				push		bx
+04D2  E8 00 00				call		printf_
+04D5  83 C4 06				add		sp,0x0006
+
+        else
+04D8  EB 1C				jmp		L$55
+
+            printf("OK; result=%ld\n",records[i].exact);
+04DA				L$54:
+04DA  8B 46 F6				mov		ax,word ptr -0xa[bp]
+04DD  BB 12 00				mov		bx,0x0012
+04E0  F7 EB				imul		bx
+04E2  89 C3				mov		bx,ax
+04E4  FF B7 10 00			push		word ptr _records+0x10[bx]
+04E8  FF B7 0E 00			push		word ptr _records+0xe[bx]
+04EC  BB EB 00				mov		bx,offset DGROUP:L$71
+04EF  53				push		bx
+04F0  E8 00 00				call		printf_
+04F3  83 C4 06				add		sp,0x0006
+
+    }
+04F6				L$55:
+04F6  FF 46 F6				inc		word ptr -0xa[bp]
+04F9  E9 10 FF				jmp		L$50
+
+    printf("INT 4 restored: %s; total traps=%u\n",restored?"yes":"NO",trap_count);
+04FC				L$56:
+04FC  A1 00 00				mov		ax,word ptr _trap_count
+04FF  89 46 CE				mov		word ptr -0x32[bp],ax
+0502  FF 76 CE				push		word ptr -0x32[bp]
+0505  83 7E F4 00			cmp		word ptr -0xc[bp],0x0000
+0509  74 07				je		L$57
+050B  C7 46 CC FB 00			mov		word ptr -0x34[bp],offset DGROUP:L$72
+0510  EB 05				jmp		L$58
+0512				L$57:
+0512  C7 46 CC FF 00			mov		word ptr -0x34[bp],offset DGROUP:L$73
+0517				L$58:
+0517  FF 76 CC				push		word ptr -0x34[bp]
+051A  B8 02 01				mov		ax,offset DGROUP:L$74
+051D  50				push		ax
+051E  E8 00 00				call		printf_
+0521  83 C4 06				add		sp,0x0006
+
+    return restored ? 0 : 3;
+0524  83 7E F4 00			cmp		word ptr -0xc[bp],0x0000
+0528  74 07				je		L$59
+052A  C7 46 D0 00 00			mov		word ptr -0x30[bp],0x0000
+052F  EB 05				jmp		L$60
+0531				L$59:
+0531  C7 46 D0 03 00			mov		word ptr -0x30[bp],0x0003
+0536				L$60:
+0536  8B 46 D0				mov		ax,word ptr -0x30[bp]
+0539  89 46 EA				mov		word ptr -0x16[bp],ax
+
+}
+053C				L$61:
+053C  8B 46 EA				mov		ax,word ptr -0x16[bp]
+053F				L$62:
+053F  89 EC				mov		sp,bp
+0541  5D				pop		bp
+0542  5F				pop		di
+0543  5E				pop		si
+0544  59				pop		cx
+0545  5B				pop		bx
+0546  C3				ret		
+0547				L$63:
+
+Routine Size: 1031 bytes,    Routine Base: _TEXT + 0140
+
+No disassembly errors
+
+Segment: CONST WORD USE16 00000126 bytes
+0000				L$64:
+0000  61 64 64 00                                     add.
+0004				L$65:
+0004  73 75 62 00                                     sub.
+0008				L$66:
+0008  55 73 61 67 65 3A 20 48 39 49 4E 54 4F 20 5B 61 Usage: H9INTO [a
+0018  64 64 7C 73 75 62 20 61 20 62 5D 2C 20 73 69 67 dd|sub a b], sig
+0028  6E 65 64 20 69 6E 74 65 67 65 72 73 20 2D 33 32 ned integers -32
+0038  37 36 38 2E 2E 33 32 37 36 37 2E 00             768..32767..
+0044				L$67:
+0044  43 61 6E 6E 6F 74 20 69 6E 73 74 61 6C 6C 20 49 Cannot install I
+0054  4E 54 20 34 20 68 61 6E 64 6C 65 72 2E 00       NT 4 handler..
+0062				L$68:
+0062  31 36 2D 62 69 74 20 41 44 44 2F 53 55 42 20 2B 16-bit ADD/SUB +
+0072  20 49 4E 54 4F 3B 20 63 75 73 74 6F 6D 20 49 4E  INTO; custom IN
+0082  54 20 34 20 68 61 6E 64 6C 65 72 00             T 4 handler.
+008E				L$69:
+008E  25 64 20 25 63 20 25 64 3A 20 62 69 74 73 3D 25 %d %c %d: bits=%
+009E  30 34 58 20 43 46 3D 25 75 20 4F 46 3D 25 75 20 04X CF=%u OF=%u 
+00AE  74 72 61 70 73 3D 25 75 20 00                   traps=%u .
+00B8				L$70:
+00B8  4F 56 45 52 46 4C 4F 57 3B 20 65 78 61 63 74 3D OVERFLOW; exact=
+00C8  25 6C 64 20 28 6F 75 74 73 69 64 65 20 73 69 67 %ld (outside sig
+00D8  6E 65 64 20 31 36 2D 62 69 74 20 72 61 6E 67 65 ned 16-bit range
+00E8  29 0A 00                                        )..
+00EB				L$71:
+00EB  4F 4B 3B 20 72 65 73 75 6C 74 3D 25 6C 64 0A 00 OK; result=%ld..
+00FB				L$72:
+00FB  79 65 73 00                                     yes.
+00FF				L$73:
+00FF  4E 4F 00                                        NO.
+0102				L$74:
+0102  49 4E 54 20 34 20 72 65 73 74 6F 72 65 64 3A 20 INT 4 restored: 
+0112  25 73 3B 20 74 6F 74 61 6C 20 74 72 61 70 73 3D %s; total traps=
+0122  25 75 0A 00                                     %u..
+
+Segment: CONST2 WORD USE16 00000048 bytes
+0000				_examples:
+0000  FF 7F 01 00 00 00 00 80 FF FF 00 00 FF FF 01 00 ................
+0010  00 00 7B 00 C8 01 00 00 FF 7F 00 00 00 00 00 80 ..{.............
+0020  00 00 00 00 00 00 01 00 01 00 00 80 01 00 01 00 ................
+0030  FF 7F FF FF 01 00 FF FF FF FF 01 00 30 75 30 75 ............0u0u
+0040  00 00 E0 B1 E0 B1 00 00                         ........
+
+Segment: _DATA WORD USE16 0000000C bytes
+0000				_overflow_seen:
+0000  00 00                                           ..
+0002				_trap_count:
+0002  00 00                                           ..
+0004				_result_bits:
+0004  00 00                                           ..
+0006				_arithmetic_flags:
+0006  00 00                                           ..
+0008				_left_value:
+0008  00 00                                           ..
+000A				_right_value:
+000A  00 00                                           ..
+
+Segment: _BSS WORD USE16 000000DC bytes
+0000				_records:
+00D8				_old_vector:
+
+BSS Size: 220 bytes
+
+Segment: .debug_info BYTE USE32 00000609 bytes
+0000				L$75:
+0000  05 06 00 00 02 00                               ......
+0006  00 00 00 00                                     DD	offset L$77
+000A  02 06 08 06 00 00 44 3A 5C 48 6F 6D 65 77 6F 72 ......D:\Homewor
+001A  6B 5C 36 5C 48 55 49 5C 64 6F 73 5C 77 6F 72 6B k\6\HUI\dos\work
+002A  5C 48 39 49 4E 54 4F 2E 43 00                   \H9INTO.C.
+0034  00 00 00 00                                     DD	offset L$76
+0038  01 00 56 31 2E 30 20 57 41 54 43 4F 4D 00 00    ..V1.0 WATCOM..
+0047  00 00 00 00                                     DD	offset L$78
+004B  00 00 00 00 02                                  .....
+0050  04 00 00 00                                     DD	offset L$79
+0054  09 63 68 61 72 00 08 01 09 73 69 67 6E 65 64 20 .char....signed 
+0064  63 68 61 72 00 06 01 09 75 6E 73 69 67 6E 65 64 char....unsigned
+0074  20 63 68 61 72 00 08 01 09 73 68 6F 72 74 00 05  char....short..
+0084  02 09 75 6E 73 69 67 6E 65 64 20 73 68 6F 72 74 ..unsigned short
+0094  00 07 02 09 69 6E 74 00 05 02 09 75 6E 73 69 67 ....int....unsig
+00A4  6E 65 64 20 69 6E 74 00 07 02 09 6C 6F 6E 67 00 ned int....long.
+00B4  05 04 09 75 6E 73 69 67 6E 65 64 20 6C 6F 6E 67 ...unsigned long
+00C4  00 07 04 09 5F 5F 69 6E 74 36 34 00 05 08 09 75 ....__int64....u
+00D4  6E 73 69 67 6E 65 64 20 5F 5F 69 6E 74 36 34 00 nsigned __int64.
+00E4  07 08 09 5F 42 6F 6F 6C 00 07 01 2B 73 01 00 00 ..._Bool...+s...
+00F4  01 72 65 63 6F 72 64 00 12 36 01 61 00 02 30 22 .record..6.a..0"
+0104  97 00 00 00 36 01 62 00 02 32 22 97 00 00 00 36 ....6.b..2"....6
+0114  01 73 75 62 74 72 61 63 74 00 02 34 22 97 00 00 .subtract..4"...
+0124  00 36 01 62 69 74 73 00 02 36 22 9E 00 00 00 36 .6.bits..6"....6
+0134  01 66 6C 61 67 73 00 02 38 22 9E 00 00 00 36 01 .flags..8"....6.
+0144  74 72 61 70 73 00 02 3A 22 9E 00 00 00 36 01 6F traps..:"....6.o
+0154  76 65 72 66 6C 6F 77 00 02 3C 22 9E 00 00 00 36 verflow..<"....6
+0164  01 65 78 61 63 74 00 02 3E 22 AE 00 00 00 00 18 .exact..>"......
+0174  0C EF 00 00 00 D3 01 01 03 0A                   ..........
+017E  00 00                                           DW	seg _records
+0180  00 00 72 65 63 6F 72 64 73 00 03 03             ..records...
+018C  00 00                                           DW	offset _records
+018E  73 01 00 00 2B CA 01 00 00 01 65 78 61 6D 70 6C s...+.....exampl
+019E  65 00 06 36 01 61 00 02 30 22 97 00 00 00 36 01 e..6.a..0"....6.
+01AE  62 00 02 32 22 97 00 00 00 36 01 73 75 62 74 72 b..2"....6.subtr
+01BE  61 63 74 00 02 34 22 97 00 00 00 00 18 0C 92 01 act..4".........
+01CE  00 00 D3 01 01 03 0A                            .......
+01D5  00 00                                           DW	seg _examples
+01D7  00 00 65 78 61 6D 70 6C 65 73 00 03 03          ..examples...
+01E4  00 00                                           DW	offset _examples
+01E6  CA 01 00 00 09 76 6F 69 64 00 07 00 46 04 02 00 .....void...F...
+01F6  00 01 01 EA 01 00 00 C4 01 EA 01 00 00 00 10 02 ................
+0206  F2 01 00 00 0B 01 76 65 63 74 6F 72 5F 74 00 04 ......vector_t..
+0216  02 00 00 D3 01 01 03 0A                         ........
+021E  00 00                                           DW	seg _old_vector
+0220  01 00 6F 6C 64 5F 76 65 63 74 6F 72 00 03 03    ..old_vector...
+022F  00 00                                           DW	offset _old_vector
+0231  0A 02 00 00 D3 01 01 03 0A                      .........
+023A  00 00                                           DW	seg _arithmetic_flags
+023C  01 00 61 72 69 74 68 6D 65 74 69 63 5F 66 6C 61 ..arithmetic_fla
+024C  67 73 00 03 03                                  gs...
+0251  00 00                                           DW	offset _arithmetic_flags
+0253  9E 00 00 00 D3 01 01 03 0A                      .........
+025C  00 00                                           DW	seg _right_value
+025E  01 00 72 69 67 68 74 5F 76 61 6C 75 65 00 03 03 ..right_value...
+026E  00 00                                           DW	offset _right_value
+0270  97 00 00 00 D3 01 01 03 0A                      .........
+0279  00 00                                           DW	seg _left_value
+027B  01 00 6C 65 66 74 5F 76 61 6C 75 65 00 03 03    ..left_value...
+028A  00 00                                           DW	offset _left_value
+028C  97 00 00 00 D3 01 01 03 0A                      .........
+0295  00 00                                           DW	seg _trap_count
+0297  01 00 74 72 61 70 5F 63 6F 75 6E 74 00 03 03    ..trap_count...
+02A6  00 00                                           DW	offset _trap_count
+02A8  9E 00 00 00 D3 01 01 03 0A                      .........
+02B1  00 00                                           DW	seg _overflow_seen
+02B3  01 00 6F 76 65 72 66 6C 6F 77 5F 73 65 65 6E 00 ..overflow_seen.
+02C3  03 03                                           ..
+02C5  00 00                                           DW	offset _overflow_seen
+02C7  9E 00 00 00 D3 01 01 03 0A                      .........
+02D0  00 00                                           DW	seg _result_bits
+02D2  01 00 72 65 73 75 6C 74 5F 62 69 74 73 00 03 03 ..result_bits...
+02E2  00 00                                           DW	offset _result_bits
+02E4  9E 00 00 00 88 01 25 03 00 00 01 EA 01 00 00 18 ......%.........
+02F4  03 0A                                           ..
+02F6  00 00                                           DW	seg overflow_handler_
+02F8  6F 76 65 72 66 6C 6F 77 5F 68 61 6E 64 6C 65 72 overflow_handler
+0308  00 01 00 01 01 00 00 02 91 18                   ..........
+0312  00 00                                           DW	offset overflow_handler_
+0314  31 00                                           DW	offset installed_marker_
+0316  02 02 90 21 66 24 03 00 00                      ...!f$...
+031F  18 00                                           DW	offset L$1
+0321  22 00                                           DW	offset L$2
+0323  00 00 88 01 62 03 00 00 01 EA 01 00 00 0C 03 0A ....b...........
+0333  00 00                                           DW	seg installed_marker_
+0335  69 6E 73 74 61 6C 6C 65 64 5F 6D 61 72 6B 65 72 installed_marker
+0345  00 01 00 01 01 00 00 02 91 0C                   ..........
+034F  31 00                                           DW	offset installed_marker_
+0351  47 00                                           DW	offset restored_marker_
+0353  00 02 90 21 66 61 03 00 00                      ...!fa...
+035C  3D 00                                           DW	offset L$3
+035E  3E 00                                           DW	offset L$4
+0360  00 00 88 01 9E 03 00 00 01 EA 01 00 00 0C 03 0A ................
+0370  00 00                                           DW	seg restored_marker_
+0372  72 65 73 74 6F 72 65 64 5F 6D 61 72 6B 65 72 00 restored_marker.
+0382  01 00 01 01 00 00 02 91 0C                      .........
+038B  47 00                                           DW	offset restored_marker_
+038D  5D 00                                           DW	offset checked_add_
+038F  00 02 90 21 66 9D 03 00 00                      ...!f....
+0398  53 00                                           DW	offset L$5
+039A  54 00                                           DW	offset L$6
+039C  00 00 88 01 D6 03 00 00 01 EA 01 00 00 0C 03 0A ................
+03AC  00 00                                           DW	seg checked_add_
+03AE  63 68 65 63 6B 65 64 5F 61 64 64 00 01 00 01 01 checked_add.....
+03BE  00 00 02 91 0C                                  .....
+03C3  5D 00                                           DW	offset checked_add_
+03C5  84 00                                           DW	offset checked_sub_
+03C7  00 02 90 21 66 D5 03 00 00                      ...!f....
+03D0  69 00                                           DW	offset L$7
+03D2  7B 00                                           DW	offset L$8
+03D4  00 00 88 01 0E 04 00 00 01 EA 01 00 00 0C 03 0A ................
+03E4  00 00                                           DW	seg checked_sub_
+03E6  63 68 65 63 6B 65 64 5F 73 75 62 00 01 00 01 01 checked_sub.....
+03F6  00 00 02 91 0C                                  .....
+03FB  84 00                                           DW	offset checked_sub_
+03FD  AB 00                                           DW	offset parse_word_
+03FF  00 02 90 21 66 0D 04 00 00                      ...!f....
+0408  90 00                                           DW	offset L$9
+040A  A2 00                                           DW	offset L$10
+040C  00 00 88 01 AB 04 00 00 01 97 00 00 00 0B 03 0A ................
+041C  00 00                                           DW	seg parse_word_
+041E  70 61 72 73 65 5F 77 6F 72 64 00 01 00 01 01 00 parse_word......
+042E  00 02 91 0A                                     ....
+0432  AB 00                                           DW	offset parse_word_
+0434  40 01                                           DW	offset main_
+0436  00 02 90 21 10 01 54 00 00 00 C8 01 74 65 78 74 ...!..T.....text
+0446  00 02 91 7C 01 6B 3A 04 00 00 10 01 97 00 00 00 ...|.k:.........
+0456  C8 01 6F 75 74 00 02 91 78 01 6E 50 04 00 00 D2 ..out...x.nP....
+0466  01 01 00 01 2E 72 65 74 75 72 6E 00 01 6B 97 00 .....return..k..
+0476  00 00 66 AA 04 00 00                            ..f....
+047D  B6 00                                           DW	offset L$11
+047F  38 01                                           DW	offset L$21
+0481  10 01 54 00 00 00 D2 01 01 00 00 65 6E 64 00 02 ..T........end..
+0491  91 7A 81 04 00 00 D2 01 01 00 00 76 61 6C 75 65 .z.........value
+04A1  00 02 91 74 AE 00 00 00 00 00 88 01 07 06 00 00 ...t............
+04B1  01 97 00 00 00 0B 03 0A                         ........
+04B9  00 00                                           DW	seg main_
+04BB  6D 61 69 6E 00 01 00 01 01 00 00 02 91 0A       main..........
+04C9  40 01                                           DW	offset main_
+04CB  47 05                                           DW	offset L$63
+04CD  00 02 90 21 C8 01 61 72 67 63 00 02 91 72 01 6B ...!..argc...r.k
+04DD  97 00 00 00 10 01 81 04 00 00 C8 01 61 72 67 76 ............argv
+04ED  00 02 91 70 01 6E E1 04 00 00 D2 01 01 00 01 2E ...p.n..........
+04FD  72 65 74 75 72 6E 00 01 6B 97 00 00 00 66 06 06 return..k....f..
+050D  00 00                                           ..
+050F  4B 01                                           DW	offset L$22
+0511  3F 05                                           DW	offset L$62
+0513  D2 01 01 00 00 61 00 02 91 6C 97 00 00 00 D2 01 .....a...l......
+0523  01 00 00 62 00 02 91 6E 97 00 00 00 D2 01 01 00 ...b...n........
+0533  00 73 75 62 74 72 61 63 74 00 02 91 7C 97 00 00 .subtract...|...
+0543  00 D2 01 01 00 00 73 69 6E 67 6C 65 00 02 91 7E ......single...~
+0553  97 00 00 00 D2 01 01 00 00 72 65 73 74 6F 72 65 .........restore
+0563  64 00 02 91 74 97 00 00 00 D2 01 01 00 00 69 00 d...t.........i.
+0573  02 91 76 9E 00 00 00 D2 01 01 00 00 63 6F 75 6E ..v.........coun
+0583  74 00 02 91 78 9E 00 00 00 D2 01 01 00 00 73 74 t...x.........st
+0593  61 72 74 5F 63 6F 75 6E 74 00 02 91 7A 9E 00 00 art_count...z...
+05A3  00 D2 01 01 00 00 61 63 74 69 76 65 00 02 91 66 ......active...f
+05B3  0A 02 00 00 D2 01 01 00 00 61 66 74 65 72 00 02 .........after..
+05C3  91 62 0A 02 00 00 66 DD 05 00 00                .b....f....
+05CE  6E 01                                           DW	offset L$23
+05D0  EF 01                                           DW	offset L$33
+05D2  66 DC 05 00 00                                  f....
+05D7  BA 01                                           DW	offset L$29
+05D9  C8 01                                           DW	offset L$30
+05DB  00 00 66 E7 05 00 00                            ..f....
+05E2  50 02                                           DW	offset L$36
+05E4  6F 02                                           DW	offset L$37
+05E6  00 66 FB 05 00 00                               .f....
+05EC  82 02                                           DW	offset L$39
+05EE  B0 03                                           DW	offset L$46
+05F0  66 FA 05 00 00                                  f....
+05F5  88 02                                           DW	offset L$40
+05F7  BB 02                                           DW	offset L$41
+05F9  00 00 66 05 06 00 00                            ..f....
+0600  17 04                                           DW	offset L$51
+0602  F6 04                                           DW	offset L$55
+0604  00 00 00 00 00                                  .....
+
+Segment: .debug_pubnames BYTE USE32 000000FC bytes
+0000  F8 00 00 00 02 00                               ......
+0006  00 00 00 00                                     DD	offset L$75
+000A  47 05 00 00 19 02 00 00 6F 6C 64 5F 76 65 63 74 G.......old_vect
+001A  6F 72 00 35 02 00 00 61 72 69 74 68 6D 65 74 69 or.5...arithmeti
+002A  63 5F 66 6C 61 67 73 00 57 02 00 00 72 69 67 68 c_flags.W...righ
+003A  74 5F 76 61 6C 75 65 00 74 02 00 00 6C 65 66 74 t_value.t...left
+004A  5F 76 61 6C 75 65 00 90 02 00 00 74 72 61 70 5F _value.....trap_
+005A  63 6F 75 6E 74 00 AC 02 00 00 6F 76 65 72 66 6C count.....overfl
+006A  6F 77 5F 73 65 65 6E 00 CB 02 00 00 72 65 73 75 ow_seen.....resu
+007A  6C 74 5F 62 69 74 73 00 E8 02 00 00 6F 76 65 72 lt_bits.....over
+008A  66 6C 6F 77 5F 68 61 6E 64 6C 65 72 00 25 03 00 flow_handler.%..
+009A  00 69 6E 73 74 61 6C 6C 65 64 5F 6D 61 72 6B 65 .installed_marke
+00AA  72 00 62 03 00 00 72 65 73 74 6F 72 65 64 5F 6D r.b...restored_m
+00BA  61 72 6B 65 72 00 9E 03 00 00 63 68 65 63 6B 65 arker.....checke
+00CA  64 5F 61 64 64 00 D6 03 00 00 63 68 65 63 6B 65 d_add.....checke
+00DA  64 5F 73 75 62 00 0E 04 00 00 70 61 72 73 65 5F d_sub.....parse_
+00EA  77 6F 72 64 00 AB 04 00 00 6D 61 69 6E 00 00 00 word.....main...
+00FA  00 00                                           ..
+
+Segment: .debug_aranges BYTE USE32 00000030 bytes
+0000  2C 00 00 00 02 00                               ,.....
+0006  00 00 00 00                                     DD	offset L$75
+000A  02 02                                           ..
+000C  00 00                                           DW	offset overflow_handler_
+000E  00 00                                           DW	seg overflow_handler_
+0010  47 05                                           G.
+0012  00 00                                           DW	offset DGROUP:L$64
+0014  00 00                                           DW	seg DGROUP:L$64
+0016  26 01                                           &.
+0018  00 00                                           DW	offset DGROUP:_examples
+001A  00 00                                           DW	seg DGROUP:_examples
+001C  48 00                                           H.
+001E  00 00                                           DW	offset DGROUP:_overflow_seen
+0020  00 00                                           DW	seg DGROUP:_overflow_seen
+0022  0C 00                                           ..
+0024  00 00                                           DW	offset DGROUP:_records
+0026  00 00                                           DW	seg DGROUP:_records
+0028  DC 00 00 00 00 00 00 00                         ........
+
+Segment: .debug_line BYTE USE32 000000A9 bytes
+0000				L$76:
+0000  A5 00 00 00 02 00 10 00 00 00 01 00 FF 04 0A 00 ................
+0010  01 01 01 01 00 00 00 00 00 00 00 28 03 44 3A 5C ...........(.D:\
+0020  48 6F 6D 65 77 6F 72 6B 5C 36 5C 48 55 49 5C 64 Homework\6\HUI\d
+0030  6F 73 5C 77 6F 72 6B 5C 48 39 49 4E 54 4F 2E 43 os\work\H9INTO.C
+0040  00 00 00 00 00 03 02                            .......
+0047  00 00                                           DW	offset overflow_handler_
+0049  00 03 04                                        ...
+004C  00 00                                           DW	seg overflow_handler_
+004E  06 05 01 03 0F 01 6D 24 1C 49 64 65 3D 03 09 53 ......m$.Ide=..S
+005E  31 3D 03 09 53 03 03 2F 03 04 4F 30 64 08 30 28 1=..S../..O0d.0(
+006E  2C 20 03 0F 37 51 03 03 5B 30 08 49 24 2D 94 21 , ..7Q..[0.I$-.!
+007E  6C 50 54 4C 64 50 24 2D 19 4C 24 D9 3C 3C 44 D8 lPTLdP$-.L$.<<D.
+008E  94 A4 08 68 24 50 4C A8 18 24 4C 03 03 02 94 01 ...h$PL..$L.....
+009E  01 50 7C 14 7C 24 AC 6C 00 01 01                .P|.|$.l...
+
+Segment: .debug_loc BYTE USE32 00000000 bytes
+
+Segment: .debug_abbrev BYTE USE32 000000DD bytes
+0000				L$77:
+0000  06 11 01 01 13 03 08 10 06 13 0F 1B 08 25 08 42 .............%.B
+0010  0F 43 06 35 10 82 41 0B 83 41 06 00 00 09 24 00 .C.5..A..A....$.
+0020  03 08 3E 0B 0B 0B 00 00 2B 13 01 01 13 32 0B 03 ..>.....+....2..
+0030  08 0B 0F 00 00 36 0D 00 32 0B 03 08 38 0A 49 13 .....6..2...8.I.
+0040  00 00 18 01 00 37 0F 49 13 00 00 D3 01 34 00 32 .....7.I.....4.2
+0050  0B 46 0A 3F 0C 34 0C 03 08 02 0A 49 13 00 00 46 .F.?.4.....I...F
+0060  15 01 01 13 32 0B 27 0C 49 13 00 00 C4 01 05 00 ....2.'.I.......
+0070  49 13 00 00 10 0F 00 33 0B 49 13 00 00 0B 16 00 I......3.I......
+0080  32 0B 03 08 49 13 00 00 88 01 2E 01 01 13 32 0B 2...I.........2.
+0090  49 13 2C 0F 46 0A 03 08 3F 0C 20 0B 36 0B 27 0C I.,.F...?. .6.'.
+00A0  4C 0B 34 0C 2A 0A 11 01 12 01 33 0B 40 0A 00 00 L.4.*.....3.@...
+00B0  66 0B 01 01 13 11 01 12 01 00 00 C8 01 05 00 03 f...............
+00C0  08 02 0A 84 41 0A 49 13 00 00 D2 01 34 00 32 0B ....A.I.....4.2.
+00D0  3F 0C 34 0C 03 08 02 0A 49 13 00 00 00          ?.4.....I....
+
+Segment: .debug_macinfo BYTE USE32 00000001 bytes
+0000				L$78:
+0000  00                                              .
+
+Segment: .debug_str BYTE USE32 00000000 bytes
+
+Segment: .WATCOM_references BYTE USE32 00000004 bytes
+0000  00 00 00 00                                     ....
+0004				L$79:
+

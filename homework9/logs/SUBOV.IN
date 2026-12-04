@@ -1,0 +1,19 @@
+d 0:10 l4
+g 41
+r
+d 0:10 l4
+g ae
+r
+g 10
+r
+d ss:sp l6
+g 40
+r
+d ss:sp l6
+t
+r
+g 57
+r
+d 0:10 l4
+g
+q

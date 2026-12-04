@@ -1,0 +1,298 @@
+Open Watcom Linker Version 2.0beta1 Limited Availability
+Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
+Created on:       26/12/04 19:15:29
+Executable Image: H9INTO.EXE
+creating a DOS executable
+
+
+                        +------------+
+                        |   Groups   |
+                        +------------+
+
+Group                           Address              Size
+=====                           =======              ====
+
+DGROUP                          028f:0000            00000f60
+
+
+
+                        +--------------+
+                        |   Segments   |
+                        +--------------+
+
+Segment                Class          Group          Address         Size
+=======                =====          =====          =======         ====
+
+BEGTEXT                CODE           AUTO           0000:0000       00000007
+_TEXT                  CODE           AUTO           0000:0010       000028e0
+FAR_DATA               FAR_DATA       AUTO           028f:0000       00000000
+_NULL                  BEGDATA        DGROUP         028f:0000       00000020
+_AFTERNULL             BEGDATA        DGROUP         0291:0000       00000002
+CONST                  DATA           DGROUP         0291:0002       0000019c
+CONST2                 DATA           DGROUP         02aa:000e       0000014a
+_DATA                  DATA           DGROUP         02bf:0008       00000234
+XIB                    DATA           DGROUP         02e2:000c       00000000
+XI                     DATA           DGROUP         02e2:000c       00000012
+XIE                    DATA           DGROUP         02e3:000e       00000000
+YIB                    DATA           DGROUP         02e3:000e       00000000
+YI                     DATA           DGROUP         02e3:000e       0000000c
+YIE                    DATA           DGROUP         02e4:000a       00000000
+STRINGS                DATA           DGROUP         02e4:000a       00000000
+DATA                   DATA           DGROUP         02e4:000a       00000000
+_BSS                   BSS            DGROUP         02e4:000a       000001f9
+STACK                  STACK          DGROUP         0305:0000       00000800
+
+
+                        +----------------+
+                        |   Memory Map   |
+                        +----------------+
+
+* = unreferenced symbol
++ = symbol only referenced locally
+
+Address        Symbol
+=======        ======
+
+Module: H9INTO.OBJ(D:\Homework\6\HUI\dos\work\H9INTO.C)
+0000:0010+     overflow_handler_
+0000:0041+     installed_marker_
+0000:0057+     restored_marker_
+0000:006d+     checked_add_
+0000:0094+     checked_sub_
+0000:00bb+     parse_word_
+0000:0150      main_
+028f:0308+     _overflow_seen
+028f:030a+     _trap_count
+028f:030c+     _result_bits
+028f:030e+     _arithmetic_flags
+028f:0310+     _left_value
+028f:0312+     _right_value
+028f:0632+     _old_vector
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(errno.c)
+0000:0557      __get_errno_ptr_
+0000:055b      __get_doserrno_ptr_
+028f:0636+     _errno
+028f:0638+     __doserrno
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(strtol.c)
+0000:0752*     strtoul_
+0000:075a      strtol_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(strcmp.c)
+0000:0760      strcmp_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(puts.c)
+0000:0788      puts_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(d_getvec.c)
+0000:07ae      _dos_getvect_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(d_setvec.c)
+0000:07b9      _dos_setvect_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(printf.c)
+0000:07c6      printf_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(cstart)
+0000:0003*     ___begtext
+028f:0000*     __nullarea
+0000:07e6      _cstart_
+0000:08bb*     _Not_Enough_Memory_
+0000:09e6      __exit_
+0000:0a05      __do_exit_with_msg__
+0000:0a48      __GETDS
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(cmodel)
+0000:0a52      _small_code_
+0000:0a52*     CodeModelMismatch
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(argcv.c)
+028f:063a      __argc
+028f:063c      __argv
+028f:063e      ___argc
+028f:0640      ___argv
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(tolower.c)
+0000:0a52      tolower_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(istable.c)
+028f:0206      __IsTable
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(seterrno.c)
+0000:0a60      __set_errno_
+0000:0a6e*     __set_EDOM_
+0000:0a7a*     __set_ERANGE_
+0000:0a86*     __set_EINVAL_
+0000:0a95      __set_doserrno_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(i4m)
+0000:0a9e*     __I4M
+0000:0a9e      __U4M
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(iob.c)
+028f:03a0      ___iob
+028f:0642      ___OpenStreams
+028f:0644      ___ClosedStreams
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(fputs.c)
+0000:0ab6      fputs_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(fputc.c)
+0000:0b2d      fputc_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(fprtf.c)
+0000:0be2      __fprtf_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(xmsg.c)
+0000:0c79*     __exit_with_msg_
+0000:0c7c      __fatal_runtime_error_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(cmain086.c)
+0000:0c96      __CMain
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(initrtns.c)
+0000:0ce7*     __FInitRtns
+0000:0ceb      __InitRtns
+0000:0d46*     __FFiniRtns
+0000:0d4a      __FiniRtns
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(crwdata)
+028f:04b8      __curbrk
+028f:04c0      __STACKLOW
+028f:04c2      __STACKTOP
+028f:04c4      __cbyte
+028f:04c6      __child
+028f:04c8      __no87
+028f:04d6      ___FPE_handler
+028f:04ba      __psp
+028f:04ca      __get_ovl_stack
+028f:04ce      __restore_ovl_stack
+028f:04d2      __close_ovl_file
+028f:04da      __LpCmdLine
+028f:04de      __LpPgmName
+028f:04bc      __osmajor
+028f:04bd      __osminor
+028f:04be      __osmode
+028f:04bf      __HShift
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(uselfn.c)
+028f:04e2      ___uselfn
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(dosseg)
+0000:0dae      __DOSseg__
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(initargv.c)
+0000:0daf      __Init_Argv_
+0000:0de0+     _getargv_
+0000:0f45      __Fini_Argv_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(initfile.c)
+0000:0f50      __InitFiles_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(ioexit.c)
+0000:1012*     fcloseall_
+0000:1017      __full_io_exit_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(flush.c)
+0000:101f      __flush_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(ioalloc.c)
+0000:1108      __ioalloc_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(prtf.c)
+0000:1174      __prtf_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(enterdb.c)
+0000:1cd9      __EnterWVIDEO_
+028f:04e4+     ___WD_Present
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(___argc.c)
+028f:0648      ____Argc
+028f:064a      ____Argv
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(amblksiz.c)
+028f:04e6      __amblksiz
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(exit.c)
+0000:1cf5+     __null_int23_exit_
+0000:1cf6      exit_
+0000:1d14*     _exit_
+028f:04e8+     ___int23_exit
+028f:04ea+     ___FPE_handler_exit
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(sgdef086)
+028f:053c      __Start_XI
+028f:054e      __End_XI
+028f:054e      __Start_YI
+028f:055a      __End_YI
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(histsplt.c)
+028f:064c      ___historical_splitparms
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(nmalloc.c)
+0000:1d24      _nmalloc_
+0000:1d24      malloc_
+028f:04ec      ___nheapbeg
+028f:04ee      ___MiniHeapRover
+028f:04f0      ___LargestSizeB4MiniHeapRover
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(nfree.c)
+0000:1ddd      _nfree_
+0000:1ddd      free_
+028f:064e+     ___MiniHeapFreeRover
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(fclose.c)
+0000:1e9e+     __doclose_
+0000:1f1f      __shutdown_stream_
+0000:1f30*     fclose_
+028f:0650+     ___RmTmpFileFn
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(freefp.c)
+0000:1f52      __freefp_
+0000:1f7f      __purgefp_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(__lseek.c)
+0000:1fa3      __lseek_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(qwrit.c)
+0000:1fdb      __qwrite_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(fsync.c)
+0000:2031      fsync_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(chktty.c)
+0000:2034      __chktty_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(wctomb.c)
+0000:2059      wctomb_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(itoa.c)
+0000:2076+     utoa_
+0000:20bb      itoa_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(strupr.c)
+0000:20d6      strupr_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(noefgfmt.c)
+028f:04f2      ___EFG_printf
+028f:04f4*     ___EFG_scanf
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(mbisdbcs.c)
+028f:04f6      ___IsDBCS
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(mbislead.c)
+0000:2106*     _ismbblead_
+028f:0652      ___MBCSIsTable
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(lltoa.c)
+0000:211b      ulltoa_
+0000:21e0*     lltoa_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(ltoa.c)
+0000:2233      ultoa_
+0000:2286*     ltoa_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(nmemneed.c)
+0000:22a6      __nmemneed_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(mem.c)
+0000:22b0      __MemAllocator
+0000:237a      __MemFree
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(grownear.c)
+0000:2543+     __LastFree_
+0000:25aa      __ExpandDGROUP_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(_clse.c)
+0000:2684      __close_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(dosret.c)
+0000:26b3*     _dosretax_
+0000:26b8*     _dosret0_
+0000:26bf      __set_errno_dos_
+0000:270f*     __set_errno_dos_reterr_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(iomode.c)
+0000:2719      __GetIOMode_
+0000:2730      __SetIOMode_nogrow_
+028f:050c+     ___NFiles
+028f:050e+     ___init_mode
+028f:0536+     ___io_mode
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(filedos.c)
+0000:2745*     _dos_close_
+0000:2751      _dos_commit_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(isatt.c)
+0000:275f      isatty_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(alphabet.c)
+028f:0198      ___Alphabet
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(mbinit.c)
+0000:27af      __mbinit_
+028f:0538+     ___MBCodePage
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(heapen.c)
+0000:287f*     _heapenable_
+028f:053a      ___heap_enabled
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(sbrk.c)
+0000:288b*     sbrk_
+0000:288f      __brk_
+Module: D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib(doserror)
+0000:28e4      __doserror_
+
+
+                        +--------------------+
+                        |   Libraries Used   |
+                        +--------------------+
+
+D:\Homework\6\HUI\tools\watcom/lib286/dos\clibs.lib
+
+
+                        +-----------------------+
+                        |   Linker Statistics   |
+                        +-----------------------+
+
+Stack size:  0800 (2048.)
+Memory size:  3850 (14416.)
+Entry point address: 0000:07e6
+Link time: 00:00.00

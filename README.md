@@ -12,6 +12,7 @@
 | [作业6](homework6/) | 月历：1900～2099、三种传参、双代码段、远调用与跳转及 C 反汇编 | [Markdown](homework6/作业6_输出日历.md) | [src](homework6/src/) | [bin](homework6/bin/) |
 | [作业7](homework7/) | 多模块月历：五个源文件、共用宏、近/远调用与栈的单步对比 | [Markdown](homework7/作业7_多模块输出日历.md) | [src](homework7/src/) | [bin](homework7/bin/) |
 | [作业8](homework8/) | 工资计算：21 年数据、16 字节记录、32 位除法与四列输出 | [Markdown](homework8/作业8_工资计算.md) | [src](homework8/src/) | [bin](homework8/bin/) |
+| [作业9](homework9/) | C 内联汇编、INTO、重写 4 号中断、溢出报告及原向量恢复 | [Markdown](homework9/作业9_重写溢出中断服务程序.md) | [src](homework9/src/) | [bin](homework9/bin/) |
 | [课堂练习1](classwork1/) | 进制转换：1至2位十六进制转十进制，追加十进制转十六进制 | [Markdown](classwork1/课堂练习1_进制转换.md) | [src](classwork1/src/) | [bin](classwork1/bin/) |
 | [课堂练习2](classwork2/) | BIOS 中断：键盘读取、字符回显、左右 Shift 退出，不调用 INT 21H | [Markdown](classwork2/课堂练习2_BIOS中断调用.md) | [src](classwork2/src/) | [bin](classwork2/bin/) |
 
@@ -91,6 +92,13 @@ homework8/          第八次作业：工资计算
   output/          21 年数据及边界用例输出
   tests/           构建与验证脚本
   作业8_工资计算.md
+homework9/          第九次作业：重写溢出中断服务程序
+  src/             C 内联汇编与构建批处理
+  bin/             H9INTO.EXE
+  output/          12 组加减运算演示
+  logs/            反汇编、INTO/IRET 现场与向量恢复记录
+  tests/           算术边界、输入和中断路径验证脚本
+  作业9_重写溢出中断服务程序.md
 classwork1/         课堂练习1，独立编号
   src/             两份 ASM 和编译批处理
   bin/             两份 DOS EXE
@@ -120,6 +128,7 @@ environment/       共用环境说明
 - 作业6：[4856/4856 项通过](homework6/验证结果.json)，两种实现覆盖全部 2400 个月份，并检查输入重试、三种传参、远调用返回和跳转范围。
 - 作业7：[2465/2465 项通过](homework7/验证结果.json)，多模块程序覆盖全部 2400 个月份，记录近调用、远调用和宏的 16 个观察点，并与作业6输出对照。
 - 作业8：[453/453 项通过](homework8/验证结果.json)，核对全部 21 行表布局和四列输出，并验证 32 位除法、十进制转换及溢出边界。
+- 作业9：[193/193 项通过](homework9/验证结果.json)，验证 162 组算术用例、7 组非法参数，以及 INTO、IRET、寄存器和原中断向量恢复。
 - 课堂练习1：[795/795 项通过](classwork1/验证结果.json)，787个输入用例通过，覆盖全部 `00～FF` 数值、十进制边界和非法输入重试。
 - 课堂练习2：[169/169 项通过](classwork2/验证结果.json)，覆盖 95 个可打印字符、回车退格、键盘状态、左右 Shift 单独退出与 PSP 返回路径。
 
