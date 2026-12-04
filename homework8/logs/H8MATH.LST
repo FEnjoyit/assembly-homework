@@ -1,0 +1,74 @@
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Page     1-1
+
+
+				; Unsigned 32-bit / 16-bit division without a 1
+				6-bit quotient overflow. 
+ 0000				CODESEG SEGMENT PARA PUBLIC 'CODE' 
+				    ASSUME CS:CODESEG 
+				    PUBLIC DIV32,DIV_HIGH,DIV_LOW,DIV_RETURN 
+				; Input DX:AX = dividend, BX = divisor. 
+				; Output DX:AX = quotient, CX = remainder, CF=0
+				. 
+				; If BX=0: CF=1, input registers unchanged. SI 
+				and DI are preserved. 
+ 0000				DIV32 PROC NEAR 
+ 0000  56			    PUSH SI 
+ 0001  57			    PUSH DI 
+ 0002  0B DB			    OR BX,BX 
+ 0004  74 16			    JZ DIV_ZERO 
+ 0006  8B F0			    MOV SI,AX 
+ 0008  8B C2			    MOV AX,DX 
+ 000A  33 D2			    XOR DX,DX 
+ 000C				DIV_HIGH: 
+ 000C  F7 F3			    DIV BX 
+ 000E  8B F8			    MOV DI,AX 
+ 0010  8B C6			    MOV AX,SI 
+ 0012				DIV_LOW: 
+ 0012  F7 F3			    DIV BX 
+ 0014  8B CA			    MOV CX,DX 
+ 0016  8B D7			    MOV DX,DI 
+ 0018  5F			    POP DI 
+ 0019  5E			    POP SI 
+ 001A  F8			    CLC 
+ 001B				DIV_RETURN: 
+ 001B  C3			    RET 
+ 001C				DIV_ZERO: 
+ 001C  5F			    POP DI 
+ 001D  5E			    POP SI 
+ 001E  F9			    STC 
+ 001F  C3			    RET 
+ 0020				DIV32 ENDP 
+ 0020				CODESEG ENDS 
+				END 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Symbols-1
+
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+CODESEG  . . . . . . . . . . . .  	0020	PARA	PUBLIC	'CODE'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+DIV32  . . . . . . . . . . . . .  	N PROC	0000	CODESEG	Global	Length = 0020
+DIV_HIGH . . . . . . . . . . . .  	L NEAR	000C	CODESEG	Global
+DIV_LOW  . . . . . . . . . . . .  	L NEAR	0012	CODESEG	Global
+DIV_RETURN . . . . . . . . . . .  	L NEAR	001B	CODESEG	Global
+DIV_ZERO . . . . . . . . . . . .  	L NEAR	001C	CODESEG
+
+@FILENAME  . . . . . . . . . . .  	TEXT  H8MATH		
+
+
+     36 Source  Lines
+     36 Total   Lines
+      9 Symbols
+
+  51154 + 438734 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

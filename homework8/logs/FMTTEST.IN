@@ -1,0 +1,310 @@
+tm 1
+t
+t
+t
+t
+r bx
+1234
+r si
+1357
+r di
+2468
+r bp
+369c
+r ax
+0
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+1
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+9
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+a
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+b
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+63
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+64
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+65
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+3e7
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+3e8
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+3e9
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+270f
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+2710
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+2711
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+ffff
+r dx
+0
+r ip
+f8
+g fb
+r
+r ax
+0
+r dx
+1
+r ip
+f8
+g fb
+r
+r ax
+869f
+r dx
+1
+r ip
+f8
+g fb
+r
+r ax
+86a0
+r dx
+1
+r ip
+f8
+g fb
+r
+r ax
+86a1
+r dx
+1
+r ip
+f8
+g fb
+r
+r ax
+ffff
+r dx
+9
+r ip
+f8
+g fb
+r
+r ax
+0
+r dx
+a
+r ip
+f8
+g fb
+r
+r ax
+423f
+r dx
+f
+r ip
+f8
+g fb
+r
+r ax
+4240
+r dx
+f
+r ip
+f8
+g fb
+r
+r ax
+4241
+r dx
+f
+r ip
+f8
+g fb
+r
+r ax
+9768
+r dx
+5a
+r ip
+f8
+g fb
+r
+r ax
+967f
+r dx
+98
+r ip
+f8
+g fb
+r
+r ax
+9680
+r dx
+98
+r ip
+f8
+g fb
+r
+r ax
+9681
+r dx
+98
+r ip
+f8
+g fb
+r
+r ax
+e0ff
+r dx
+5f5
+r ip
+f8
+g fb
+r
+r ax
+e100
+r dx
+5f5
+r ip
+f8
+g fb
+r
+r ax
+e101
+r dx
+5f5
+r ip
+f8
+g fb
+r
+r ax
+c9ff
+r dx
+3b9a
+r ip
+f8
+g fb
+r
+r ax
+ca00
+r dx
+3b9a
+r ip
+f8
+g fb
+r
+r ax
+ca01
+r dx
+3b9a
+r ip
+f8
+g fb
+r
+r ax
+ffff
+r dx
+7fff
+r ip
+f8
+g fb
+r
+r ax
+1
+r dx
+fffe
+r ip
+f8
+g fb
+r
+r ax
+ffff
+r dx
+ffff
+r ip
+f8
+g fb
+r
+q

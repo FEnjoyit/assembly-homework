@@ -1,0 +1,14 @@
+tm 1
+t
+t
+t
+t
+g d
+e es:0 32 30 34 30
+e es:5 40 e2 01 00
+e es:a 0c 00
+e es:d 28 23
+r ip
+f
+g
+q

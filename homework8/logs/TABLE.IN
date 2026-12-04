@@ -1,0 +1,17 @@
+tm 1
+t
+t
+t
+t
+g d
+r
+d es:0 l20
+d es:140 l10
+n d:\tests\h8\TABLE.BIN
+r bx
+0
+r cx
+150
+w es:0
+g
+q

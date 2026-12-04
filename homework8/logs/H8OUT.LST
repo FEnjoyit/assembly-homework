@@ -1,0 +1,206 @@
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Page     1-1
+
+
+				; Read only the binary destination table and fo
+				rmat four aligned columns. 
+ 0000				TABLESEG SEGMENT PARA PUBLIC 'DATA' 
+				    EXTRN ROWS:BYTE 
+ 0000				TABLESEG ENDS 
+ 0000				CODESEG SEGMENT PARA PUBLIC 'CODE' 
+				    ASSUME CS:CODESEG,ES:TABLESEG 
+				    EXTRN DIV32:NEAR 
+				    PUBLIC PRINT_TABLE,PRINT_U32,PRINT_CHAR,NEW
+				LINE 
+				    PUBLIC FORMAT_CALL,FORMAT_RETURN,PRINT_DIV,
+				PRINT_DIV_RETURN 
+ 0000				PRINT_TABLE PROC NEAR 
+ 0000  50			    PUSH AX 
+ 0001  53			    PUSH BX 
+ 0002  51			    PUSH CX 
+ 0003  52			    PUSH DX 
+ 0004  56			    PUSH SI 
+ 0005  57			    PUSH DI 
+ 0006  55			    PUSH BP 
+ 0007  BF 0000 E		    MOV DI,OFFSET ROWS 
+ 000A  BD 0015			    MOV BP,21 
+ 000D				TABLE_ROW: 
+ 000D  8B F7			    MOV SI,DI 
+ 000F  B9 0004			    MOV CX,4 
+ 0012				YEAR_CHAR: 
+ 0012  26: 8A 14		    MOV DL,ES:[SI] 
+ 0015  E8 009C R		    CALL PRINT_CHAR 
+ 0018  46			    INC SI 
+ 0019  E2 F7			    LOOP YEAR_CHAR 
+ 001B  B9 000C			    MOV CX,12 
+ 001E  E8 008E R		    CALL PRINT_SPACES 
+ 0021  26: 8B 45 05		    MOV AX,WORD PTR ES:[DI+5] 
+ 0025  26: 8B 55 07		    MOV DX,WORD PTR ES:[DI+7] 
+ 0029  B9 0010			    MOV CX,16 
+ 002C  E8 0055 R		    CALL PRINT_FIELD 
+ 002F  26: 8B 45 0A		    MOV AX,WORD PTR ES:[DI+10] 
+ 0033  33 D2			    XOR DX,DX 
+ 0035  B9 0010			    MOV CX,16 
+ 0038  E8 0055 R		    CALL PRINT_FIELD 
+ 003B  26: 8B 45 0D		    MOV AX,WORD PTR ES:[DI+13] 
+ 003F  33 D2			    XOR DX,DX 
+ 0041  E8 0066 R		    CALL PRINT_U32 
+ 0044  E8 00A3 R		    CALL NEWLINE 
+ 0047  83 C7 10			    ADD DI,16 
+ 004A  4D			    DEC BP 
+ 004B  75 C0			    JNZ TABLE_ROW 
+ 004D  5D			    POP BP 
+ 004E  5F			    POP DI 
+ 004F  5E			    POP SI 
+ 0050  5A			    POP DX 
+ 0051  59			    POP CX 
+ 0052  5B			    POP BX 
+ 0053  58			    POP AX 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Page     1-2
+
+
+ 0054  C3			    RET 
+ 0055				PRINT_TABLE ENDP 
+				 
+				; DX:AX value, CX field width (16 here). Left a
+				ligned; preserve registers. 
+ 0055				PRINT_FIELD PROC NEAR 
+ 0055  50			    PUSH AX 
+ 0056  51			    PUSH CX 
+ 0057  51			    PUSH CX 
+ 0058				FORMAT_CALL: 
+ 0058  E8 0066 R		    CALL PRINT_U32 
+ 005B				FORMAT_RETURN: 
+ 005B  58			    POP AX 
+ 005C  2B C1			    SUB AX,CX 
+ 005E  8B C8			    MOV CX,AX 
+ 0060  E8 008E R		    CALL PRINT_SPACES 
+ 0063  59			    POP CX 
+ 0064  58			    POP AX 
+ 0065  C3			    RET 
+ 0066				PRINT_FIELD ENDP 
+				 
+				; DX:AX unsigned value, including 0 and FFFFFFF
+				FH. 
+				; Return CX = digit count. Preserve AX, BX, DX,
+				 SI, DI, BP. 
+ 0066				PRINT_U32 PROC NEAR 
+ 0066  50			    PUSH AX 
+ 0067  53			    PUSH BX 
+ 0068  52			    PUSH DX 
+ 0069  56			    PUSH SI 
+ 006A  57			    PUSH DI 
+ 006B  33 FF			    XOR DI,DI 
+ 006D  BB 000A			    MOV BX,10 
+ 0070				DECIMAL_NEXT: 
+ 0070				PRINT_DIV: 
+ 0070  E8 0000 E		    CALL DIV32 
+ 0073				PRINT_DIV_RETURN: 
+ 0073  51			    PUSH CX 
+ 0074  47			    INC DI 
+ 0075  8B F2			    MOV SI,DX 
+ 0077  0B F0			    OR SI,AX 
+ 0079  75 F5			    JNZ DECIMAL_NEXT 
+ 007B  8B CF			    MOV CX,DI 
+ 007D				DECIMAL_WRITE: 
+ 007D  5A			    POP DX 
+ 007E  80 C2 30			    ADD DL,'0' 
+ 0081  E8 009C R		    CALL PRINT_CHAR 
+ 0084  E2 F7			    LOOP DECIMAL_WRITE 
+ 0086  8B CF			    MOV CX,DI 
+ 0088  5F			    POP DI 
+ 0089  5E			    POP SI 
+ 008A  5A			    POP DX 
+ 008B  5B			    POP BX 
+ 008C  58			    POP AX 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Page     1-3
+
+
+ 008D  C3			    RET 
+ 008E				PRINT_U32 ENDP 
+				 
+ 008E				PRINT_SPACES PROC NEAR 
+ 008E  51			    PUSH CX 
+ 008F  52			    PUSH DX 
+ 0090  E3 07			    JCXZ SPACES_END 
+ 0092  B2 20			    MOV DL,' ' 
+ 0094				SPACES_NEXT: 
+ 0094  E8 009C R		    CALL PRINT_CHAR 
+ 0097  E2 FB			    LOOP SPACES_NEXT 
+ 0099				SPACES_END: 
+ 0099  5A			    POP DX 
+ 009A  59			    POP CX 
+ 009B  C3			    RET 
+ 009C				PRINT_SPACES ENDP 
+ 009C				PRINT_CHAR PROC NEAR 
+ 009C  50			    PUSH AX 
+ 009D  B4 02			    MOV AH,02H 
+ 009F  CD 21			    INT 21H 
+ 00A1  58			    POP AX 
+ 00A2  C3			    RET 
+ 00A3				PRINT_CHAR ENDP 
+ 00A3				NEWLINE PROC NEAR 
+ 00A3  52			    PUSH DX 
+ 00A4  B2 0D			    MOV DL,13 
+ 00A6  E8 009C R		    CALL PRINT_CHAR 
+ 00A9  B2 0A			    MOV DL,10 
+ 00AB  E8 009C R		    CALL PRINT_CHAR 
+ 00AE  5A			    POP DX 
+ 00AF  C3			    RET 
+ 00B0				NEWLINE ENDP 
+ 00B0				CODESEG ENDS 
+				END 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Symbols-1
+
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+CODESEG  . . . . . . . . . . . .  	00B0	PARA	PUBLIC	'CODE'
+TABLESEG . . . . . . . . . . . .  	0000	PARA	PUBLIC	'DATA'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+DECIMAL_NEXT . . . . . . . . . .  	L NEAR	0070	CODESEG
+DECIMAL_WRITE  . . . . . . . . .  	L NEAR	007D	CODESEG
+DIV32  . . . . . . . . . . . . .  	L NEAR	0000	CODESEG	External
+
+FORMAT_CALL  . . . . . . . . . .  	L NEAR	0058	CODESEG	Global
+FORMAT_RETURN  . . . . . . . . .  	L NEAR	005B	CODESEG	Global
+
+NEWLINE  . . . . . . . . . . . .  	N PROC	00A3	CODESEG	Global	Length = 000D
+
+PRINT_CHAR . . . . . . . . . . .  	N PROC	009C	CODESEG	Global	Length = 0007
+PRINT_DIV  . . . . . . . . . . .  	L NEAR	0070	CODESEG	Global
+PRINT_DIV_RETURN . . . . . . . .  	L NEAR	0073	CODESEG	Global
+PRINT_FIELD  . . . . . . . . . .  	N PROC	0055	CODESEG	Length = 0011
+PRINT_SPACES . . . . . . . . . .  	N PROC	008E	CODESEG	Length = 000E
+PRINT_TABLE  . . . . . . . . . .  	N PROC	0000	CODESEG	Global	Length = 0055
+PRINT_U32  . . . . . . . . . . .  	N PROC	0066	CODESEG	Global	Length = 0028
+
+ROWS . . . . . . . . . . . . . .  	V BYTE	0000	TABLESEG	External
+
+SPACES_END . . . . . . . . . . .  	L NEAR	0099	CODESEG
+SPACES_NEXT  . . . . . . . . . .  	L NEAR	0094	CODESEG
+
+TABLE_ROW  . . . . . . . . . . .  	L NEAR	000D	CODESEG
+
+YEAR_CHAR  . . . . . . . . . . .  	L NEAR	0012	CODESEG
+
+@FILENAME  . . . . . . . . . . .  	TEXT  H8OUT		
+
+
+    136 Source  Lines
+    136 Total   Lines
+     24 Symbols
+
+  50864 + 439024 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

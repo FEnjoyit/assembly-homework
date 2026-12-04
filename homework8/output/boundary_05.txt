@@ -1,0 +1,1 @@
+Error: employee count is zero or average exceeds 65535.

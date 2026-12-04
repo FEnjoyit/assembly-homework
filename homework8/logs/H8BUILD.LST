@@ -1,0 +1,122 @@
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Page     1-1
+
+
+				; Copy source arrays to ES:ROWS, then calculate
+				 unsigned integer averages. 
+ 0000				DATASEG SEGMENT PARA PUBLIC 'DATA' 
+				    EXTRN YEARS:BYTE,INCOME:DWORD,STAFF:WORD 
+ 0000				DATASEG ENDS 
+ 0000				TABLESEG SEGMENT PARA PUBLIC 'DATA' 
+				    EXTRN ROWS:BYTE 
+ 0000				TABLESEG ENDS 
+ 0000				CODESEG SEGMENT PARA PUBLIC 'CODE' 
+				    ASSUME CS:CODESEG,DS:DATASEG,ES:TABLESEG 
+				    EXTRN DIV32:NEAR 
+				    PUBLIC BUILD_TABLE,BUILD_ROW,BUILD_DIV,BUIL
+				D_DIV_RETURN,STORE_AVG 
+ 0000				BUILD_TABLE PROC NEAR 
+ 0000  50			    PUSH AX 
+ 0001  53			    PUSH BX 
+ 0002  51			    PUSH CX 
+ 0003  52			    PUSH DX 
+ 0004  56			    PUSH SI 
+ 0005  57			    PUSH DI 
+ 0006  33 F6			    XOR SI,SI 
+ 0008  BF 0000 E		    MOV DI,OFFSET ROWS 
+ 000B  B9 0015			    MOV CX,21 
+ 000E				BUILD_ROW: 
+ 000E  8B 84 0000 E		    MOV AX,WORD PTR YEARS[SI] 
+ 0012  26: 89 05		    MOV WORD PTR ES:[DI],AX 
+ 0015  8B 84 0002 E		    MOV AX,WORD PTR YEARS[SI+2] 
+ 0019  26: 89 45 02		    MOV WORD PTR ES:[DI+2],AX 
+ 001D  8B 84 0000 E		    MOV AX,WORD PTR INCOME[SI] 
+ 0021  26: 89 45 05		    MOV WORD PTR ES:[DI+5],AX 
+ 0025  8B 84 0002 E		    MOV AX,WORD PTR INCOME[SI+2] 
+ 0029  26: 89 45 07		    MOV WORD PTR ES:[DI+7],AX 
+ 002D  8B DE			    MOV BX,SI 
+ 002F  D1 EB			    SHR BX,1 
+ 0031  8B 87 0000 E		    MOV AX,STAFF[BX] 
+ 0035  26: 89 45 0A		    MOV WORD PTR ES:[DI+10],AX 
+				    ; Read back the copied binary fields. Divis
+				ion returns a 32-bit quotient. 
+ 0039  26: 8B 45 05		    MOV AX,WORD PTR ES:[DI+5] 
+ 003D  26: 8B 55 07		    MOV DX,WORD PTR ES:[DI+7] 
+ 0041  26: 8B 5D 0A		    MOV BX,WORD PTR ES:[DI+10] 
+ 0045  51			    PUSH CX 
+ 0046				BUILD_DIV: 
+ 0046  E8 0000 E		    CALL DIV32 
+ 0049				BUILD_DIV_RETURN: 
+ 0049  59			    POP CX 
+ 004A  72 13			    JC BUILD_BAD 
+ 004C  0B D2			    OR DX,DX 
+ 004E  75 0F			    JNZ BUILD_BAD 
+ 0050				STORE_AVG: 
+ 0050  26: 89 45 0D		    MOV WORD PTR ES:[DI+13],AX 
+ 0054  83 C6 04			    ADD SI,4 
+ 0057  83 C7 10			    ADD DI,16 
+ 005A  E2 B2			    LOOP BUILD_ROW 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Page     1-2
+
+
+ 005C  F8			    CLC 
+ 005D  EB 01			    JMP SHORT BUILD_END 
+ 005F				BUILD_BAD: 
+ 005F  F9			    STC 
+ 0060				BUILD_END: 
+ 0060  5F			    POP DI 
+ 0061  5E			    POP SI 
+ 0062  5A			    POP DX 
+ 0063  59			    POP CX 
+ 0064  5B			    POP BX 
+ 0065  58			    POP AX 
+ 0066  C3			    RET 
+ 0067				BUILD_TABLE ENDP 
+ 0067				CODESEG ENDS 
+				END 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Symbols-1
+
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+CODESEG  . . . . . . . . . . . .  	0067	PARA	PUBLIC	'CODE'
+DATASEG  . . . . . . . . . . . .  	0000	PARA	PUBLIC	'DATA'
+TABLESEG . . . . . . . . . . . .  	0000	PARA	PUBLIC	'DATA'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+BUILD_BAD  . . . . . . . . . . .  	L NEAR	005F	CODESEG
+BUILD_DIV  . . . . . . . . . . .  	L NEAR	0046	CODESEG	Global
+BUILD_DIV_RETURN . . . . . . . .  	L NEAR	0049	CODESEG	Global
+BUILD_END  . . . . . . . . . . .  	L NEAR	0060	CODESEG
+BUILD_ROW  . . . . . . . . . . .  	L NEAR	000E	CODESEG	Global
+BUILD_TABLE  . . . . . . . . . .  	N PROC	0000	CODESEG	Global	Length = 0067
+
+DIV32  . . . . . . . . . . . . .  	L NEAR	0000	CODESEG	External
+
+INCOME . . . . . . . . . . . . .  	V DWORD	0000	DATASEG	External
+
+ROWS . . . . . . . . . . . . . .  	V BYTE	0000	TABLESEG	External
+
+STAFF  . . . . . . . . . . . . .  	V WORD	0000	DATASEG	External
+STORE_AVG  . . . . . . . . . . .  	L NEAR	0050	CODESEG	Global
+
+YEARS  . . . . . . . . . . . . .  	V BYTE	0000	DATASEG	External
+
+@FILENAME  . . . . . . . . . . .  	TEXT  H8BUILD		
+
+
+     66 Source  Lines
+     66 Total   Lines
+     19 Symbols
+
+  50850 + 439038 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

@@ -11,6 +11,7 @@
 | [作业5](homework5/) | 递归求斐波那契数，支持 1～100、栈跟踪及 C 反汇编 | [Markdown](homework5/作业5_递归调用.md) | [src](homework5/src/) | [bin](homework5/bin/) |
 | [作业6](homework6/) | 月历：1900～2099、三种传参、双代码段、远调用与跳转及 C 反汇编 | [Markdown](homework6/作业6_输出日历.md) | [src](homework6/src/) | [bin](homework6/bin/) |
 | [作业7](homework7/) | 多模块月历：五个源文件、共用宏、近/远调用与栈的单步对比 | [Markdown](homework7/作业7_多模块输出日历.md) | [src](homework7/src/) | [bin](homework7/bin/) |
+| [作业8](homework8/) | 工资计算：21 年数据、16 字节记录、32 位除法与四列输出 | [Markdown](homework8/作业8_工资计算.md) | [src](homework8/src/) | [bin](homework8/bin/) |
 | [课堂练习1](classwork1/) | 进制转换：1至2位十六进制转十进制，追加十进制转十六进制 | [Markdown](classwork1/课堂练习1_进制转换.md) | [src](classwork1/src/) | [bin](classwork1/bin/) |
 
 ## 运行环境
@@ -82,6 +83,13 @@ homework7/          第七次作业：多模块实现输出日历
   output/          月历与输入重试示例
   tests/           构建、全部月份与 CALL/RET 验证脚本
   作业7_多模块输出日历.md
+homework8/          第八次作业：工资计算
+  src/             主程序、数据、建表、显示、除法五个模块
+  bin/             链接后的 H8PAY.EXE
+  logs/            编译、表内存、除法单步和边界测试记录
+  output/          21 年数据及边界用例输出
+  tests/           构建与验证脚本
+  作业8_工资计算.md
 classwork1/         课堂练习1，独立编号
   src/             两份 ASM 和编译批处理
   bin/             两份 DOS EXE
@@ -103,6 +111,7 @@ environment/       共用环境说明
 - 作业5：[255/255 项通过](homework5/验证结果.json)，两种递归实现覆盖全部 1～100，记录 18 次调用和返回及最大输入的栈峰值。
 - 作业6：[4856/4856 项通过](homework6/验证结果.json)，两种实现覆盖全部 2400 个月份，并检查输入重试、三种传参、远调用返回和跳转范围。
 - 作业7：[2465/2465 项通过](homework7/验证结果.json)，多模块程序覆盖全部 2400 个月份，记录近调用、远调用和宏的 16 个观察点，并与作业6输出对照。
+- 作业8：[453/453 项通过](homework8/验证结果.json)，核对全部 21 行表布局和四列输出，并验证 32 位除法、十进制转换及溢出边界。
 - 课堂练习1：[795/795 项通过](classwork1/验证结果.json)，787个输入用例通过，覆盖全部 `00～FF` 数值、十进制边界和非法输入重试。
 
 运行和反汇编记录保留在各作业的 `logs` 中，包含对应源码和 EXE 的校验值。

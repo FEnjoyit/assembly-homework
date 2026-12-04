@@ -1,0 +1,104 @@
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Page     1-1
+
+
+				; Source arrays and the exact 21 * 16-byte dest
+				ination table. 
+ 0000				DATASEG SEGMENT PARA PUBLIC 'DATA' 
+				    PUBLIC YEARS,INCOME,STAFF,ERROR_MSG 
+ 0000  31 39 37 35 31 39 37	YEARS DB '1975','1976','1977','1978','1979','19
+				80','1981' 
+       36 31 39 37 37 31 39	
+       37 38 31 39 37 39 31	
+       39 38 30 31 39 38 31	
+ 001C  31 39 38 32 31 39 38	      DB '1982','1983','1984','1985','1986','19
+				87','1988' 
+       33 31 39 38 34 31 39	
+       38 35 31 39 38 36 31	
+       39 38 37 31 39 38 38	
+ 0038  31 39 38 39 31 39 39	      DB '1989','1990','1991','1992','1993','19
+				94','1995' 
+       30 31 39 39 31 31 39	
+       39 32 31 39 39 33 31	
+       39 39 34 31 39 39 35	
+ 0054  10000000160000007E01	INCOME DD 16,22,382,1356,2390,8000,16000,24486,
+				50065,97479 
+       00004C05000056090000	
+       401F0000803E0000A65F	
+       000091C30000C77C0100	
+ 007C  812402008A0303007C47	       DD 140417,197514,345980,590827,803530,11
+				83000,1843000 
+       0500EB030900CA420C00	
+       180D1200381F1C00		
+ 0098  58192A002844390028F0	       DD 2759000,3753000,4649000,5937000 
+       460068975A00		
+ 00A8  0003 0007 0009 000D	STAFF DW 3,7,9,13,28,38,130,220,476,778,1001,14
+				42 
+       001C 0026 0082 00DC	
+       01DC 030A 03E9 05A2	
+ 00C0  08D2 0AE9 0FC5 1603	      DW 2258,2793,4037,5635,8226,11542,14430,1
+				5257,17800 
+       2022 2D16 385E 3B99	
+       4588			
+ 00D2  45 72 72 6F 72 3A 20	ERROR_MSG DB 'Error: employee count is zero or 
+				average exceeds 65535.',13,10,'$' 
+       65 6D 70 6C 6F 79 65	
+       65 20 63 6F 75 6E 74	
+       20 69 73 20 7A 65 72	
+       6F 20 6F 72 20 61 76	
+       65 72 61 67 65 20 65	
+       78 63 65 65 64 73 20	
+       36 35 35 33 35 2E 0D	
+       0A 24			
+ 010C				DATASEG ENDS 
+ 0000				TABLESEG SEGMENT PARA PUBLIC 'DATA' 
+				    PUBLIC ROWS 
+ 0000  0015[			ROWS DB 21 DUP ('year summ ne ?? ') 
+	   79 65 61 72 20	
+	   73 75 6D 6D 20	
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Page     1-2
+
+
+	   6E 65 20 3F 3F	
+	   20			
+			 ]	
+				
+ 0150				TABLESEG ENDS 
+				END 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Symbols-1
+
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+DATASEG  . . . . . . . . . . . .  	010C	PARA	PUBLIC	'DATA'
+TABLESEG . . . . . . . . . . . .  	0150	PARA	PUBLIC	'DATA'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+ERROR_MSG  . . . . . . . . . . .  	L BYTE	00D2	DATASEG	Global
+
+INCOME . . . . . . . . . . . . .  	L DWORD	0054	DATASEG	Global
+
+ROWS . . . . . . . . . . . . . .  	L BYTE	0000	TABLESEG	Global	Length = 0015
+
+STAFF  . . . . . . . . . . . . .  	L WORD	00A8	DATASEG	Global
+
+YEARS  . . . . . . . . . . . . .  	L BYTE	0000	DATASEG	Global
+
+@FILENAME  . . . . . . . . . . .  	TEXT  H8DATA		
+
+
+     18 Source  Lines
+     18 Total   Lines
+     10 Symbols
+
+  51190 + 438698 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

@@ -1,0 +1,63 @@
+-tm 1
+trace mode is 1 - INTs are traced
+-t
+AX=0E20 BX=0000 CX=05D0 DX=0000 SP=0200 BP=0000 SI=0000 DI=0000 
+DS=0DF0 ES=0DF0 SS=0E00 CS=0E46 IP=0003 NV UP EI PL ZR NA PE NC 
+0E46:0003 8ED8              MOV     DS,AX
+-t
+AX=0E20 BX=0000 CX=05D0 DX=0000 SP=0200 BP=0000 SI=0000 DI=0000 
+DS=0E20 ES=0DF0 SS=0E00 CS=0E46 IP=0005 NV UP EI PL ZR NA PE NC 
+0E46:0005 B8310E            MOV     AX,0E31
+-t
+AX=0E31 BX=0000 CX=05D0 DX=0000 SP=0200 BP=0000 SI=0000 DI=0000 
+DS=0E20 ES=0DF0 SS=0E00 CS=0E46 IP=0008 NV UP EI PL ZR NA PE NC 
+0E46:0008 8EC0              MOV     ES,AX
+-t
+AX=0E31 BX=0000 CX=05D0 DX=0000 SP=0200 BP=0000 SI=0000 DI=0000 
+DS=0E20 ES=0E31 SS=0E00 CS=0E46 IP=000A NV UP EI PL ZR NA PE NC 
+0E46:000A E82300            CALL    0030
+-g d
+AX=0E31 BX=0000 CX=05D0 DX=0000 SP=0200 BP=0000 SI=0000 DI=0000 
+DS=0E20 ES=0E31 SS=0E00 CS=0E46 IP=000D NV UP EI PL NZ NA PE NC 
+0E46:000D 7208              JB      0017
+-r
+AX=0E31 BX=0000 CX=05D0 DX=0000 SP=0200 BP=0000 SI=0000 DI=0000 
+DS=0E20 ES=0E31 SS=0E00 CS=0E46 IP=000D NV UP EI PL NZ NA PE NC 
+0E46:000D 7208              JB      0017
+-d es:0 l20
+0E31:0000  31 39 37 35 20 10 00 00-00 20 03 00 20 05 00 20 1975 .... .. .. 
+0E31:0010  31 39 37 36 20 16 00 00-00 20 07 00 20 03 00 20 1976 .... .. .. 
+-d es:140 l10
+0E31:0140  31 39 39 35 20 68 97 5A-00 20 88 45 20 4D 01 20 1995 h.Z. .E M. 
+-n d:\tests\h8\TABLE.BIN
+-r bx
+BX 0000  :0
+-r cx
+CX 05D0  :150
+-w es:0
+Writing 0150 bytes
+-g
+1975            16              3               5
+1976            22              7               3
+1977            382             9               42
+1978            1356            13              104
+1979            2390            28              85
+1980            8000            38              210
+1981            16000           130             123
+1982            24486           220             111
+1983            50065           476             105
+1984            97479           778             125
+1985            140417          1001            140
+1986            197514          1442            136
+1987            345980          2258            153
+1988            590827          2793            211
+1989            803530          4037            199
+1990            1183000         5635            209
+1991            1843000         8226            224
+1992            2759000         11542           239
+1993            3753000         14430           260
+1994            4649000         15257           304
+1995            5937000         17800           333
+
+Program terminated normally (0000)
+-q

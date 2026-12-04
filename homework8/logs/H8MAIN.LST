@@ -1,0 +1,91 @@
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Page     1-1
+
+
+				; Program entry, data/table segment initializat
+				ion and error handling. 
+ 0000				STACKSEG SEGMENT PARA STACK 'STACK' 
+ 0000  0100[			    DW 256 DUP (?) 
+	   ????			
+			 ]	
+				
+ 0200				STACKSEG ENDS 
+ 0000				DATASEG SEGMENT PARA PUBLIC 'DATA' 
+				    EXTRN ERROR_MSG:BYTE 
+ 0000				DATASEG ENDS 
+ 0000				TABLESEG SEGMENT PARA PUBLIC 'DATA' 
+				    EXTRN ROWS:BYTE 
+ 0000				TABLESEG ENDS 
+ 0000				CODESEG SEGMENT PARA PUBLIC 'CODE' 
+				    ASSUME CS:CODESEG,DS:DATASEG,ES:TABLESEG,SS
+				:STACKSEG 
+				    EXTRN BUILD_TABLE:NEAR,PRINT_TABLE:NEAR 
+				    PUBLIC START,BUILD_CALL,TABLE_DONE,PRINT_CA
+				LL,PRINT_DONE 
+ 0000				START: 
+ 0000  B8 ---- R		    MOV AX,DATASEG 
+ 0003  8E D8			    MOV DS,AX 
+ 0005  B8 ---- R		    MOV AX,TABLESEG 
+ 0008  8E C0			    MOV ES,AX 
+ 000A				BUILD_CALL: 
+ 000A  E8 0000 E		    CALL BUILD_TABLE 
+ 000D				TABLE_DONE: 
+ 000D  72 08			    JC FAILED 
+ 000F				PRINT_CALL: 
+ 000F  E8 0000 E		    CALL PRINT_TABLE 
+ 0012				PRINT_DONE: 
+ 0012  B8 4C00			    MOV AX,4C00H 
+ 0015  CD 21			    INT 21H 
+ 0017				FAILED: 
+ 0017  8D 16 0000 E		    LEA DX,ERROR_MSG 
+ 001B  B4 09			    MOV AH,09H 
+ 001D  CD 21			    INT 21H 
+ 001F  B8 4C01			    MOV AX,4C01H 
+ 0022  CD 21			    INT 21H 
+ 0024				CODESEG ENDS 
+				END START 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 18:54:00
+                                                             Symbols-1
+
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+CODESEG  . . . . . . . . . . . .  	0024	PARA	PUBLIC	'CODE'
+DATASEG  . . . . . . . . . . . .  	0000	PARA	PUBLIC	'DATA'
+STACKSEG . . . . . . . . . . . .  	0200	PARA	STACK	'STACK'
+TABLESEG . . . . . . . . . . . .  	0000	PARA	PUBLIC	'DATA'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+BUILD_CALL . . . . . . . . . . .  	L NEAR	000A	CODESEG	Global
+BUILD_TABLE  . . . . . . . . . .  	L NEAR	0000	CODESEG	External
+
+ERROR_MSG  . . . . . . . . . . .  	V BYTE	0000	DATASEG	External
+
+FAILED . . . . . . . . . . . . .  	L NEAR	0017	CODESEG
+
+PRINT_CALL . . . . . . . . . . .  	L NEAR	000F	CODESEG	Global
+PRINT_DONE . . . . . . . . . . .  	L NEAR	0012	CODESEG	Global
+PRINT_TABLE  . . . . . . . . . .  	L NEAR	0000	CODESEG	External
+
+ROWS . . . . . . . . . . . . . .  	V BYTE	0000	TABLESEG	External
+
+START  . . . . . . . . . . . . .  	L NEAR	0000	CODESEG	Global
+
+TABLE_DONE . . . . . . . . . . .  	L NEAR	000D	CODESEG	Global
+
+@FILENAME  . . . . . . . . . . .  	TEXT  H8MAIN		
+
+
+     36 Source  Lines
+     36 Total   Lines
+     19 Symbols
+
+  51110 + 438778 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors
