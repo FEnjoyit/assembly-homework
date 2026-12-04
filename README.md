@@ -13,6 +13,7 @@
 | [作业7](homework7/) | 多模块月历：五个源文件、共用宏、近/远调用与栈的单步对比 | [Markdown](homework7/作业7_多模块输出日历.md) | [src](homework7/src/) | [bin](homework7/bin/) |
 | [作业8](homework8/) | 工资计算：21 年数据、16 字节记录、32 位除法与四列输出 | [Markdown](homework8/作业8_工资计算.md) | [src](homework8/src/) | [bin](homework8/bin/) |
 | [课堂练习1](classwork1/) | 进制转换：1至2位十六进制转十进制，追加十进制转十六进制 | [Markdown](classwork1/课堂练习1_进制转换.md) | [src](classwork1/src/) | [bin](classwork1/bin/) |
+| [课堂练习2](classwork2/) | BIOS 中断：键盘读取、字符回显、左右 Shift 退出，不调用 INT 21H | [Markdown](classwork2/课堂练习2_BIOS中断调用.md) | [src](classwork2/src/) | [bin](classwork2/bin/) |
 
 ## 运行环境
 
@@ -97,6 +98,13 @@ classwork1/         课堂练习1，独立编号
   logs/            汇编、链接及逐用例测试记录
   tests/           测试脚本
   课堂练习1_进制转换.md
+classwork2/         课堂练习2：BIOS 中断调用
+  src/             BIOS 键盘回显程序与构建批处理
+  bin/             C2BIOS.EXE
+  output/          实际显存的文字导出
+  logs/            汇编、链接、键盘状态与 PSP 退出调试记录
+  tests/           BIOS 输入与显示验证脚本
+  课堂练习2_BIOS中断调用.md
 environment/       共用环境说明
 ```
 
@@ -113,5 +121,6 @@ environment/       共用环境说明
 - 作业7：[2465/2465 项通过](homework7/验证结果.json)，多模块程序覆盖全部 2400 个月份，记录近调用、远调用和宏的 16 个观察点，并与作业6输出对照。
 - 作业8：[453/453 项通过](homework8/验证结果.json)，核对全部 21 行表布局和四列输出，并验证 32 位除法、十进制转换及溢出边界。
 - 课堂练习1：[795/795 项通过](classwork1/验证结果.json)，787个输入用例通过，覆盖全部 `00～FF` 数值、十进制边界和非法输入重试。
+- 课堂练习2：[169/169 项通过](classwork2/验证结果.json)，覆盖 95 个可打印字符、回车退格、键盘状态、左右 Shift 单独退出与 PSP 返回路径。
 
 运行和反汇编记录保留在各作业的 `logs` 中，包含对应源码和 EXE 的校验值。

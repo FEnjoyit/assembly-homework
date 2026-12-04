@@ -1,0 +1,20 @@
+r
+g 14
+r
+e 40:17 00
+e 40:1a 1e 00 1e 00
+e 40:1a 1e 00 20 00
+e 40:1e 61 1e
+e 40:17 02
+g 35
+r
+d 40:1a l4
+n d:\tests\c2\PENDING.BIN
+r bx
+0
+r cx
+fa0
+w b800:0
+e 40:17 00
+g
+q

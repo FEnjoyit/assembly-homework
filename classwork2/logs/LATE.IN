@@ -1,0 +1,21 @@
+r
+g 14
+r
+e 40:17 00
+e 40:1a 1e 00 1e 00
+e 40:1a 1e 00 20 00
+e 40:1e 61 1e
+g 26
+r
+e 40:17 01
+g 35
+r
+n d:\tests\c2\LATE.BIN
+r bx
+0
+r cx
+fa0
+w b800:0
+e 40:17 00
+g
+q

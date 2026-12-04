@@ -1,0 +1,218 @@
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 19:06:44
+                                                             Page     1-1
+
+
+				; BIOS keyboard echo. Either Shift ends the pro
+				gram, even without a character. 
+				; 8086 instructions; keyboard INT 16h, display 
+				INT 10h; no INT 21h. 
+ 0000				STACKSEG SEGMENT PARA STACK 'STACK' 
+ 0000  0100[			    DB 256 DUP (?) 
+	    ??			
+			 ]	
+				
+ 0100				STACKSEG ENDS 
+ 0000				DATASEG SEGMENT PARA PUBLIC 'DATA' 
+ 0000  42 49 4F 53 20 6B 65	    PROMPT DB 'BIOS keyboard: type characters; 
+				either Shift exits.',13,10,0 
+       79 62 6F 61 72 64 3A	
+       20 74 79 70 65 20 63	
+       68 61 72 61 63 74 65	
+       72 73 3B 20 65 69 74	
+       68 65 72 20 53 68 69	
+       66 74 20 65 78 69 74	
+       73 2E 0D 0A 00		
+ 0036  0D 0A 53 68 69 66 74	    GOODBYE DB 13,10,'Shift pressed. Bye!',13,1
+				0,0 
+       20 70 72 65 73 73 65	
+       64 2E 20 42 79 65 21	
+       0D 0A 00			
+ 004E				DATASEG ENDS 
+ 0000				CODESEG SEGMENT PARA PUBLIC 'CODE' 
+				    ASSUME CS:CODESEG,DS:DATASEG,SS:STACKSEG 
+				    PUBLIC START,POLL_KEY,SHIFT_CHECKED,KEY_CHE
+				CKED,KEY_READ,ECHO_DONE 
+				    PUBLIC FINISH,EXIT_RETF,ECHO_CHAR,PUT_CHAR 
+ 0000				START: 
+				    ; DOS starts an EXE with DS = PSP. Keep PSP
+				:0000 as a far return address. 
+ 0000  1E			    PUSH DS 
+ 0001  33 C0			    XOR AX,AX 
+ 0003  50			    PUSH AX 
+ 0004  B8 ---- R		    MOV AX,DATASEG 
+ 0007  8E D8			    MOV DS,AX 
+ 0009  B8 0003			    MOV AX,0003H 
+ 000C  CD 10			    INT 10H 
+ 000E  BE 0000 R		    MOV SI,OFFSET PROMPT 
+ 0011  E8 0079 R		    CALL PUT_STRING 
+ 0014				POLL_KEY: 
+ 0014  B4 02			    MOV AH,02H 
+ 0016  CD 16			    INT 16H 
+ 0018				SHIFT_CHECKED: 
+ 0018  A8 03			    TEST AL,03H               ; bit 0 = right S
+				hift, bit 1 = left Shift 
+ 001A  75 19			    JNZ FINISH 
+ 001C  B4 01			    MOV AH,01H 
+ 001E  CD 16			    INT 16H                  ; nonblocking peek
+				, ZF = 1 if buffer empty 
+ 0020				KEY_CHECKED: 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 19:06:44
+                                                             Page     1-2
+
+
+ 0020  74 F2			    JZ POLL_KEY 
+ 0022  32 E4			    XOR AH,AH 
+ 0024  CD 16			    INT 16H                  ; consume the avai
+				lable key: AH scan, AL ASCII 
+ 0026				KEY_READ: 
+ 0026  50			    PUSH AX                  ; shift-status cal
+				l overwrites AL 
+ 0027  B4 02			    MOV AH,02H 
+ 0029  CD 16			    INT 16H 
+ 002B  A8 03			    TEST AL,03H 
+ 002D  58			    POP AX                   ; POP leaves ZF in
+				tact 
+ 002E  75 05			    JNZ FINISH 
+ 0030  E8 003C R		    CALL ECHO_CHAR 
+ 0033				ECHO_DONE: 
+ 0033  EB DF			    JMP SHORT POLL_KEY 
+ 0035				FINISH: 
+ 0035  BE 0036 R		    MOV SI,OFFSET GOODBYE 
+ 0038  E8 0079 R		    CALL PUT_STRING 
+ 003B				EXIT_RETF: 
+ 003B  CB			    RETF                     ; PSP:0000 contain
+				s INT 20h (DOS termination) 
+				 
+				; AL ASCII. AH scan code is available to the ca
+				ller at KEY_READ. 
+				; Printable characters echo; Enter -> CR/LF; BS
+				 erases within current line. 
+				; AL=0 function/cursor keys and other control c
+				haracters produce no output. 
+ 003C				ECHO_CHAR PROC NEAR 
+ 003C  50			    PUSH AX 
+ 003D  53			    PUSH BX 
+ 003E  51			    PUSH CX 
+ 003F  52			    PUSH DX 
+ 0040  3C 0D			    CMP AL,13 
+ 0042  74 0D			    JE ECHO_ENTER 
+ 0044  3C 08			    CMP AL,8 
+ 0046  74 13			    JE ECHO_BACK 
+ 0048  3C 20			    CMP AL,20H 
+ 004A  72 28			    JB ECHO_END 
+ 004C  E8 008A R		    CALL PUT_CHAR 
+ 004F  EB 23			    JMP SHORT ECHO_END 
+ 0051				ECHO_ENTER: 
+ 0051  E8 008A R		    CALL PUT_CHAR 
+ 0054  B0 0A			    MOV AL,10 
+ 0056  E8 008A R		    CALL PUT_CHAR 
+ 0059  EB 19			    JMP SHORT ECHO_END 
+ 005B				ECHO_BACK: 
+ 005B  B4 03			    MOV AH,03H 
+ 005D  32 FF			    XOR BH,BH 
+ 005F  CD 10			    INT 10H 
+ 0061  0A D2			    OR DL,DL 
+ 0063  74 0F			    JZ ECHO_END 
+ 0065  B0 08			    MOV AL,8 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 19:06:44
+                                                             Page     1-3
+
+
+ 0067  E8 008A R		    CALL PUT_CHAR 
+ 006A  B0 20			    MOV AL,' ' 
+ 006C  E8 008A R		    CALL PUT_CHAR 
+ 006F  B0 08			    MOV AL,8 
+ 0071  E8 008A R		    CALL PUT_CHAR 
+ 0074				ECHO_END: 
+ 0074  5A			    POP DX 
+ 0075  59			    POP CX 
+ 0076  5B			    POP BX 
+ 0077  58			    POP AX 
+ 0078  C3			    RET 
+ 0079				ECHO_CHAR ENDP 
+				 
+				; DS:SI points to a zero-terminated string; pre
+				serves AX and SI. 
+ 0079				PUT_STRING PROC NEAR 
+ 0079  50			    PUSH AX 
+ 007A  56			    PUSH SI 
+ 007B				STRING_NEXT: 
+ 007B  8A 04			    MOV AL,[SI] 
+ 007D  46			    INC SI 
+ 007E  0A C0			    OR AL,AL 
+ 0080  74 05			    JZ STRING_END 
+ 0082  E8 008A R		    CALL PUT_CHAR 
+ 0085  EB F4			    JMP SHORT STRING_NEXT 
+ 0087				STRING_END: 
+ 0087  5E			    POP SI 
+ 0088  58			    POP AX 
+ 0089  C3			    RET 
+ 008A				PUT_STRING ENDP 
+				 
+				; AL character, BIOS teletype on text page 0. P
+				rotect BP against BIOS scrolling. 
+ 008A				PUT_CHAR PROC NEAR 
+ 008A  50			    PUSH AX 
+ 008B  53			    PUSH BX 
+ 008C  55			    PUSH BP 
+ 008D  B4 0E			    MOV AH,0EH 
+ 008F  BB 0007			    MOV BX,0007H 
+ 0092  CD 10			    INT 10H 
+ 0094  5D			    POP BP 
+ 0095  5B			    POP BX 
+ 0096  58			    POP AX 
+ 0097  C3			    RET 
+ 0098				PUT_CHAR ENDP 
+ 0098				CODESEG ENDS 
+				END START 
+Microsoft (R) Macro Assembler Version 5.00                  12/4/26 19:06:44
+                                                             Symbols-1
+
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+CODESEG  . . . . . . . . . . . .  	0098	PARA	PUBLIC	'CODE'
+DATASEG  . . . . . . . . . . . .  	004E	PARA	PUBLIC	'DATA'
+STACKSEG . . . . . . . . . . . .  	0100	PARA	STACK	'STACK'
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+ECHO_BACK  . . . . . . . . . . .  	L NEAR	005B	CODESEG
+ECHO_CHAR  . . . . . . . . . . .  	N PROC	003C	CODESEG	Global	Length = 003D
+ECHO_DONE  . . . . . . . . . . .  	L NEAR	0033	CODESEG	Global
+ECHO_END . . . . . . . . . . . .  	L NEAR	0074	CODESEG
+ECHO_ENTER . . . . . . . . . . .  	L NEAR	0051	CODESEG
+EXIT_RETF  . . . . . . . . . . .  	L NEAR	003B	CODESEG	Global
+
+FINISH . . . . . . . . . . . . .  	L NEAR	0035	CODESEG	Global
+
+GOODBYE  . . . . . . . . . . . .  	L BYTE	0036	DATASEG
+
+KEY_CHECKED  . . . . . . . . . .  	L NEAR	0020	CODESEG	Global
+KEY_READ . . . . . . . . . . . .  	L NEAR	0026	CODESEG	Global
+
+POLL_KEY . . . . . . . . . . . .  	L NEAR	0014	CODESEG	Global
+PROMPT . . . . . . . . . . . . .  	L BYTE	0000	DATASEG
+PUT_CHAR . . . . . . . . . . . .  	N PROC	008A	CODESEG	Global	Length = 000E
+PUT_STRING . . . . . . . . . . .  	N PROC	0079	CODESEG	Length = 0011
+
+SHIFT_CHECKED  . . . . . . . . .  	L NEAR	0018	CODESEG	Global
+START  . . . . . . . . . . . . .  	L NEAR	0000	CODESEG	Global
+STRING_END . . . . . . . . . . .  	L NEAR	0087	CODESEG
+STRING_NEXT  . . . . . . . . . .  	L NEAR	007B	CODESEG
+
+@FILENAME  . . . . . . . . . . .  	TEXT  C2BIOS		
+
+
+    125 Source  Lines
+    125 Total   Lines
+     26 Symbols
+
+  51034 + 438854 Bytes symbol space free
+
+      0 Warning Errors
+      0 Severe  Errors

@@ -6,6 +6,7 @@
 *.DBG text eol=crlf
 *.IN text eol=crlf
 *.EXE binary
+*.BIN binary
 *.pdf binary
 *.OUT -text
 *.TXT -text

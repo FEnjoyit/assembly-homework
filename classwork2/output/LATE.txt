@@ -1,0 +1,1 @@
+BIOS keyboard: type characters; either Shift exits.

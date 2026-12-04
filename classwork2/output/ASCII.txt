@@ -1,0 +1,3 @@
+BIOS keyboard: type characters; either Shift exits.
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmno
+pqrstuvwxyz{|}~

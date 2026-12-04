@@ -1,0 +1,4 @@
+BIOS keyboard: type characters; either Shift exits.
+abc 123
+xy-A
+Shift pressed. Bye!
