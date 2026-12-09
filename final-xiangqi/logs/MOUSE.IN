@@ -1,0 +1,583 @@
+a 100
+push cs
+pop es
+xor ax,ax
+mov ds,ax
+mov ax,[0026]
+push cs
+pop ds
+push ax
+mov ax,1ABD
+push ax
+mov bp,sp
+mov ax,cx
+call far [bp]
+mov es,[bp+2]
+add sp,4
+int 3
+
+a 180
+xor ax,ax
+mov ds,ax
+mov ax,[0026]
+push cs
+pop ds
+push ax
+mov ax,1E47
+push ax
+mov bp,sp
+mov ax,bx
+call far [bp]
+mov es,[bp+2]
+add sp,4
+int 3
+
+a 300
+push es
+push cs
+pop es
+mov ax,c
+mov cx,1f
+mov dx,3f0
+int 33
+mov ax,4
+mov cx,c8
+mov dx,40
+int 33
+pop es
+int 3
+
+a 340
+mov ax,3
+int 33
+int 3
+
+a 360
+push es
+push cs
+pop es
+mov dx,600
+mov ax,16
+int 33
+pop es
+int 3
+
+a 380
+push es
+xor cx,cx
+xor dx,dx
+mov es,dx
+mov ax,c
+int 33
+pop es
+int 3
+
+a 3A0
+mov ax,4
+int 33
+int 3
+
+a 3C0
+xor ax,ax
+mov ds,ax
+mov bx,[0026]
+push cs
+pop ds
+mov ax,14
+xor cx,cx
+xor dx,dx
+mov es,dx
+int 33
+push es
+push dx
+push cx
+mov ax,14
+int 33
+pop cx
+pop dx
+pop es
+int 3
+
+e 3f0 cb
+n d:\tests\yj\TXTM0.BIN
+r bx
+0
+r cx
+FA0
+w b800:0
+g=300
+g=340
+g=360
+d 600 l 240
+r cx
+0158
+g=100
+r cx
+01D8
+g=100
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+g=3C0
+r bx
+0001
+r cx
+0140
+r dx
+008C
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0001
+r cx
+0028
+r dx
+0014
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+008C
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0050
+r dx
+0028
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+0076
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+0052
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0008
+r cx
+0140
+r dx
+0052
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+0076
+g=180
+r bx
+0002
+r cx
+0140
+r dx
+003C
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0001
+r cx
+0050
+r dx
+00BE
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+0096
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r cx
+014A
+r dx
+009C
+g=3A0
+n d:\tests\yj\MOUSE.BIN
+r bx
+0
+r cx
+FA00
+w a000:0
+r bx
+0002
+r cx
+00C8
+r dx
+0096
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+000A
+g=180
+r bx
+0002
+r cx
+0118
+r dx
+0032
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0001
+r cx
+01CC
+r dx
+007D
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+n d:\tests\yj\MINC.BIN
+r bx
+0
+r cx
+FA00
+w a000:0
+r cx
+0400
+g=100
+n d:\tests\yj\MFULL.BIN
+r bx
+0
+r cx
+FA00
+w a000:0
+r bx
+0002
+r cx
+01CC
+r dx
+007D
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0244
+r dx
+007D
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+0076
+g=180
+r bx
+0002
+r cx
+0140
+r dx
+003C
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+003C
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0208
+r dx
+0091
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+0096
+g=180
+r bx
+0002
+r cx
+00C8
+r dx
+0096
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0208
+r dx
+0091
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+0096
+g=180
+r bx
+0002
+r cx
+0208
+r dx
+00A5
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0140
+r dx
+0096
+g=180
+r bx
+0008
+r cx
+0140
+r dx
+0096
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+00C8
+r dx
+005A
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0001
+r cx
+0000
+r dx
+0000
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0001
+r cx
+018E
+r dx
+00C7
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0208
+r dx
+0064
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+e es:11 1
+r bx
+0002
+r cx
+0140
+r dx
+0096
+g=180
+e es:11 0
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r bx
+0002
+r cx
+0208
+r dx
+00B9
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+n d:\tests\yj\TXTM1.BIN
+r bx
+0
+r cx
+FA0
+w b800:0
+g=3C0
+g=340
+g=360
+d 600 l 240
+r bx
+0002
+r cx
+0140
+r dx
+0096
+g=180
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+g=380
+q

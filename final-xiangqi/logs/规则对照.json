@@ -1,0 +1,1160 @@
+[
+ {
+  "name": "opening",
+  "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+  "status": 0,
+  "legal_moves": 44,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 44,
+    "got": 44
+   },
+   {
+    "depth": 2,
+    "expected": 1920,
+    "got": 1920
+   },
+   {
+    "depth": 3,
+    "expected": 79666,
+    "got": 79666
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true,
+   "perft3": true
+  }
+ },
+ {
+  "name": "horse_leg",
+  "fen": "3k5/9/9/9/9/9/9/2P6/2N6/4K4 w",
+  "status": 0,
+  "legal_moves": 6,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 6,
+    "got": 6
+   },
+   {
+    "depth": 2,
+    "expected": 8,
+    "got": 8
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "elephant_eye",
+  "fen": "3k5/9/9/9/9/9/9/9/3A5/2B1K4 w",
+  "status": 0,
+  "legal_moves": 5,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 5,
+    "got": 5
+   },
+   {
+    "depth": 2,
+    "expected": 8,
+    "got": 8
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "cannon_screen",
+  "fen": "4k4/9/4r4/9/4p4/9/9/4C4/9/3K5 w",
+  "status": 0,
+  "legal_moves": 15,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 15,
+    "got": 15
+   },
+   {
+    "depth": 2,
+    "expected": 139,
+    "got": 139
+   },
+   {
+    "depth": 3,
+    "expected": 2282,
+    "got": 2282
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true,
+   "perft3": true
+  }
+ },
+ {
+  "name": "flying_general",
+  "fen": "4k4/9/9/9/9/4R4/9/9/9/4K4 w",
+  "status": 0,
+  "legal_moves": 11,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 11,
+    "got": 11
+   },
+   {
+    "depth": 2,
+    "expected": 18,
+    "got": 18
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "in_check",
+  "fen": "3k5/9/9/9/9/9/9/9/9/r3K4 w",
+  "status": 1,
+  "legal_moves": 1,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 1,
+    "got": 1
+   },
+   {
+    "depth": 2,
+    "expected": 18,
+    "got": 18
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "checkmate",
+  "fen": "3k5/3R5/3R5/9/9/9/9/9/9/4K4 b",
+  "status": 2,
+  "legal_moves": 0,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 0,
+    "got": 0
+   },
+   {
+    "depth": 2,
+    "expected": 0,
+    "got": 0
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "stalemate",
+  "fen": "3k5/R8/9/9/9/9/9/9/9/4K4 b",
+  "status": 3,
+  "legal_moves": 0,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 0,
+    "got": 0
+   },
+   {
+    "depth": 2,
+    "expected": 0,
+    "got": 0
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "two_cannons",
+  "fen": "4k4/9/9/9/9/9/4C4/9/4C4/3K5 w",
+  "status": 0,
+  "legal_moves": 27,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 27,
+    "got": 27
+   },
+   {
+    "depth": 2,
+    "expected": 46,
+    "got": 46
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "three_pawns",
+  "fen": "3k5/4P4/4P4/4P4/9/9/9/9/9/5K3 w",
+  "status": 0,
+  "legal_moves": 9,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 9,
+    "got": 9
+   },
+   {
+    "depth": 2,
+    "expected": 6,
+    "got": 6
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "four_pawns",
+  "fen": "3k5/9/4P4/4P4/4P4/4P4/9/9/9/5K3 w",
+  "status": 0,
+  "legal_moves": 9,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 9,
+    "got": 9
+   },
+   {
+    "depth": 2,
+    "expected": 15,
+    "got": 15
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "black_pawns",
+  "fen": "4k4/9/9/9/9/4p4/4p4/9/9/3K5 b",
+  "status": 0,
+  "legal_moves": 7,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 7,
+    "got": 7
+   },
+   {
+    "depth": 2,
+    "expected": 14,
+    "got": 14
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "black_horses",
+  "fen": "3k5/9/9/9/4n4/9/4n4/9/9/5K3 b",
+  "status": 0,
+  "legal_moves": 18,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 18,
+    "got": 18
+   },
+   {
+    "depth": 2,
+    "expected": 26,
+    "got": 26
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "black_rooks",
+  "fen": "3k5/9/4r4/9/4r4/9/9/9/9/3K5 b",
+  "status": 1,
+  "legal_moves": 3,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 3,
+    "got": 3
+   },
+   {
+    "depth": 2,
+    "expected": 1,
+    "got": 1
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game1_ply6",
+  "fen": "rnbakabnr/9/5c3/pcp1p3p/6p2/9/P1P1P1P1P/C5NCB/9/RNBAKA2R w",
+  "status": 0,
+  "legal_moves": 33,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 33,
+    "got": 33
+   },
+   {
+    "depth": 2,
+    "expected": 1381,
+    "got": 1381
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game1_ply12",
+  "fen": "rnbak1bnr/4a4/5c3/p1p1p3p/6p2/C8/P1P1P1P1P/CcN3N1B/9/R1BAKA2R w",
+  "status": 0,
+  "legal_moves": 31,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 31,
+    "got": 31
+   },
+   {
+    "depth": 2,
+    "expected": 1390,
+    "got": 1390
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game1_ply20",
+  "fen": "rnba1kbnr/4ac3/9/C1p5p/4p1p2/2C6/P1P1P1P1P/1cN3N1B/R8/2BAKA2R w",
+  "status": 0,
+  "legal_moves": 45,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 45,
+    "got": 45
+   },
+   {
+    "depth": 2,
+    "expected": 1682,
+    "got": 1682
+   },
+   {
+    "depth": 3,
+    "expected": 72649,
+    "got": 72649
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true,
+   "perft3": true
+  }
+ },
+ {
+  "name": "game1_ply30",
+  "fen": "3a1kbnr/4ac3/n3b4/r1p5p/4p1p2/P2C5/2P1P1P1P/Rc6B/4N4/2BAKA1NR w",
+  "status": 0,
+  "legal_moves": 34,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 34,
+    "got": 34
+   },
+   {
+    "depth": 2,
+    "expected": 1424,
+    "got": 1424
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game1_ply44",
+  "fen": "3a1kb1r/4ac3/n3b4/1rp5n/9/P3p1p1p/2P1P1P1P/8B/1R2N3R/2BAKA1N1 w",
+  "status": 0,
+  "legal_moves": 28,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 28,
+    "got": 28
+   },
+   {
+    "depth": 2,
+    "expected": 1228,
+    "got": 1228
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game1_ply60",
+  "fen": "5kb1r/4a2c1/4ba3/1rp5n/Pn6P/6p2/2P1PpP2/8B/4NN2R/R1BAKA3 w",
+  "status": 0,
+  "legal_moves": 24,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 24,
+    "got": 24
+   },
+   {
+    "depth": 2,
+    "expected": 912,
+    "got": 912
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game1_ply80",
+  "fen": "5k3/4a3r/4ba3/2p5n/P4nb1c/2P3P2/4Pp3/2r1B3N/3RN3R/2BAKA3 w",
+  "status": 0,
+  "legal_moves": 27,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 27,
+    "got": 27
+   },
+   {
+    "depth": 2,
+    "expected": 937,
+    "got": 937
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game2_ply6",
+  "fen": "rnbakabnr/1c7/1c7/p1p1p1p1p/9/9/P1P1P1P1P/B5C2/7C1/RN1AKABNR w",
+  "status": 0,
+  "legal_moves": 40,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 40,
+    "got": 40
+   },
+   {
+    "depth": 2,
+    "expected": 1591,
+    "got": 1591
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game2_ply12",
+  "fen": "rnbakabnr/1c7/9/1cp1p1p1p/p8/9/P1P1P1P1P/B2R5/6CC1/RN1AKABN1 w",
+  "status": 0,
+  "legal_moves": 45,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 45,
+    "got": 45
+   },
+   {
+    "depth": 2,
+    "expected": 1528,
+    "got": 1528
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game2_ply20",
+  "fen": "rn1akabn1/1c7/4b2C1/1cp3p1r/p3p3p/9/P1P1P1P1P/B8/3N2C2/R2AKABN1 w",
+  "status": 0,
+  "legal_moves": 36,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 36,
+    "got": 36
+   },
+   {
+    "depth": 2,
+    "expected": 1396,
+    "got": 1396
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game2_ply30",
+  "fen": "1n1a2bn1/1c2ak3/r3b2C1/1c4p1r/p1p1p3p/9/P1P1P1P1P/5AN2/6C2/RNB1KAB2 w",
+  "status": 0,
+  "legal_moves": 38,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 38,
+    "got": 38
+   },
+   {
+    "depth": 2,
+    "expected": 1545,
+    "got": 1545
+   },
+   {
+    "depth": 3,
+    "expected": 56405,
+    "got": 56405
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true,
+   "perft3": true
+  }
+ },
+ {
+  "name": "game2_ply44",
+  "fen": "r2a1kbn1/4a4/nc2bC3/1c4p1r/p3p3p/P1p3P1P/4P4/2N2AN2/2C6/R1B1KAB2 w",
+  "status": 0,
+  "legal_moves": 44,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 44,
+    "got": 44
+   },
+   {
+    "depth": 2,
+    "expected": 1818,
+    "got": 1818
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game2_ply60",
+  "fen": "1cba1kbnr/4a4/2n1C4/rc4p2/p3p3p/P1p3P1P/R3P4/2N2A3/7CN/2B1KAB2 w",
+  "status": 0,
+  "legal_moves": 45,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 45,
+    "got": 45
+   },
+   {
+    "depth": 2,
+    "expected": 1797,
+    "got": 1797
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game2_ply80",
+  "fen": "c2a1kbnr/9/c2abC3/4r1C2/3np1P1p/p1p5P/4P4/2N2A3/3K4N/R1B2AB2 w",
+  "status": 0,
+  "legal_moves": 40,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 40,
+    "got": 40
+   },
+   {
+    "depth": 2,
+    "expected": 1557,
+    "got": 1557
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game3_ply6",
+  "fen": "rnbakabnr/9/8c/p1p1p1p1p/9/9/P1P1P1PcP/2N5C/1C7/R1BAKABNR w",
+  "status": 0,
+  "legal_moves": 41,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 41,
+    "got": 41
+   },
+   {
+    "depth": 2,
+    "expected": 1432,
+    "got": 1432
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game3_ply12",
+  "fen": "rnbakabnr/9/9/p1p1p1p1p/9/9/P1P1P1PcP/2N5C/1C1cA4/R1B1KABNR w",
+  "status": 0,
+  "legal_moves": 35,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 35,
+    "got": 35
+   },
+   {
+    "depth": 2,
+    "expected": 1313,
+    "got": 1313
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game3_ply20",
+  "fen": "rnbakabnr/7c1/9/p1p1p1p2/8p/9/P1PcP1P1P/1CN1B3B/4A3C/R3KA1NR w",
+  "status": 0,
+  "legal_moves": 35,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 35,
+    "got": 35
+   },
+   {
+    "depth": 2,
+    "expected": 1497,
+    "got": 1497
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game3_ply30",
+  "fen": "1nb1kabnr/3ca4/r8/p1pcp1p2/8p/6B2/P1P1P1P1P/2C6/4A3C/RNB1KA1NR w",
+  "status": 0,
+  "legal_moves": 32,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 32,
+    "got": 32
+   },
+   {
+    "depth": 2,
+    "expected": 1243,
+    "got": 1243
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game3_ply44",
+  "fen": "1nb1kabnr/4a4/3cr4/2p1p1p2/p7p/8P/P1P1P1c2/B3C3N/4A3C/RNB1KA2R w",
+  "status": 0,
+  "legal_moves": 26,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 26,
+    "got": 26
+   },
+   {
+    "depth": 2,
+    "expected": 1062,
+    "got": 1062
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game3_ply60",
+  "fen": "2b2abn1/4k4/2na3r1/2pcC1p1r/8p/p7P/2P1P1R2/B1N5N/4A3C/R1BK1A3 w",
+  "status": 0,
+  "legal_moves": 34,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 34,
+    "got": 34
+   },
+   {
+    "depth": 2,
+    "expected": 1267,
+    "got": 1267
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game3_ply80",
+  "fen": "2b2a1n1/4k4/3a4b/2p3p2/2n4Cp/1pP5P/4P2R1/B4A3/R2c1C1r1/1NBK1A1N1 w",
+  "status": 0,
+  "legal_moves": 30,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 30,
+    "got": 30
+   },
+   {
+    "depth": 2,
+    "expected": 905,
+    "got": 905
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game4_ply6",
+  "fen": "1nbaka1nr/r8/1c2b2c1/p1p3p1p/4p4/1CP6/P3P1P1P/8C/9/RNBAKABNR w",
+  "status": 0,
+  "legal_moves": 34,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 34,
+    "got": 34
+   },
+   {
+    "depth": 2,
+    "expected": 1567,
+    "got": 1567
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game4_ply12",
+  "fen": "1nbaka1nr/9/1c2b1c2/p1p3p1p/1C2p4/2P6/P3P1P1P/2N5C/4Ar3/R1B1KABNR w",
+  "status": 0,
+  "legal_moves": 38,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 38,
+    "got": 38
+   },
+   {
+    "depth": 2,
+    "expected": 1595,
+    "got": 1595
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game4_ply20",
+  "fen": "1nbaka1nr/5r3/1cc6/p5p1p/1Cp1p1b2/2P1P4/P5P1P/2N5C/4A4/R1BK1ABNR w",
+  "status": 0,
+  "legal_moves": 38,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 38,
+    "got": 38
+   },
+   {
+    "depth": 2,
+    "expected": 1689,
+    "got": 1689
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game4_ply30",
+  "fen": "1nbaka1n1/4r4/1cc6/6p1r/p1p1p1b1p/2P1P4/P5P1P/2N2AC2/R2K5/1CB2ABNR w",
+  "status": 0,
+  "legal_moves": 37,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 37,
+    "got": 37
+   },
+   {
+    "depth": 2,
+    "expected": 1564,
+    "got": 1564
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game4_ply44",
+  "fen": "1nbaka1n1/4rc3/8b/6p1r/p1P1p3p/4P4/P2c2P1P/2C5N/2RK4R/C1B2AB2 w",
+  "status": 0,
+  "legal_moves": 34,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 34,
+    "got": 34
+   },
+   {
+    "depth": 2,
+    "expected": 1284,
+    "got": 1284
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game4_ply60",
+  "fen": "1nba1a1n1/3ck4/4r4/2P3p1r/1C2P1b1p/9/P5P1P/2C2c2N/2RK5/2B2ABR1 w",
+  "status": 0,
+  "legal_moves": 44,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 44,
+    "got": 44
+   },
+   {
+    "depth": 2,
+    "expected": 1858,
+    "got": 1858
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ },
+ {
+  "name": "game4_ply80",
+  "fen": "2ba1a1n1/3ck4/1Pn5b/4P3r/1C4p2/7R1/P5P1p/C1c6/2RK5/2B2ABN1 w",
+  "status": 0,
+  "legal_moves": 46,
+  "perft": [
+   {
+    "depth": 1,
+    "expected": 46,
+    "got": 46
+   },
+   {
+    "depth": 2,
+    "expected": 1686,
+    "got": 1686
+   }
+  ],
+  "checks": {
+   "fen": true,
+   "status": true,
+   "moves": true,
+   "notation": true,
+   "end": true,
+   "perft1": true,
+   "perft2": true
+  }
+ }
+]

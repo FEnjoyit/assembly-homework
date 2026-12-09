@@ -1,0 +1,67 @@
+a 100
+push cs
+pop es
+xor ax,ax
+mov ds,ax
+mov ax,[0026]
+push cs
+pop ds
+push ax
+mov ax,1ABD
+push ax
+mov bp,sp
+mov ax,cx
+call far [bp]
+mov es,[bp+2]
+add sp,4
+int 3
+
+a 3A0
+mov ax,2
+int 33
+int 3
+
+r cx
+0158
+g=100
+r cx
+01D8
+g=100
+g=3A0
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r cx
+0116
+g=100
+r cx
+0196
+g=100
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r cx
+0114
+g=100
+r cx
+0194
+g=100
+d es:10 l 86
+d es:2950 l E0
+d es:2B10 l 5
+d 40:49 l 1
+d es:1BB0 l 4
+d es:20E0 l 8
+r cx
+0158
+g=100
+r cx
+01D8
+g=100
+q

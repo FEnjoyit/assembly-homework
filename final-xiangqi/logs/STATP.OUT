@@ -1,0 +1,11 @@
+YIJIAN is installed at segment 0824
+Board      : shown, main menu
+Mode       : no game started yet, F12 opens the main menu
+Sandbox    : no
+To move    : Red
+Moves      : 0
+State      : playing
+Last move  : none
+Clocks     : Red 00:00  Black 00:00
+Mouse      : INT 33H driver found, the board takes mouse clicks
+FEN        : rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w

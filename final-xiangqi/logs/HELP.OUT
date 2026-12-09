@@ -1,0 +1,6 @@
+YIJIAN 1.0 - pop-up Chinese chess (xiangqi) for DOS, 8086 assembly
+Usage: YIJIAN      install; then F12 shows and hides the board
+       YIJIAN /P   install and open the main menu at once
+       YIJIAN /S   status of the installed copy
+       YIJIAN /U   remove the installed copy from memory
+       YIJIAN /?   this help

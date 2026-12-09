@@ -1,0 +1,834 @@
+[
+ {
+  "step": "menu_first",
+  "checks": {
+   "visible": true,
+   "mode": true,
+   "screen": true,
+   "game_on": true,
+   "list_sel": true,
+   "mouse_ok": true,
+   "mouse_on": true
+  }
+ },
+ {
+  "step": "continue_needs_game",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "game_on": true
+  }
+ },
+ {
+  "step": "menu_wraps_round",
+  "checks": {
+   "list_sel": true
+  }
+ },
+ {
+  "step": "menu_down",
+  "checks": {
+   "list_sel": true,
+   "screen": true
+  }
+ },
+ {
+  "step": "mode_list",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "menu_msg": true
+  }
+ },
+ {
+  "step": "reserved_ai_selected",
+  "checks": {
+   "list_sel": true,
+   "menu_msg": true
+  }
+ },
+ {
+  "step": "reserved_ai_says_coming",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "menu_msg": true,
+   "game_on": true
+  }
+ },
+ {
+  "step": "reserved_replay_selected",
+  "checks": {
+   "list_sel": true,
+   "menu_msg": true
+  }
+ },
+ {
+  "step": "reserved_replay_says_coming",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "menu_msg": true,
+   "game_on": true
+  }
+ },
+ {
+  "step": "reserved_puzzle_selected",
+  "checks": {
+   "list_sel": true,
+   "menu_msg": true
+  }
+ },
+ {
+  "step": "reserved_puzzle_says_coming",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "menu_msg": true,
+   "game_on": true
+  }
+ },
+ {
+  "step": "mode_list_back",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "mode_list_esc",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "help_page",
+  "checks": {
+   "screen": true
+  }
+ },
+ {
+  "step": "help_any_key",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "two_players_started",
+  "checks": {
+   "screen": true,
+   "game_on": true,
+   "game_mode": true,
+   "visible": true,
+   "fen": true,
+   "ply": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "mate_setup",
+  "checks": {
+   "fen": true,
+   "state": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "selected",
+  "checks": {
+   "sel": true,
+   "hints": true
+  }
+ },
+ {
+  "step": "deselected",
+  "checks": {
+   "sel": true,
+   "hints": true
+  }
+ },
+ {
+  "step": "mated",
+  "checks": {
+   "state": true,
+   "check": true,
+   "last": true,
+   "note": true,
+   "fen": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "no_move_after_mate",
+  "checks": {
+   "ply": true,
+   "sel": true
+  }
+ },
+ {
+  "step": "undo_mate",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true,
+   "last": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "illegal_target",
+  "checks": {
+   "ply": true,
+   "sel": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "check",
+  "checks": {
+   "state": true,
+   "check": true
+  }
+ },
+ {
+  "step": "king_escape",
+  "checks": {
+   "sel": true,
+   "hints": true
+  }
+ },
+ {
+  "step": "stalemate",
+  "checks": {
+   "state": true,
+   "check": true
+  }
+ },
+ {
+  "step": "new_game_asks",
+  "checks": {
+   "confirm": true
+  }
+ },
+ {
+  "step": "new_game",
+  "checks": {
+   "confirm": true,
+   "fen": true,
+   "ply": true,
+   "cursor": true,
+   "clock": true
+  }
+ },
+ {
+  "step": "opening_1_h2e2",
+  "checks": {
+   "fen": true,
+   "note": true,
+   "ply": true,
+   "last": true,
+   "state": true
+  }
+ },
+ {
+  "step": "opening_2_h9g7",
+  "checks": {
+   "fen": true,
+   "note": true,
+   "ply": true,
+   "last": true,
+   "state": true
+  }
+ },
+ {
+  "step": "opening_3_h0g2",
+  "checks": {
+   "fen": true,
+   "note": true,
+   "ply": true,
+   "last": true,
+   "state": true
+  }
+ },
+ {
+  "step": "opening_4_i9h9",
+  "checks": {
+   "fen": true,
+   "note": true,
+   "ply": true,
+   "last": true,
+   "state": true
+  }
+ },
+ {
+  "step": "opening_5_i0h0",
+  "checks": {
+   "fen": true,
+   "note": true,
+   "ply": true,
+   "last": true,
+   "state": true
+  }
+ },
+ {
+  "step": "opening_6_b9c7",
+  "checks": {
+   "fen": true,
+   "note": true,
+   "ply": true,
+   "last": true,
+   "state": true
+  }
+ },
+ {
+  "step": "opening_7_c3c4",
+  "checks": {
+   "fen": true,
+   "note": true,
+   "ply": true,
+   "last": true,
+   "state": true
+  }
+ },
+ {
+  "step": "opening_8_c6c5",
+  "checks": {
+   "fen": true,
+   "note": true,
+   "ply": true,
+   "last": true,
+   "state": true
+  }
+ },
+ {
+  "step": "undo_two",
+  "checks": {
+   "fen": true,
+   "note": true,
+   "ply": true,
+   "last": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "sandbox_opened",
+  "checks": {
+   "sandbox": true,
+   "sb_start": true,
+   "ply": true,
+   "fen": true,
+   "sel": true,
+   "last": true,
+   "note": true
+  }
+ },
+ {
+  "step": "sandbox_one_trial",
+  "checks": {
+   "sandbox": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "sandbox_thinking_on_game_clock",
+  "checks": {
+   "red_clock_moved_from": true,
+   "black_clock_as": true
+  }
+ },
+ {
+  "step": "sandbox_two_trials",
+  "checks": {
+   "sandbox": true,
+   "ply": true,
+   "fen": true,
+   "note": true,
+   "last": true
+  }
+ },
+ {
+  "step": "sandbox_refuses_new_game",
+  "checks": {
+   "confirm": true,
+   "ply": true,
+   "sandbox": true
+  }
+ },
+ {
+  "step": "sandbox_undo_trial",
+  "checks": {
+   "ply": true,
+   "fen": true,
+   "note": true
+  }
+ },
+ {
+  "step": "sandbox_undo_stops_at_start",
+  "checks": {
+   "ply": true,
+   "fen": true,
+   "sandbox": true,
+   "last": true
+  }
+ },
+ {
+  "step": "sandbox_back_to_start",
+  "checks": {
+   "ply": true,
+   "fen": true,
+   "sandbox": true,
+   "cursor": true,
+   "last": true,
+   "note": true
+  }
+ },
+ {
+  "step": "sandbox_menu",
+  "checks": {
+   "screen": true,
+   "sandbox": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "sandbox_resumed",
+  "checks": {
+   "screen": true,
+   "sandbox": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "sandbox_left",
+  "checks": {
+   "sandbox": true,
+   "ply": true,
+   "fen": true,
+   "last": true,
+   "note": true,
+   "cursor": true,
+   "state": true,
+   "sel": true
+  }
+ },
+ {
+  "step": "hidden",
+  "checks": {
+   "visible": true,
+   "mode": true
+  }
+ },
+ {
+  "step": "reshown",
+  "checks": {
+   "visible": true,
+   "fen": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "after_10_toggles",
+  "checks": {
+   "visible": true,
+   "mode": true,
+   "fen": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "f12_back_to_game",
+  "checks": {
+   "visible": true,
+   "screen": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "menu_from_game",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "ply": true,
+   "game_on": true
+  }
+ },
+ {
+  "step": "menu_stops_clock",
+  "checks": {
+   "screen": true,
+   "clock_as": true
+  }
+ },
+ {
+  "step": "esc_resumes_game",
+  "checks": {
+   "screen": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "clock_runs_on_board",
+  "checks": {
+   "screen": true,
+   "clock_moved_from": true
+  }
+ },
+ {
+  "step": "two_players_asks",
+  "checks": {
+   "screen": true,
+   "menu_msg": true,
+   "menu_confirm": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "two_players_restarts",
+  "checks": {
+   "screen": true,
+   "ply": true,
+   "fen": true,
+   "menu_confirm": true,
+   "clock": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "menu_hide_item",
+  "checks": {
+   "visible": true,
+   "mode": true,
+   "screen": true
+  }
+ },
+ {
+  "step": "shown",
+  "checks": {
+   "visible": true,
+   "mode": true,
+   "mouse_ok": true,
+   "mouse_on": true,
+   "hover": true,
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "menu_pointer_selects",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "menu_pointer_off_items",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "menu_click_help",
+  "checks": {
+   "screen": true
+  }
+ },
+ {
+  "step": "help_click_anywhere",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "menu_click_new_game",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "mode_click_reserved",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "menu_msg": true,
+   "game_on": true
+  }
+ },
+ {
+  "step": "mode_right_button_back",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "mode_click_two_players",
+  "checks": {
+   "screen": true,
+   "game_on": true,
+   "ply": true,
+   "cursor": true,
+   "hover": true
+  }
+ },
+ {
+  "step": "move_to_b0",
+  "checks": {
+   "cursor": true,
+   "sel": true
+  }
+ },
+ {
+  "step": "click_h2_selects",
+  "checks": {
+   "cursor": true,
+   "sel": true,
+   "hints": true
+  }
+ },
+ {
+  "step": "click_e2_moves",
+  "checks": {
+   "ply": true,
+   "sel": true,
+   "last": true,
+   "note": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "click_h9_g7",
+  "checks": {
+   "ply": true,
+   "last": true,
+   "note": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "hover_undo_button",
+  "checks": {
+   "hover": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "undo_button",
+  "checks": {
+   "ply": true,
+   "fen": true,
+   "note": true,
+   "last": true,
+   "hover": true
+  }
+ },
+ {
+  "step": "menu_button",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "hover": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "menu_new_game_asks",
+  "checks": {
+   "screen": true,
+   "menu_confirm": true,
+   "menu_msg": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "menu_new_game",
+  "checks": {
+   "screen": true,
+   "confirm": true,
+   "ply": true,
+   "fen": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "sandbox_button_opens",
+  "checks": {
+   "sandbox": true,
+   "sb_start": true,
+   "hover": true
+  }
+ },
+ {
+  "step": "sandbox_trial_by_mouse",
+  "checks": {
+   "sandbox": true,
+   "ply": true,
+   "last": true
+  }
+ },
+ {
+  "step": "sandbox_button_leaves",
+  "checks": {
+   "sandbox": true,
+   "ply": true,
+   "fen": true,
+   "last": true
+  }
+ },
+ {
+  "step": "cancel_button",
+  "checks": {
+   "sel": true,
+   "hover": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "right_button_cancels",
+  "checks": {
+   "sel": true,
+   "hover": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "click_empty_point",
+  "checks": {
+   "sel": true,
+   "ply": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "corner_to_a9",
+  "checks": {
+   "cursor": true
+  }
+ },
+ {
+  "step": "corner_to_i0",
+  "checks": {
+   "cursor": true
+  }
+ },
+ {
+  "step": "panel_background",
+  "checks": {
+   "hover": true,
+   "sel": true,
+   "ply": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "ignored_while_busy",
+  "checks": {
+   "sel": true,
+   "cursor": true,
+   "busy": true
+  }
+ },
+ {
+  "step": "hide_button",
+  "checks": {
+   "visible": true,
+   "mode": true,
+   "mouse_on": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "ignored_while_hidden",
+  "checks": {
+   "visible": true,
+   "sel": true,
+   "mode": true
+  }
+ },
+ {
+  "step": "menu",
+  "checks": {
+   "visible": true,
+   "mode": true,
+   "mouse_ok": true,
+   "mouse_on": true,
+   "screen": true
+  }
+ },
+ {
+  "step": "shown",
+  "checks": {
+   "visible": true,
+   "screen": true,
+   "game_on": true,
+   "mouse_on": true
+  }
+ },
+ {
+  "step": "keyboard_move",
+  "checks": {
+   "ply": true,
+   "last": true
+  }
+ },
+ {
+  "step": "hidden",
+  "checks": {
+   "visible": true,
+   "mode": true
+  }
+ },
+ {
+  "step": "capture_in_sandbox",
+  "checks": {
+   "sandbox": true,
+   "sb_start": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "hidden_with_sandbox",
+  "checks": {
+   "visible": true,
+   "mode": true,
+   "sandbox": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "shown_again_in_sandbox",
+  "checks": {
+   "visible": true,
+   "screen": true,
+   "sandbox": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "capture_taken_back",
+  "checks": {
+   "sandbox": true,
+   "ply": true,
+   "fen": true,
+   "last": true
+  }
+ },
+ {
+  "step": "sandbox_left_game_kept",
+  "checks": {
+   "sandbox": true,
+   "ply": true,
+   "fen": true,
+   "last": true
+  }
+ }
+]

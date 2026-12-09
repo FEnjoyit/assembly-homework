@@ -15,6 +15,7 @@
 | [作业9](homework9/) | C 内联汇编、INTO、重写 4 号中断、溢出报告及原向量恢复 | [Markdown](homework9/作业9_重写溢出中断服务程序.md) | [src](homework9/src/) | [bin](homework9/bin/) |
 | [课堂练习1](classwork1/) | 进制转换：1至2位十六进制转十进制，追加十进制转十六进制 | [Markdown](classwork1/课堂练习1_进制转换.md) | [src](classwork1/src/) | [bin](classwork1/bin/) |
 | [课堂练习2](classwork2/) | BIOS 中断：键盘读取、字符回显、左右 Shift 退出，不调用 INT 21H | [Markdown](classwork2/课堂练习2_BIOS中断调用.md) | [src](classwork2/src/) | [bin](classwork2/bin/) |
+| [期末项目](final-xiangqi/) | 弈间：驻留式中国象棋，F12 弹出 VGA 图形界面，主菜单选模式，键盘鼠标都能下，对局中可开推演沙盘，完整规则、中文记谱、棋钟与音效 | [Markdown](final-xiangqi/期末项目_弈间象棋.md) | [src](final-xiangqi/src/) | [bin](final-xiangqi/bin/) |
 
 ## 运行环境
 
@@ -113,6 +114,14 @@ classwork2/         课堂练习2：BIOS 中断调用
   logs/            汇编、链接、键盘状态与 PSP 退出调试记录
   tests/           BIOS 输入与显示验证脚本
   课堂练习2_BIOS中断调用.md
+final-xiangqi/      期末项目：弈间 · 驻留式中国象棋
+  src/             七个汇编模块、两个包含文件和构建批处理
+  bin/             链接后的 YIJIAN.EXE
+  images/          由显存转储渲染的运行截图
+  logs/            汇编与链接记录、规则对照、驻留场景检查和 DEBUG 记录
+  tests/           规则参考实现、字模生成、测试程序与验证脚本
+  PROJECT_PLAN.md
+  期末项目_弈间象棋.md
 environment/       共用环境说明
 ```
 
@@ -131,5 +140,6 @@ environment/       共用环境说明
 - 作业9：[193/193 项通过](homework9/验证结果.json)，验证 162 组算术用例、7 组非法参数，以及 INTO、IRET、寄存器和原中断向量恢复。
 - 课堂练习1：[795/795 项通过](classwork1/验证结果.json)，787个输入用例通过，覆盖全部 `00～FF` 数值、十进制边界和非法输入重试。
 - 课堂练习2：[169/169 项通过](classwork2/验证结果.json)，覆盖 95 个可打印字符、回车退格、键盘状态、左右 Shift 单独退出与 PSP 返回路径。
+- 期末项目：[725/725 项通过](final-xiangqi/验证结果.json)，规则引擎在 42 个局面上与 Python 参考实现逐着一致（开局 perft 3 为 79666），驻留程序覆盖真实按键弹出、主菜单、走子、收放、恢复原屏、卸载、59 个接口场景（含菜单与推演沙盘）、30 个鼠标场景、收起后鼠标驱动状态的逐字节归还，以及“推演中收起、执行 DIR、再唤出撤销”的沙盘验收。
 
 运行和反汇编记录保留在各作业的 `logs` 中，包含对应源码和 EXE 的校验值。
