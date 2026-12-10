@@ -1,4 +1,4 @@
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-1
 
 
@@ -56,7 +56,7 @@
  = 0190                      C	MAX_PLY     EQU 400             ; moves kept fo
 				r undo 
 			     C	 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-2
 
 
@@ -114,7 +114,7 @@
 				ton pressed 
 			     C	 
 			     C	; What the pop-up shows (SCREEN in YJMENU.ASM) 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-3
 
 
@@ -172,7 +172,7 @@
  = 0017                      C	C_OFF       EQU 23                  ; label of 
 				an item that cannot be used now 
  = 0018                      C	C_TRY       EQU 24                  ; sandbox t
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-4
 
 
@@ -189,7 +189,7 @@
 				    INCLUDE YJGLYPH.INC 
 			     C	; YJGLYPH.INC - glyph numbers for YJFONT.ASM (g
 				enerated by tests/make_font.py) 
- = 0085                      C	GLYPH_COUNT EQU 133 
+ = 0098                      C	GLYPH_COUNT EQU 152 
  = 0000                      C	G_SHUAI    EQU 0 
  = 0001                      C	G_JIANG    EQU 1 
  = 0002                      C	G_SHI_R    EQU 2 
@@ -230,7 +230,7 @@
  = 0025                      C	G_JIN      EQU 37 
  = 0026                      C	G_TUI      EQU 38 
  = 0027                      C	G_PING     EQU 39 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-5
 
 
@@ -288,7 +288,7 @@
  = 005B                      C	G_DONG     EQU 91 
  = 005C                      C	G_GUANG    EQU 92 
  = 005D                      C	G_BIAO     EQU 93 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-6
 
 
@@ -331,6 +331,29 @@
  = 0082                      C	G_BAI      EQU 130 
  = 0083                      C	G_TONG     EQU 131 
  = 0084                      C	G_GUO_P    EQU 132 
+ = 0085                      C	G_GU       EQU 133 
+ = 0086                      C	G_KOU      EQU 134 
+ = 0087                      C	G_QUE_G    EQU 135 
+ = 0088                      C	G_TIAN     EQU 136 
+ = 0089                      C	G_XING     EQU 137 
+ = 008A                      C	G_QIAN_T   EQU 138 
+ = 008B                      C	G_LI       EQU 139 
+ = 008C                      C	G_JING     EQU 140 
+ = 008D                      C	G_LEI      EQU 141 
+ = 008E                      C	G_QING     EQU 142 
+ = 008F                      C	G_JUN_K    EQU 143 
+ = 0090                      C	G_RU       EQU 144 
+ = 0091                      C	G_WENG     EQU 145 
+ = 0092                      C	G_YI_Y     EQU 146 
+ = 0093                      C	G_SHUI     EQU 147 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-7
+
+
+ = 0094                      C	G_XIAO_X   EQU 148 
+ = 0095                      C	G_HONG_R   EQU 149 
+ = 0096                      C	G_GUAN_C   EQU 150 
+ = 0097                      C	G_RI       EQU 151 
 				 
 				 
  = 0020				XOR_MASK    EQU 20H                 ; palette e
@@ -346,10 +369,6 @@
  = 003F				TURN_Y      EQU 63 
  = 0050				NOTE_Y      EQU 80 
  = 0061				STAT_Y      EQU 97                  ; buttons f
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-7
-
-
 				rom y = 117 
  = 0100				CLOCK_X     EQU 256 
 				 
@@ -372,7 +391,7 @@
 				O:BYTE,RP_ERROR:BYTE 
 				    EXTRN RP_TOTAL:WORD,APPEND_NUM:NEAR 
 				    EXTRN PZ_STATE:NEAR,PZ_MOVES:NEAR,PZ_LEVEL:
-				BYTE,PZ_LIMITS:BYTE 
+				BYTE,PZ_LIMITS:BYTE,PZ_NAMES:WORD 
 				    PUBLIC FONT16,DRAW_ALL,REDRAW_SQ,CURSOR_SHO
 				W,CURSOR_HIDE,IS_HINT 
 				    PUBLIC DRAW_TURN,DRAW_NOTE,DRAW_STATUS,DRAW
@@ -385,6 +404,10 @@
 				    PUBLIC GLYPH,BIG_GLYPH,DISC,DISC_RIM,DISC_F
 				ACE 
 				 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-8
+
+
  0000  00000000			FONT16      DD 0                    ; 8x16 ROM 
 				font, set by the installer 
  0004  0000			CLIP_X0     DW 0 
@@ -404,10 +427,6 @@
  001B  0000			BG_X        DW 0                    ; left edge
 				 of the glyph 
  001D  0000			BG_SCALE    DW 0                    ; pixels pe
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-8
-
-
 				r glyph dot 
  001F  00			DC_RIM      DB 0                    ; colours c
 				hosen by DRAW_CONTENT 
@@ -443,6 +462,10 @@
  = 0019				PAL_COUNT   EQU 25 
 				; In the sandbox C_WOOD and C_LINE get these in
 				stead: the whole board 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-9
+
+
 				; turns dark blue with light blue lines, nothin
 				g has to be redrawn for it. 
  007E  06 10 1E 1E 32 3F	SAND_RGB    DB  6,16,30,  30,50,63 
@@ -462,10 +485,6 @@
 	   FF			
 			 ]	
        01 02 03 03 03 02 01	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-9
-
-
        0006[			
 	   FF			
 			 ]	
@@ -501,6 +520,10 @@
  00FB  0014 00B4 000A 0014	            DW 20,180,10, 20,180,30, 20,180,50,
 				 20,180,70, 20,180,90 
        00B4 001E 0014 00B4	
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-10
+
+
        0032 0014 00B4 0046	
        0014 00B4 005A		
  0119  0014 00B4 006E 0014	            DW 20,180,110, 20,180,130, 20,180,1
@@ -520,10 +543,6 @@
        006E 00BE 003C 000A	
        005A 003C 006E 00BE	
  0173  0050 000A 005A 0050	            DW 80,10,90, 80,110,190, 100,10,90,
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-10
-
-
 				 100,110,190 
        006E 00BE 0064 000A	
        005A 0064 006E 00BE	
@@ -559,6 +578,10 @@
        0009 FFF8 000A FFFA	
  021B  FFF6 0009 FFFA 000A	            DW -10,9,-6,10, -10,6,-9,8, 6,9,10,
 				10, 9,6,10,8 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-11
+
+
        FFF6 0006 FFF7 0008	
        0006 0009 000A 000A	
        0009 0006 000A 0008	
@@ -578,10 +601,6 @@
  0255  93 94 00			TXT_BLACK   DB GLYPH_TAG+G_HEI,GLYPH_TAG+G_FANG
 				,0 
  0258  92 94 00			TXT_RED     DB GLYPH_TAG+G_HONG,GLYPH_TAG+G_FAN
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-11
-
-
 				G,0 
  025B  92 94 95 91 00		TXT_RTURN   DB GLYPH_TAG+G_HONG,GLYPH_TAG+G_FAN
 				G,GLYPH_TAG+G_ZOU,GLYPH_TAG+G_QI,0 
@@ -589,127 +608,125 @@
 				,GLYPH_TAG+G_ZOU,GLYPH_TAG+G_QI,0 
 				; endgame challenges: title, result rows, the h
 				int after a failure 
- 0265  CA AD CB CC 00		TXT_PUZZLE  DB GLYPH_TAG+G_CAN,GLYPH_TAG+G_JU,G
-				LYPH_TAG+G_CHUANG,GLYPH_TAG+G_GUAN,0 
- 026A  CB CC FF 7F 80 00	TXT_PZ_WON  DB GLYPH_TAG+G_CHUANG,GLYPH_TAG+G_G
+ 0265  CB CC FF 7F 80 00	TXT_PZ_WON  DB GLYPH_TAG+G_CHUANG,GLYPH_TAG+G_G
 				UAN,GLYPH_TAG+G_CHENG,GLYPH_X,G_GONG,0 
- 0270  CB CC 7F 81 7F 82 00	TXT_PZ_FAIL DB GLYPH_TAG+G_CHUANG,GLYPH_TAG+G_G
+ 026B  CB CC 7F 81 7F 82 00	TXT_PZ_FAIL DB GLYPH_TAG+G_CHUANG,GLYPH_TAG+G_G
 				UAN,GLYPH_X,G_SHI_L,GLYPH_X,G_BAI,0 
- 0277  52 20 B3 E6 00		TXT_RETRY   DB 'R ',GLYPH_TAG+G_ZAI,GLYPH_TAG+G
+ 0272  52 20 B3 E6 00		TXT_RETRY   DB 'R ',GLYPH_TAG+G_ZAI,GLYPH_TAG+G
 				_SHI_T,0 
- 027C  0018[			PZ_ROW_TXT  DB 24 DUP(0) 
+ 0277  0018[			PZ_ROW_TXT  DB 24 DUP(0) 
 	   00			
 			 ]	
 				
- 0294  EE EF F0 F1 00		TXT_THINK   DB GLYPH_TAG+G_DIAN_D,GLYPH_TAG+G_N
+ 028F  EE EF F0 F1 00		TXT_THINK   DB GLYPH_TAG+G_DIAN_D,GLYPH_TAG+G_N
 				AO,GLYPH_TAG+G_SI,GLYPH_TAG+G_KAO,0 
- 0299  92 94 9B 00		TXT_RWIN    DB GLYPH_TAG+G_HONG,GLYPH_TAG+G_FAN
+ 0294  92 94 9B 00		TXT_RWIN    DB GLYPH_TAG+G_HONG,GLYPH_TAG+G_FAN
 				G,GLYPH_TAG+G_SHENG,0 
- 029D  93 94 9B 00		TXT_BWIN    DB GLYPH_TAG+G_HEI,GLYPH_TAG+G_FANG
+ 0298  93 94 9B 00		TXT_BWIN    DB GLYPH_TAG+G_HEI,GLYPH_TAG+G_FANG
 				,GLYPH_TAG+G_SHENG,0 
- 02A1  81 96 00			TXT_CHECK   DB GLYPH_TAG+G_JIANG,GLYPH_TAG+G_JU
+ 029C  81 96 00			TXT_CHECK   DB GLYPH_TAG+G_JIANG,GLYPH_TAG+G_JU
 				N,0 
- 02A4  97 98 00			TXT_MATE    DB GLYPH_TAG+G_JUE,GLYPH_TAG+G_SHA,
+ 029F  97 98 00			TXT_MATE    DB GLYPH_TAG+G_JUE,GLYPH_TAG+G_SHA,
 				0 
- 02A7  F6 81 F7 00		TXT_LONG    DB GLYPH_TAG+G_CHANG,GLYPH_TAG+G_JI
+ 02A2  F6 81 F7 00		TXT_LONG    DB GLYPH_TAG+G_CHANG,GLYPH_TAG+G_JI
 				ANG,GLYPH_TAG+G_FU_L,0 
- 02AB  99 9A 00			TXT_STALE   DB GLYPH_TAG+G_KUN,GLYPH_TAG+G_BI,0
+ 02A6  99 9A 00			TXT_STALE   DB GLYPH_TAG+G_KUN,GLYPH_TAG+G_BI,0
 				 
- 02AE  B3 B2 9C B4		TXT_CONFIRM DB GLYPH_TAG+G_ZAI,GLYPH_TAG+G_AN,G
+ 02A9  B3 B2 9C B4		TXT_CONFIRM DB GLYPH_TAG+G_ZAI,GLYPH_TAG+G_AN,G
 				LYPH_TAG+G_N1,GLYPH_TAG+G_CI 
- 02B2  AC AD 00			            DB GLYPH_TAG+G_XIN,GLYPH_TAG+G_JU,0
+ 02AD  AC AD 00			            DB GLYPH_TAG+G_XIN,GLYPH_TAG+G_JU,0
 				     ; press New game once more 
- 02B5  10 00			TXT_ARROW   DB 10H,0 
- 02B7  55 00			TXT_K_U     DB 'U',0 
- 02B9  4D 00			TXT_K_M     DB 'M',0 
- 02BB  54 00			TXT_K_T     DB 'T',0 
- 02BD  45 73 63 00		TXT_K_ESC   DB 'Esc',0 
- 02C1  46 31 32 00		TXT_K_F12   DB 'F12',0 
- 02C5  AB 91 00			TXT_UNDO    DB GLYPH_TAG+G_HUI,GLYPH_TAG+G_QI,0
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-12
+
+
+ 02B0  10 00			TXT_ARROW   DB 10H,0 
+ 02B2  55 00			TXT_K_U     DB 'U',0 
+ 02B4  4D 00			TXT_K_M     DB 'M',0 
+ 02B6  54 00			TXT_K_T     DB 'T',0 
+ 02B8  45 73 63 00		TXT_K_ESC   DB 'Esc',0 
+ 02BC  46 31 32 00		TXT_K_F12   DB 'F12',0 
+ 02C0  AB 91 00			TXT_UNDO    DB GLYPH_TAG+G_HUI,GLYPH_TAG+G_QI,0
 				 
- 02C8  D7 D8 00			TXT_MENU    DB GLYPH_TAG+G_CAI,GLYPH_TAG+G_DAN,
+ 02C3  D7 D8 00			TXT_MENU    DB GLYPH_TAG+G_CAI,GLYPH_TAG+G_DAN,
 				0 
- 02CB  B0 B1 00			TXT_CANCEL  DB GLYPH_TAG+G_QU,GLYPH_TAG+G_XIAO,
+ 02C6  B0 B1 00			TXT_CANCEL  DB GLYPH_TAG+G_QU,GLYPH_TAG+G_XIAO,
 				0 
- 02CE  AE AF 00			TXT_HIDE    DB GLYPH_TAG+G_SHOU,GLYPH_TAG+G_QI2
+ 02C9  AE AF 00			TXT_HIDE    DB GLYPH_TAG+G_SHOU,GLYPH_TAG+G_QI2
 				,0 
 				 
 				; Panel buttons, numbered from 1 (BTN_COUNT in 
 				YJDEFS.INC): 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-12
-
-
 				; x0, y0, x1, y1, x of the key name, x of the l
 				abel, key name, label. 
 				; YJMOUSE uses the same rectangles to find the 
 				button under the pointer. 
 				; Button BTN_SANDBOX says TXT_LEAVE instead whi
 				le the sandbox is open. 
- 02D1  91 C7 C8 C9 00		TXT_REPLAY  DB GLYPH_TAG+G_QI,GLYPH_TAG+G_PU,GL
+ 02CC  91 C7 C8 C9 00		TXT_REPLAY  DB GLYPH_TAG+G_QI,GLYPH_TAG+G_PU,GL
 				YPH_TAG+G_FU,GLYPH_TAG+G_PAN,0 
- 02D6  A8 D6 00			TXT_PREV    DB GLYPH_TAG+G_QIAN,GLYPH_TAG+G_BU,
+ 02D1  A8 D6 00			TXT_PREV    DB GLYPH_TAG+G_QIAN,GLYPH_TAG+G_BU,
 				0 
- 02D9  A9 D6 00			TXT_NEXT    DB GLYPH_TAG+G_HOU,GLYPH_TAG+G_BU,0
+ 02D4  A9 D6 00			TXT_NEXT    DB GLYPH_TAG+G_HOU,GLYPH_TAG+G_BU,0
 				 
- 02DC  FC DB 00			TXT_AUTO    DB GLYPH_TAG+G_ZI_D,GLYPH_TAG+G_DON
+ 02D7  FC DB 00			TXT_AUTO    DB GLYPH_TAG+G_ZI_D,GLYPH_TAG+G_DON
 				G,0 
- 02DF  D0 D1 00			TXT_BACK    DB GLYPH_TAG+G_FAN,GLYPH_TAG+G_HUI_
+ 02DA  D0 D1 00			TXT_BACK    DB GLYPH_TAG+G_FAN,GLYPH_TAG+G_HUI_
 				B,0 
- 02E2  53 70 61 63 65 00	TXT_SPACE   DB 'Space',0 
- 02E8  1B 00			TXT_ARROWL  DB 1BH,0 
- 02EA  1A 00			TXT_ARROWR  DB 1AH,0 
- 02EC  49 6E 76 61 6C 69 64	TXT_BADREC  DB 'Invalid move',0 
+ 02DD  53 70 61 63 65 00	TXT_SPACE   DB 'Space',0 
+ 02E3  1B 00			TXT_ARROWL  DB 1BH,0 
+ 02E5  1A 00			TXT_ARROWR  DB 1AH,0 
+ 02E7  49 6E 76 61 6C 69 64	TXT_BADREC  DB 'Invalid move',0 
        20 6D 6F 76 65 00	
- 02F9  95 91 00			TXT_STEP    DB GLYPH_TAG+G_ZOU,GLYPH_TAG+G_QI,0
+ 02F4  95 91 00			TXT_STEP    DB GLYPH_TAG+G_ZOU,GLYPH_TAG+G_QI,0
 				 
- 02FC  0010[			TXT_PROGRESS DB 16 DUP(0) 
+ 02F7  0010[			TXT_PROGRESS DB 16 DUP(0) 
 	   00			
 			 ]	
 				
- 030C  00CC 0075 0101 0086	RP_BUTTONS  DW 204,117,257,134,209,221,TXT_ARRO
+ 0307  00CC 0075 0101 0086	RP_BUTTONS  DW 204,117,257,134,209,221,TXT_ARRO
 				WL,TXT_PREV 
-       00D1 00DD 02E8 R 02D6	
+       00D1 00DD 02E3 R 02D1	
 	R			
- 031C  0106 0075 013B 0086	            DW 262,117,315,134,267,279,TXT_ARRO
+ 0317  0106 0075 013B 0086	            DW 262,117,315,134,267,279,TXT_ARRO
 				WR,TXT_NEXT 
-       010B 0117 02EA R 02D9	
+       010B 0117 02E5 R 02D4	
 	R			
- 032C  00CC 0089 013B 009A	            DW 204,137,315,154,224,236,TXT_K_T,
+ 0327  00CC 0089 013B 009A	            DW 204,137,315,154,224,236,TXT_K_T,
 				TXT_SANDBOX 
-       00E0 00EC 02BB R 0240	
-	R			
- 033C  00CC 009D 013B 00AE	            DW 204,157,315,174,218,264,TXT_SPAC
-				E,TXT_AUTO 
-       00DA 0108 02E2 R 02DC	
-	R			
- 034C  00CC 00B1 013B 00C2	            DW 204,177,315,194,230,258,TXT_K_ES
-				C,TXT_BACK 
-       00E6 0102 02BD R 02DF	
-	R			
- 035C  00CC 0075 0101 0086	BUTTONS     DW 204,117,257,134, 209,221, TXT_K_
-				U,TXT_UNDO 
-       00D1 00DD 02B7 R 02C5	
-	R			
- 036C  0106 0075 013B 0086	            DW 262,117,315,134, 267,279, TXT_K_
-				M,TXT_MENU 
-       010B 0117 02B9 R 02C8	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-13
 
 
+       00E0 00EC 02B6 R 0240	
 	R			
- 037C  00CC 0089 013B 009A	            DW 204,137,315,154, 224,236, TXT_K_
+ 0337  00CC 009D 013B 00AE	            DW 204,157,315,174,218,264,TXT_SPAC
+				E,TXT_AUTO 
+       00DA 0108 02DD R 02D7	
+	R			
+ 0347  00CC 00B1 013B 00C2	            DW 204,177,315,194,230,258,TXT_K_ES
+				C,TXT_BACK 
+       00E6 0102 02B8 R 02DA	
+	R			
+ 0357  00CC 0075 0101 0086	BUTTONS     DW 204,117,257,134, 209,221, TXT_K_
+				U,TXT_UNDO 
+       00D1 00DD 02B2 R 02C0	
+	R			
+ 0367  0106 0075 013B 0086	            DW 262,117,315,134, 267,279, TXT_K_
+				M,TXT_MENU 
+       010B 0117 02B4 R 02C3	
+	R			
+ 0377  00CC 0089 013B 009A	            DW 204,137,315,154, 224,236, TXT_K_
 				T,TXT_SANDBOX 
-       00E0 00EC 02BB R 0240	
+       00E0 00EC 02B6 R 0240	
 	R			
- 038C  00CC 009D 013B 00AE	            DW 204,157,315,174, 230,258, TXT_K_
+ 0387  00CC 009D 013B 00AE	            DW 204,157,315,174, 230,258, TXT_K_
 				ESC,TXT_CANCEL 
-       00E6 0102 02BD R 02CB	
+       00E6 0102 02B8 R 02C6	
 	R			
- 039C  00CC 00B1 013B 00C2	            DW 204,177,315,194, 230,258, TXT_K_
+ 0397  00CC 00B1 013B 00C2	            DW 204,177,315,194, 230,258, TXT_K_
 				F12,TXT_HIDE 
-       00E6 0102 02C1 R 02CE	
+       00E6 0102 02BC R 02C9	
 	R			
 				 
 				; ---------------------------------------------
@@ -719,757 +736,757 @@
 				; ---------------------------------------------
 				--------------------- 
 				 
- 03AC				CLIP_FULL PROC NEAR 
- 03AC  C7 06 0004 R 0000	    MOV CLIP_X0,0 
- 03B2  C7 06 0006 R 0000	    MOV CLIP_Y0,0 
- 03B8  C7 06 0008 R 013F	    MOV CLIP_X1,319 
- 03BE  C7 06 000A R 00C7	    MOV CLIP_Y1,199 
- 03C4  C3			    RET 
- 03C5				CLIP_FULL ENDP 
+ 03A7				CLIP_FULL PROC NEAR 
+ 03A7  C7 06 0004 R 0000	    MOV CLIP_X0,0 
+ 03AD  C7 06 0006 R 0000	    MOV CLIP_Y0,0 
+ 03B3  C7 06 0008 R 013F	    MOV CLIP_X1,319 
+ 03B9  C7 06 000A R 00C7	    MOV CLIP_Y1,199 
+ 03BF  C3			    RET 
+ 03C0				CLIP_FULL ENDP 
 				 
 				; AX = x, DX = y -> DI = y * 320 + x 
- 03C5				PIX_ADDR PROC NEAR 
- 03C5  51			    PUSH CX 
- 03C6  52			    PUSH DX 
- 03C7  8B FA			    MOV DI,DX 
- 03C9  B1 06			    MOV CL,6 
- 03CB  D3 E7			    SHL DI,CL                       ; y * 64 
- 03CD  8A F2			    MOV DH,DL 
- 03CF  32 D2			    XOR DL,DL                       ; y * 256 
- 03D1  03 FA			    ADD DI,DX 
- 03D3  03 F8			    ADD DI,AX 
- 03D5  5A			    POP DX 
- 03D6  59			    POP CX 
- 03D7  C3			    RET 
- 03D8				PIX_ADDR ENDP 
-				 
-				; AX = x, DX = y, CL = colour 
- 03D8				PSET PROC NEAR 
- 03D8  3B 06 0004 R		    CMP AX,CLIP_X0 
- 03DC  7C 1A			    JL PSET_OUT 
- 03DE  3B 06 0008 R		    CMP AX,CLIP_X1 
- 03E2  7F 14			    JG PSET_OUT 
- 03E4  3B 16 0006 R		    CMP DX,CLIP_Y0 
- 03E8  7C 0E			    JL PSET_OUT 
- 03EA  3B 16 000A R		    CMP DX,CLIP_Y1 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 03C0				PIX_ADDR PROC NEAR 
+ 03C0  51			    PUSH CX 
+ 03C1  52			    PUSH DX 
+ 03C2  8B FA			    MOV DI,DX 
+ 03C4  B1 06			    MOV CL,6 
+ 03C6  D3 E7			    SHL DI,CL                       ; y * 64 
+ 03C8  8A F2			    MOV DH,DL 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-14
 
 
- 03EE  7F 08			    JG PSET_OUT 
- 03F0  57			    PUSH DI 
- 03F1  E8 03C5 R		    CALL PIX_ADDR 
- 03F4  26: 88 0D		    MOV ES:[DI],CL 
- 03F7  5F			    POP DI 
- 03F8				PSET_OUT: 
- 03F8  C3			    RET 
- 03F9				PSET ENDP 
+ 03CA  32 D2			    XOR DL,DL                       ; y * 256 
+ 03CC  03 FA			    ADD DI,DX 
+ 03CE  03 F8			    ADD DI,AX 
+ 03D0  5A			    POP DX 
+ 03D1  59			    POP CX 
+ 03D2  C3			    RET 
+ 03D3				PIX_ADDR ENDP 
+				 
+				; AX = x, DX = y, CL = colour 
+ 03D3				PSET PROC NEAR 
+ 03D3  3B 06 0004 R		    CMP AX,CLIP_X0 
+ 03D7  7C 1A			    JL PSET_OUT 
+ 03D9  3B 06 0008 R		    CMP AX,CLIP_X1 
+ 03DD  7F 14			    JG PSET_OUT 
+ 03DF  3B 16 0006 R		    CMP DX,CLIP_Y0 
+ 03E3  7C 0E			    JL PSET_OUT 
+ 03E5  3B 16 000A R		    CMP DX,CLIP_Y1 
+ 03E9  7F 08			    JG PSET_OUT 
+ 03EB  57			    PUSH DI 
+ 03EC  E8 03C0 R		    CALL PIX_ADDR 
+ 03EF  26: 88 0D		    MOV ES:[DI],CL 
+ 03F2  5F			    POP DI 
+ 03F3				PSET_OUT: 
+ 03F3  C3			    RET 
+ 03F4				PSET ENDP 
 				 
 				; AX = x0, BX = x1, DX = y, CL = colour 
- 03F9				HLINE PROC NEAR 
- 03F9  50			    PUSH AX 
- 03FA  53			    PUSH BX 
- 03FB  51			    PUSH CX 
- 03FC  57			    PUSH DI 
- 03FD  3B 16 0006 R		    CMP DX,CLIP_Y0 
- 0401  7C 29			    JL HL_OUT 
- 0403  3B 16 000A R		    CMP DX,CLIP_Y1 
- 0407  7F 23			    JG HL_OUT 
- 0409  3B 06 0004 R		    CMP AX,CLIP_X0 
- 040D  7D 03			    JGE HL_LEFT_OK 
- 040F  A1 0004 R		    MOV AX,CLIP_X0 
- 0412				HL_LEFT_OK: 
- 0412  3B 1E 0008 R		    CMP BX,CLIP_X1 
- 0416  7E 04			    JLE HL_RIGHT_OK 
- 0418  8B 1E 0008 R		    MOV BX,CLIP_X1 
- 041C				HL_RIGHT_OK: 
- 041C  3B C3			    CMP AX,BX 
- 041E  7F 0C			    JG HL_OUT 
- 0420  E8 03C5 R		    CALL PIX_ADDR 
- 0423  2B D8			    SUB BX,AX 
- 0425  43			    INC BX 
- 0426  8A C1			    MOV AL,CL 
- 0428  8B CB			    MOV CX,BX 
- 042A  F3/ AA			    REP STOSB 
- 042C				HL_OUT: 
- 042C  5F			    POP DI 
- 042D  59			    POP CX 
- 042E  5B			    POP BX 
- 042F  58			    POP AX 
- 0430  C3			    RET 
- 0431				HLINE ENDP 
-				 
-				; AX = x, DX = y0, BX = y1, CL = colour 
- 0431				VLINE PROC NEAR 
- 0431  53			    PUSH BX 
- 0432  52			    PUSH DX 
- 0433  57			    PUSH DI 
- 0434  3B 06 0004 R		    CMP AX,CLIP_X0 
- 0438  7C 2E			    JL VL_OUT 
- 043A  3B 06 0008 R		    CMP AX,CLIP_X1 
- 043E  7F 28			    JG VL_OUT 
- 0440  3B 16 0006 R		    CMP DX,CLIP_Y0 
- 0444  7D 04			    JGE VL_TOP_OK 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 03F4				HLINE PROC NEAR 
+ 03F4  50			    PUSH AX 
+ 03F5  53			    PUSH BX 
+ 03F6  51			    PUSH CX 
+ 03F7  57			    PUSH DI 
+ 03F8  3B 16 0006 R		    CMP DX,CLIP_Y0 
+ 03FC  7C 29			    JL HL_OUT 
+ 03FE  3B 16 000A R		    CMP DX,CLIP_Y1 
+ 0402  7F 23			    JG HL_OUT 
+ 0404  3B 06 0004 R		    CMP AX,CLIP_X0 
+ 0408  7D 03			    JGE HL_LEFT_OK 
+ 040A  A1 0004 R		    MOV AX,CLIP_X0 
+ 040D				HL_LEFT_OK: 
+ 040D  3B 1E 0008 R		    CMP BX,CLIP_X1 
+ 0411  7E 04			    JLE HL_RIGHT_OK 
+ 0413  8B 1E 0008 R		    MOV BX,CLIP_X1 
+ 0417				HL_RIGHT_OK: 
+ 0417  3B C3			    CMP AX,BX 
+ 0419  7F 0C			    JG HL_OUT 
+ 041B  E8 03C0 R		    CALL PIX_ADDR 
+ 041E  2B D8			    SUB BX,AX 
+ 0420  43			    INC BX 
+ 0421  8A C1			    MOV AL,CL 
+ 0423  8B CB			    MOV CX,BX 
+ 0425  F3/ AA			    REP STOSB 
+ 0427				HL_OUT: 
+ 0427  5F			    POP DI 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-15
 
 
- 0446  8B 16 0006 R		    MOV DX,CLIP_Y0 
- 044A				VL_TOP_OK: 
- 044A  3B 1E 000A R		    CMP BX,CLIP_Y1 
- 044E  7E 04			    JLE VL_BOTTOM_OK 
- 0450  8B 1E 000A R		    MOV BX,CLIP_Y1 
- 0454				VL_BOTTOM_OK: 
- 0454  3B D3			    CMP DX,BX 
- 0456  7F 10			    JG VL_OUT 
- 0458  E8 03C5 R		    CALL PIX_ADDR 
- 045B  2B DA			    SUB BX,DX 
- 045D  43			    INC BX 
- 045E				VL_PIXEL: 
- 045E  26: 88 0D		    MOV ES:[DI],CL 
- 0461  81 C7 0140		    ADD DI,320 
- 0465  4B			    DEC BX 
- 0466  75 F6			    JNZ VL_PIXEL 
- 0468				VL_OUT: 
- 0468  5F			    POP DI 
- 0469  5A			    POP DX 
- 046A  5B			    POP BX 
- 046B  C3			    RET 
- 046C				VLINE ENDP 
+ 0428  59			    POP CX 
+ 0429  5B			    POP BX 
+ 042A  58			    POP AX 
+ 042B  C3			    RET 
+ 042C				HLINE ENDP 
+				 
+				; AX = x, DX = y0, BX = y1, CL = colour 
+ 042C				VLINE PROC NEAR 
+ 042C  53			    PUSH BX 
+ 042D  52			    PUSH DX 
+ 042E  57			    PUSH DI 
+ 042F  3B 06 0004 R		    CMP AX,CLIP_X0 
+ 0433  7C 2E			    JL VL_OUT 
+ 0435  3B 06 0008 R		    CMP AX,CLIP_X1 
+ 0439  7F 28			    JG VL_OUT 
+ 043B  3B 16 0006 R		    CMP DX,CLIP_Y0 
+ 043F  7D 04			    JGE VL_TOP_OK 
+ 0441  8B 16 0006 R		    MOV DX,CLIP_Y0 
+ 0445				VL_TOP_OK: 
+ 0445  3B 1E 000A R		    CMP BX,CLIP_Y1 
+ 0449  7E 04			    JLE VL_BOTTOM_OK 
+ 044B  8B 1E 000A R		    MOV BX,CLIP_Y1 
+ 044F				VL_BOTTOM_OK: 
+ 044F  3B D3			    CMP DX,BX 
+ 0451  7F 10			    JG VL_OUT 
+ 0453  E8 03C0 R		    CALL PIX_ADDR 
+ 0456  2B DA			    SUB BX,DX 
+ 0458  43			    INC BX 
+ 0459				VL_PIXEL: 
+ 0459  26: 88 0D		    MOV ES:[DI],CL 
+ 045C  81 C7 0140		    ADD DI,320 
+ 0460  4B			    DEC BX 
+ 0461  75 F6			    JNZ VL_PIXEL 
+ 0463				VL_OUT: 
+ 0463  5F			    POP DI 
+ 0464  5A			    POP DX 
+ 0465  5B			    POP BX 
+ 0466  C3			    RET 
+ 0467				VLINE ENDP 
 				 
 				; AX = x0, DX = y0, BX = x1, SI = y1, CL = colo
 				ur 
- 046C				FILL_RECT PROC NEAR 
- 046C  52			    PUSH DX 
- 046D				FR_ROW: 
- 046D  3B D6			    CMP DX,SI 
- 046F  7F 06			    JG FR_DONE 
- 0471  E8 03F9 R		    CALL HLINE 
- 0474  42			    INC DX 
- 0475  EB F6			    JMP FR_ROW 
- 0477				FR_DONE: 
- 0477  5A			    POP DX 
- 0478  C3			    RET 
- 0479				FILL_RECT ENDP 
-				 
-				; XOR the rectangle R_X0..R_X1 x R_Y0..R_Y1 (cl
-				ipped) with XOR_MASK. 
- 0479				XOR_RECT PROC NEAR 
- 0479  50			    PUSH AX 
- 047A  53			    PUSH BX 
- 047B  51			    PUSH CX 
- 047C  52			    PUSH DX 
- 047D  56			    PUSH SI 
- 047E  57			    PUSH DI 
- 047F  A1 000C R		    MOV AX,R_X0 
- 0482  8B 1E 0010 R		    MOV BX,R_X1 
- 0486  8B 16 000E R		    MOV DX,R_Y0 
- 048A  8B 36 0012 R		    MOV SI,R_Y1 
- 048E  3B 06 0004 R		    CMP AX,CLIP_X0 
- 0492  7D 03			    JGE XR_A 
- 0494  A1 0004 R		    MOV AX,CLIP_X0 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0467				FILL_RECT PROC NEAR 
+ 0467  52			    PUSH DX 
+ 0468				FR_ROW: 
+ 0468  3B D6			    CMP DX,SI 
+ 046A  7F 06			    JG FR_DONE 
+ 046C  E8 03F4 R		    CALL HLINE 
+ 046F  42			    INC DX 
+ 0470  EB F6			    JMP FR_ROW 
+ 0472				FR_DONE: 
+ 0472  5A			    POP DX 
+ 0473  C3			    RET 
+ 0474				FILL_RECT ENDP 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-16
 
 
- 0497				XR_A: 
- 0497  3B 1E 0008 R		    CMP BX,CLIP_X1 
- 049B  7E 04			    JLE XR_B 
- 049D  8B 1E 0008 R		    MOV BX,CLIP_X1 
- 04A1				XR_B: 
- 04A1  3B 16 0006 R		    CMP DX,CLIP_Y0 
- 04A5  7D 04			    JGE XR_C 
- 04A7  8B 16 0006 R		    MOV DX,CLIP_Y0 
- 04AB				XR_C: 
- 04AB  3B 36 000A R		    CMP SI,CLIP_Y1 
- 04AF  7E 04			    JLE XR_D 
- 04B1  8B 36 000A R		    MOV SI,CLIP_Y1 
- 04B5				XR_D: 
- 04B5  3B C3			    CMP AX,BX 
- 04B7  7F 18			    JG XR_OUT 
- 04B9  3B D6			    CMP DX,SI 
- 04BB  7F 14			    JG XR_OUT 
- 04BD  2B D8			    SUB BX,AX 
- 04BF  43			    INC BX                          ; width 
- 04C0				XR_ROW: 
- 04C0  E8 03C5 R		    CALL PIX_ADDR 
- 04C3  8B CB			    MOV CX,BX 
- 04C5				XR_PIXEL: 
- 04C5  26: 80 35 20		    XOR BYTE PTR ES:[DI],XOR_MASK 
- 04C9  47			    INC DI 
- 04CA  E2 F9			    LOOP XR_PIXEL 
- 04CC  42			    INC DX 
- 04CD  3B D6			    CMP DX,SI 
- 04CF  7E EF			    JLE XR_ROW 
- 04D1				XR_OUT: 
- 04D1  5F			    POP DI 
- 04D2  5E			    POP SI 
- 04D3  5A			    POP DX 
- 04D4  59			    POP CX 
- 04D5  5B			    POP BX 
- 04D6  58			    POP AX 
- 04D7  C3			    RET 
- 04D8				XOR_RECT ENDP 
 				 
-				; Filled circle: AX = centre x, DX = centre y, 
-				SI -> 19 half widths, CL = colour 
- 04D8				DISC PROC NEAR 
- 04D8  50			    PUSH AX 
- 04D9  53			    PUSH BX 
- 04DA  52			    PUSH DX 
- 04DB  56			    PUSH SI 
- 04DC  57			    PUSH DI 
- 04DD  55			    PUSH BP 
- 04DE  8B E8			    MOV BP,AX 
- 04E0  83 EA 09			    SUB DX,9 
- 04E3  BF 0013			    MOV DI,19 
- 04E6				DISC_ROW: 
- 04E6  8A 1C			    MOV BL,[SI] 
- 04E8  80 FB FF			    CMP BL,0FFH 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+				; XOR the rectangle R_X0..R_X1 x R_Y0..R_Y1 (cl
+				ipped) with XOR_MASK. 
+ 0474				XOR_RECT PROC NEAR 
+ 0474  50			    PUSH AX 
+ 0475  53			    PUSH BX 
+ 0476  51			    PUSH CX 
+ 0477  52			    PUSH DX 
+ 0478  56			    PUSH SI 
+ 0479  57			    PUSH DI 
+ 047A  A1 000C R		    MOV AX,R_X0 
+ 047D  8B 1E 0010 R		    MOV BX,R_X1 
+ 0481  8B 16 000E R		    MOV DX,R_Y0 
+ 0485  8B 36 0012 R		    MOV SI,R_Y1 
+ 0489  3B 06 0004 R		    CMP AX,CLIP_X0 
+ 048D  7D 03			    JGE XR_A 
+ 048F  A1 0004 R		    MOV AX,CLIP_X0 
+ 0492				XR_A: 
+ 0492  3B 1E 0008 R		    CMP BX,CLIP_X1 
+ 0496  7E 04			    JLE XR_B 
+ 0498  8B 1E 0008 R		    MOV BX,CLIP_X1 
+ 049C				XR_B: 
+ 049C  3B 16 0006 R		    CMP DX,CLIP_Y0 
+ 04A0  7D 04			    JGE XR_C 
+ 04A2  8B 16 0006 R		    MOV DX,CLIP_Y0 
+ 04A6				XR_C: 
+ 04A6  3B 36 000A R		    CMP SI,CLIP_Y1 
+ 04AA  7E 04			    JLE XR_D 
+ 04AC  8B 36 000A R		    MOV SI,CLIP_Y1 
+ 04B0				XR_D: 
+ 04B0  3B C3			    CMP AX,BX 
+ 04B2  7F 18			    JG XR_OUT 
+ 04B4  3B D6			    CMP DX,SI 
+ 04B6  7F 14			    JG XR_OUT 
+ 04B8  2B D8			    SUB BX,AX 
+ 04BA  43			    INC BX                          ; width 
+ 04BB				XR_ROW: 
+ 04BB  E8 03C0 R		    CALL PIX_ADDR 
+ 04BE  8B CB			    MOV CX,BX 
+ 04C0				XR_PIXEL: 
+ 04C0  26: 80 35 20		    XOR BYTE PTR ES:[DI],XOR_MASK 
+ 04C4  47			    INC DI 
+ 04C5  E2 F9			    LOOP XR_PIXEL 
+ 04C7  42			    INC DX 
+ 04C8  3B D6			    CMP DX,SI 
+ 04CA  7E EF			    JLE XR_ROW 
+ 04CC				XR_OUT: 
+ 04CC  5F			    POP DI 
+ 04CD  5E			    POP SI 
+ 04CE  5A			    POP DX 
+ 04CF  59			    POP CX 
+ 04D0  5B			    POP BX 
+ 04D1  58			    POP AX 
+ 04D2  C3			    RET 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-17
 
 
- 04EB  74 0B			    JE DISC_NEXT 
- 04ED  32 FF			    XOR BH,BH 
- 04EF  8B C5			    MOV AX,BP 
- 04F1  2B C3			    SUB AX,BX 
- 04F3  03 DD			    ADD BX,BP 
- 04F5  E8 03F9 R		    CALL HLINE 
- 04F8				DISC_NEXT: 
- 04F8  46			    INC SI 
- 04F9  42			    INC DX 
- 04FA  4F			    DEC DI 
- 04FB  75 E9			    JNZ DISC_ROW 
- 04FD  5D			    POP BP 
- 04FE  5F			    POP DI 
- 04FF  5E			    POP SI 
- 0500  5A			    POP DX 
- 0501  5B			    POP BX 
- 0502  58			    POP AX 
- 0503  C3			    RET 
- 0504				DISC ENDP 
+ 04D3				XOR_RECT ENDP 
+				 
+				; Filled circle: AX = centre x, DX = centre y, 
+				SI -> 19 half widths, CL = colour 
+ 04D3				DISC PROC NEAR 
+ 04D3  50			    PUSH AX 
+ 04D4  53			    PUSH BX 
+ 04D5  52			    PUSH DX 
+ 04D6  56			    PUSH SI 
+ 04D7  57			    PUSH DI 
+ 04D8  55			    PUSH BP 
+ 04D9  8B E8			    MOV BP,AX 
+ 04DB  83 EA 09			    SUB DX,9 
+ 04DE  BF 0013			    MOV DI,19 
+ 04E1				DISC_ROW: 
+ 04E1  8A 1C			    MOV BL,[SI] 
+ 04E3  80 FB FF			    CMP BL,0FFH 
+ 04E6  74 0B			    JE DISC_NEXT 
+ 04E8  32 FF			    XOR BH,BH 
+ 04EA  8B C5			    MOV AX,BP 
+ 04EC  2B C3			    SUB AX,BX 
+ 04EE  03 DD			    ADD BX,BP 
+ 04F0  E8 03F4 R		    CALL HLINE 
+ 04F3				DISC_NEXT: 
+ 04F3  46			    INC SI 
+ 04F4  42			    INC DX 
+ 04F5  4F			    DEC DI 
+ 04F6  75 E9			    JNZ DISC_ROW 
+ 04F8  5D			    POP BP 
+ 04F9  5F			    POP DI 
+ 04FA  5E			    POP SI 
+ 04FB  5A			    POP DX 
+ 04FC  5B			    POP BX 
+ 04FD  58			    POP AX 
+ 04FE  C3			    RET 
+ 04FF				DISC ENDP 
 				 
 				; 41-pixel 45-degree line: AX = x, DX = y, BX =
 				 x step (+1/-1), CL = colour 
- 0504				DIAG PROC NEAR 
- 0504  50			    PUSH AX 
- 0505  52			    PUSH DX 
- 0506  57			    PUSH DI 
- 0507  8B FA			    MOV DI,DX 
- 0509  83 C7 28			    ADD DI,40 
- 050C  3B 3E 0006 R		    CMP DI,CLIP_Y0 
- 0510  7C 12			    JL DIAG_OUT 
- 0512  3B 16 000A R		    CMP DX,CLIP_Y1 
- 0516  7F 0C			    JG DIAG_OUT 
- 0518  BF 0029			    MOV DI,41 
- 051B				DIAG_PIXEL: 
- 051B  E8 03D8 R		    CALL PSET 
- 051E  03 C3			    ADD AX,BX 
- 0520  42			    INC DX 
- 0521  4F			    DEC DI 
- 0522  75 F7			    JNZ DIAG_PIXEL 
- 0524				DIAG_OUT: 
- 0524  5F			    POP DI 
- 0525  5A			    POP DX 
- 0526  58			    POP AX 
- 0527  C3			    RET 
- 0528				DIAG ENDP 
-				 
-				; 16x16 glyph: AX = x, DX = y (top left), BL = 
-				glyph number, CL = colour 
- 0528				GLYPH PROC NEAR 
- 0528  50			    PUSH AX 
- 0529  53			    PUSH BX 
- 052A  52			    PUSH DX 
- 052B  56			    PUSH SI 
- 052C  57			    PUSH DI 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 04FF				DIAG PROC NEAR 
+ 04FF  50			    PUSH AX 
+ 0500  52			    PUSH DX 
+ 0501  57			    PUSH DI 
+ 0502  8B FA			    MOV DI,DX 
+ 0504  83 C7 28			    ADD DI,40 
+ 0507  3B 3E 0006 R		    CMP DI,CLIP_Y0 
+ 050B  7C 12			    JL DIAG_OUT 
+ 050D  3B 16 000A R		    CMP DX,CLIP_Y1 
+ 0511  7F 0C			    JG DIAG_OUT 
+ 0513  BF 0029			    MOV DI,41 
+ 0516				DIAG_PIXEL: 
+ 0516  E8 03D3 R		    CALL PSET 
+ 0519  03 C3			    ADD AX,BX 
+ 051B  42			    INC DX 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-18
 
 
- 052D  55			    PUSH BP 
- 052E  8B F0			    MOV SI,AX 
- 0530  83 C6 0F			    ADD SI,15 
- 0533  3B 36 0004 R		    CMP SI,CLIP_X0 
- 0537  7C 44			    JL GLYPH_OUT 
- 0539  3B 06 0008 R		    CMP AX,CLIP_X1 
- 053D  7F 3E			    JG GLYPH_OUT 
- 053F  8B F2			    MOV SI,DX 
- 0541  83 C6 0F			    ADD SI,15 
- 0544  3B 36 0006 R		    CMP SI,CLIP_Y0 
- 0548  7C 33			    JL GLYPH_OUT 
- 054A  3B 16 000A R		    CMP DX,CLIP_Y1 
- 054E  7F 2D			    JG GLYPH_OUT 
- 0550  32 FF			    XOR BH,BH 
- 0552  8B F3			    MOV SI,BX 
- 0554  51			    PUSH CX 
- 0555  B1 05			    MOV CL,5 
- 0557  D3 E6			    SHL SI,CL                       ; 32 bytes 
+ 051C  4F			    DEC DI 
+ 051D  75 F7			    JNZ DIAG_PIXEL 
+ 051F				DIAG_OUT: 
+ 051F  5F			    POP DI 
+ 0520  5A			    POP DX 
+ 0521  58			    POP AX 
+ 0522  C3			    RET 
+ 0523				DIAG ENDP 
+				 
+				; 16x16 glyph: AX = x, DX = y (top left), BL = 
+				glyph number, CL = colour 
+ 0523				GLYPH PROC NEAR 
+ 0523  50			    PUSH AX 
+ 0524  53			    PUSH BX 
+ 0525  52			    PUSH DX 
+ 0526  56			    PUSH SI 
+ 0527  57			    PUSH DI 
+ 0528  55			    PUSH BP 
+ 0529  8B F0			    MOV SI,AX 
+ 052B  83 C6 0F			    ADD SI,15 
+ 052E  3B 36 0004 R		    CMP SI,CLIP_X0 
+ 0532  7C 44			    JL GLYPH_OUT 
+ 0534  3B 06 0008 R		    CMP AX,CLIP_X1 
+ 0538  7F 3E			    JG GLYPH_OUT 
+ 053A  8B F2			    MOV SI,DX 
+ 053C  83 C6 0F			    ADD SI,15 
+ 053F  3B 36 0006 R		    CMP SI,CLIP_Y0 
+ 0543  7C 33			    JL GLYPH_OUT 
+ 0545  3B 16 000A R		    CMP DX,CLIP_Y1 
+ 0549  7F 2D			    JG GLYPH_OUT 
+ 054B  32 FF			    XOR BH,BH 
+ 054D  8B F3			    MOV SI,BX 
+ 054F  51			    PUSH CX 
+ 0550  B1 05			    MOV CL,5 
+ 0552  D3 E6			    SHL SI,CL                       ; 32 bytes 
 				per glyph 
- 0559  59			    POP CX 
- 055A  81 C6 0000 E		    ADD SI,OFFSET GLYPHS 
- 055E  8B E8			    MOV BP,AX 
- 0560  BF 0010			    MOV DI,16 
- 0563				GLYPH_ROW: 
- 0563  8A 3C			    MOV BH,[SI] 
- 0565  8A 5C 01			    MOV BL,[SI+1] 
- 0568  83 C6 02			    ADD SI,2 
- 056B  8B C5			    MOV AX,BP 
- 056D				GLYPH_BIT: 
- 056D  D1 E3			    SHL BX,1 
- 056F  73 03			    JNC GLYPH_SKIP 
- 0571  E8 03D8 R		    CALL PSET 
- 0574				GLYPH_SKIP: 
- 0574  40			    INC AX 
- 0575  0B DB			    OR BX,BX 
- 0577  75 F4			    JNZ GLYPH_BIT 
- 0579  42			    INC DX 
- 057A  4F			    DEC DI 
- 057B  75 E6			    JNZ GLYPH_ROW 
- 057D				GLYPH_OUT: 
- 057D  5D			    POP BP 
- 057E  5F			    POP DI 
- 057F  5E			    POP SI 
- 0580  5A			    POP DX 
- 0581  5B			    POP BX 
- 0582  58			    POP AX 
- 0583  C3			    RET 
- 0584				GLYPH ENDP 
+ 0554  59			    POP CX 
+ 0555  81 C6 0000 E		    ADD SI,OFFSET GLYPHS 
+ 0559  8B E8			    MOV BP,AX 
+ 055B  BF 0010			    MOV DI,16 
+ 055E				GLYPH_ROW: 
+ 055E  8A 3C			    MOV BH,[SI] 
+ 0560  8A 5C 01			    MOV BL,[SI+1] 
+ 0563  83 C6 02			    ADD SI,2 
+ 0566  8B C5			    MOV AX,BP 
+ 0568				GLYPH_BIT: 
+ 0568  D1 E3			    SHL BX,1 
+ 056A  73 03			    JNC GLYPH_SKIP 
+ 056C  E8 03D3 R		    CALL PSET 
+ 056F				GLYPH_SKIP: 
+ 056F  40			    INC AX 
+ 0570  0B DB			    OR BX,BX 
+ 0572  75 F4			    JNZ GLYPH_BIT 
+ 0574  42			    INC DX 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-19
+
+
+ 0575  4F			    DEC DI 
+ 0576  75 E6			    JNZ GLYPH_ROW 
+ 0578				GLYPH_OUT: 
+ 0578  5D			    POP BP 
+ 0579  5F			    POP DI 
+ 057A  5E			    POP SI 
+ 057B  5A			    POP DX 
+ 057C  5B			    POP BX 
+ 057D  58			    POP AX 
+ 057E  C3			    RET 
+ 057F				GLYPH ENDP 
 				 
 				; Glyph enlarged: every dot becomes a CH x CH b
 				lock (title of the menu). 
 				; AX = x, DX = y (top left), BL = glyph number,
 				 CL = colour, CH = scale 
- 0584				BIG_GLYPH PROC NEAR 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-19
-
-
- 0584  50			    PUSH AX 
- 0585  53			    PUSH BX 
- 0586  52			    PUSH DX 
- 0587  56			    PUSH SI 
- 0588  57			    PUSH DI 
- 0589  55			    PUSH BP 
- 058A  A3 001B R		    MOV BG_X,AX 
- 058D  8A C5			    MOV AL,CH 
- 058F  32 E4			    XOR AH,AH 
- 0591  A3 001D R		    MOV BG_SCALE,AX 
- 0594  32 FF			    XOR BH,BH 
- 0596  8B FB			    MOV DI,BX 
- 0598  51			    PUSH CX 
- 0599  B1 05			    MOV CL,5 
- 059B  D3 E7			    SHL DI,CL                       ; 32 bytes 
+ 057F				BIG_GLYPH PROC NEAR 
+ 057F  50			    PUSH AX 
+ 0580  53			    PUSH BX 
+ 0581  52			    PUSH DX 
+ 0582  56			    PUSH SI 
+ 0583  57			    PUSH DI 
+ 0584  55			    PUSH BP 
+ 0585  A3 001B R		    MOV BG_X,AX 
+ 0588  8A C5			    MOV AL,CH 
+ 058A  32 E4			    XOR AH,AH 
+ 058C  A3 001D R		    MOV BG_SCALE,AX 
+ 058F  32 FF			    XOR BH,BH 
+ 0591  8B FB			    MOV DI,BX 
+ 0593  51			    PUSH CX 
+ 0594  B1 05			    MOV CL,5 
+ 0596  D3 E7			    SHL DI,CL                       ; 32 bytes 
 				per glyph 
- 059D  59			    POP CX 
- 059E  81 C7 0000 E		    ADD DI,OFFSET GLYPHS 
- 05A2  BD 0010			    MOV BP,16                       ; rows 
- 05A5				BGL_ROW: 
- 05A5  8A 25			    MOV AH,[DI] 
- 05A7  8A 45 01			    MOV AL,[DI+1] 
- 05AA  83 C7 02			    ADD DI,2 
- 05AD  A3 0019 R		    MOV BG_BITS,AX 
- 05B0  A1 001B R		    MOV AX,BG_X 
- 05B3				BGL_DOT: 
- 05B3  D1 26 0019 R		    SHL BG_BITS,1 
- 05B7  73 0E			    JNC BGL_SKIP 
- 05B9  8B 1E 001D R		    MOV BX,BG_SCALE                 ; block AX 
+ 0598  59			    POP CX 
+ 0599  81 C7 0000 E		    ADD DI,OFFSET GLYPHS 
+ 059D  BD 0010			    MOV BP,16                       ; rows 
+ 05A0				BGL_ROW: 
+ 05A0  8A 25			    MOV AH,[DI] 
+ 05A2  8A 45 01			    MOV AL,[DI+1] 
+ 05A5  83 C7 02			    ADD DI,2 
+ 05A8  A3 0019 R		    MOV BG_BITS,AX 
+ 05AB  A1 001B R		    MOV AX,BG_X 
+ 05AE				BGL_DOT: 
+ 05AE  D1 26 0019 R		    SHL BG_BITS,1 
+ 05B2  73 0E			    JNC BGL_SKIP 
+ 05B4  8B 1E 001D R		    MOV BX,BG_SCALE                 ; block AX 
 				.. AX+s-1, DX .. DX+s-1 
- 05BD  4B			    DEC BX 
- 05BE  8B F2			    MOV SI,DX 
- 05C0  03 F3			    ADD SI,BX 
- 05C2  03 D8			    ADD BX,AX 
- 05C4  E8 046C R		    CALL FILL_RECT 
- 05C7				BGL_SKIP: 
- 05C7  03 06 001D R		    ADD AX,BG_SCALE 
- 05CB  83 3E 0019 R 00		    CMP BG_BITS,0 
- 05D0  75 E1			    JNE BGL_DOT 
- 05D2  03 16 001D R		    ADD DX,BG_SCALE 
- 05D6  4D			    DEC BP 
- 05D7  75 CC			    JNZ BGL_ROW 
- 05D9  5D			    POP BP 
- 05DA  5F			    POP DI 
- 05DB  5E			    POP SI 
- 05DC  5A			    POP DX 
- 05DD  5B			    POP BX 
- 05DE  58			    POP AX 
- 05DF  C3			    RET 
- 05E0				BIG_GLYPH ENDP 
-				 
-				; 8x16 ROM character: AX = x, DX = y, BL = char
-				acter, CL = colour 
- 05E0				CHAR16 PROC NEAR 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 05B8  4B			    DEC BX 
+ 05B9  8B F2			    MOV SI,DX 
+ 05BB  03 F3			    ADD SI,BX 
+ 05BD  03 D8			    ADD BX,AX 
+ 05BF  E8 0467 R		    CALL FILL_RECT 
+ 05C2				BGL_SKIP: 
+ 05C2  03 06 001D R		    ADD AX,BG_SCALE 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-20
 
 
- 05E0  50			    PUSH AX 
- 05E1  53			    PUSH BX 
- 05E2  52			    PUSH DX 
- 05E3  56			    PUSH SI 
- 05E4  57			    PUSH DI 
- 05E5  55			    PUSH BP 
- 05E6  8B E8			    MOV BP,AX 
- 05E8  32 FF			    XOR BH,BH 
- 05EA  51			    PUSH CX 
- 05EB  B1 04			    MOV CL,4 
- 05ED  D3 E3			    SHL BX,CL 
- 05EF  59			    POP CX 
- 05F0  03 1E 0000 R		    ADD BX,WORD PTR FONT16 
- 05F4  BF 0010			    MOV DI,16 
- 05F7				CHAR_ROW: 
- 05F7  8B 36 0002 R		    MOV SI,WORD PTR FONT16+2 
- 05FB  1E			    PUSH DS 
- 05FC  8E DE			    MOV DS,SI 
- 05FE  8A 27			    MOV AH,[BX] 
- 0600  1F			    POP DS 
- 0601  43			    INC BX 
- 0602  32 C0			    XOR AL,AL 
- 0604  8B F0			    MOV SI,AX                       ; row bits 
-				in the high byte 
- 0606  8B C5			    MOV AX,BP 
- 0608				CHAR_BIT: 
- 0608  D1 E6			    SHL SI,1 
- 060A  73 03			    JNC CHAR_SKIP 
- 060C  E8 03D8 R		    CALL PSET 
- 060F				CHAR_SKIP: 
- 060F  40			    INC AX 
- 0610  0B F6			    OR SI,SI 
- 0612  75 F4			    JNZ CHAR_BIT 
- 0614  42			    INC DX 
- 0615  4F			    DEC DI 
- 0616  75 DF			    JNZ CHAR_ROW 
- 0618  5D			    POP BP 
- 0619  5F			    POP DI 
- 061A  5E			    POP SI 
- 061B  5A			    POP DX 
- 061C  5B			    POP BX 
- 061D  58			    POP AX 
- 061E  C3			    RET 
- 061F				CHAR16 ENDP 
+ 05C6  83 3E 0019 R 00		    CMP BG_BITS,0 
+ 05CB  75 E1			    JNE BGL_DOT 
+ 05CD  03 16 001D R		    ADD DX,BG_SCALE 
+ 05D1  4D			    DEC BP 
+ 05D2  75 CC			    JNZ BGL_ROW 
+ 05D4  5D			    POP BP 
+ 05D5  5F			    POP DI 
+ 05D6  5E			    POP SI 
+ 05D7  5A			    POP DX 
+ 05D8  5B			    POP BX 
+ 05D9  58			    POP AX 
+ 05DA  C3			    RET 
+ 05DB				BIG_GLYPH ENDP 
 				 
-				; Text string: AX = x, DX = y, CL = colour, SI 
-				-> string.  AX advances. 
- 061F				DRAW_TEXT PROC NEAR 
- 061F  53			    PUSH BX 
- 0620  56			    PUSH SI 
- 0621				DT_NEXT: 
- 0621  8A 1C			    MOV BL,[SI] 
- 0623  46			    INC SI 
- 0624  0A DB			    OR BL,BL 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+				; 8x16 ROM character: AX = x, DX = y, BL = char
+				acter, CL = colour 
+ 05DB				CHAR16 PROC NEAR 
+ 05DB  50			    PUSH AX 
+ 05DC  53			    PUSH BX 
+ 05DD  52			    PUSH DX 
+ 05DE  56			    PUSH SI 
+ 05DF  57			    PUSH DI 
+ 05E0  55			    PUSH BP 
+ 05E1  8B E8			    MOV BP,AX 
+ 05E3  32 FF			    XOR BH,BH 
+ 05E5  51			    PUSH CX 
+ 05E6  B1 04			    MOV CL,4 
+ 05E8  D3 E3			    SHL BX,CL 
+ 05EA  59			    POP CX 
+ 05EB  03 1E 0000 R		    ADD BX,WORD PTR FONT16 
+ 05EF  BF 0010			    MOV DI,16 
+ 05F2				CHAR_ROW: 
+ 05F2  8B 36 0002 R		    MOV SI,WORD PTR FONT16+2 
+ 05F6  1E			    PUSH DS 
+ 05F7  8E DE			    MOV DS,SI 
+ 05F9  8A 27			    MOV AH,[BX] 
+ 05FB  1F			    POP DS 
+ 05FC  43			    INC BX 
+ 05FD  32 C0			    XOR AL,AL 
+ 05FF  8B F0			    MOV SI,AX                       ; row bits 
+				in the high byte 
+ 0601  8B C5			    MOV AX,BP 
+ 0603				CHAR_BIT: 
+ 0603  D1 E6			    SHL SI,1 
+ 0605  73 03			    JNC CHAR_SKIP 
+ 0607  E8 03D3 R		    CALL PSET 
+ 060A				CHAR_SKIP: 
+ 060A  40			    INC AX 
+ 060B  0B F6			    OR SI,SI 
+ 060D  75 F4			    JNZ CHAR_BIT 
+ 060F  42			    INC DX 
+ 0610  4F			    DEC DI 
+ 0611  75 DF			    JNZ CHAR_ROW 
+ 0613  5D			    POP BP 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-21
 
 
- 0626  74 22			    JZ DT_DONE 
- 0628  80 FB 7F			    CMP BL,GLYPH_X 
- 062B  75 05			    JNE DT_TAG 
- 062D  8A 1C			    MOV BL,[SI]                     ; glyph 128
+ 0614  5F			    POP DI 
+ 0615  5E			    POP SI 
+ 0616  5A			    POP DX 
+ 0617  5B			    POP BX 
+ 0618  58			    POP AX 
+ 0619  C3			    RET 
+ 061A				CHAR16 ENDP 
+				 
+				; Text string: AX = x, DX = y, CL = colour, SI 
+				-> string.  AX advances. 
+ 061A				DRAW_TEXT PROC NEAR 
+ 061A  53			    PUSH BX 
+ 061B  56			    PUSH SI 
+ 061C				DT_NEXT: 
+ 061C  8A 1C			    MOV BL,[SI] 
+ 061E  46			    INC SI 
+ 061F  0A DB			    OR BL,BL 
+ 0621  74 22			    JZ DT_DONE 
+ 0623  80 FB 7F			    CMP BL,GLYPH_X 
+ 0626  75 05			    JNE DT_TAG 
+ 0628  8A 1C			    MOV BL,[SI]                     ; glyph 128
 				-255: its number follows 
- 062F  46			    INC SI 
- 0630  EB 08			    JMP SHORT DT_GLYPH 
- 0632				DT_TAG: 
- 0632  F6 C3 80			    TEST BL,GLYPH_TAG 
- 0635  74 0B			    JZ DT_ASCII 
- 0637  80 E3 7F			    AND BL,7FH 
- 063A				DT_GLYPH: 
- 063A  E8 0528 R		    CALL GLYPH 
- 063D  05 0010			    ADD AX,16 
- 0640  EB DF			    JMP DT_NEXT 
- 0642				DT_ASCII: 
- 0642  E8 05E0 R		    CALL CHAR16 
- 0645  05 0008			    ADD AX,8 
- 0648  EB D7			    JMP DT_NEXT 
- 064A				DT_DONE: 
- 064A  5E			    POP SI 
- 064B  5B			    POP BX 
- 064C  C3			    RET 
- 064D				DRAW_TEXT ENDP 
+ 062A  46			    INC SI 
+ 062B  EB 08			    JMP SHORT DT_GLYPH 
+ 062D				DT_TAG: 
+ 062D  F6 C3 80			    TEST BL,GLYPH_TAG 
+ 0630  74 0B			    JZ DT_ASCII 
+ 0632  80 E3 7F			    AND BL,7FH 
+ 0635				DT_GLYPH: 
+ 0635  E8 0523 R		    CALL GLYPH 
+ 0638  05 0010			    ADD AX,16 
+ 063B  EB DF			    JMP DT_NEXT 
+ 063D				DT_ASCII: 
+ 063D  E8 05DB R		    CALL CHAR16 
+ 0640  05 0008			    ADD AX,8 
+ 0643  EB D7			    JMP DT_NEXT 
+ 0645				DT_DONE: 
+ 0645  5E			    POP SI 
+ 0646  5B			    POP BX 
+ 0647  C3			    RET 
+ 0648				DRAW_TEXT ENDP 
 				 
 				; SI -> string -> BX = width in pixels 
- 064D				TEXT_WIDTH PROC NEAR 
- 064D  50			    PUSH AX 
- 064E  56			    PUSH SI 
- 064F  33 DB			    XOR BX,BX 
- 0651				TW_NEXT: 
- 0651  8A 04			    MOV AL,[SI] 
- 0653  46			    INC SI 
- 0654  0A C0			    OR AL,AL 
- 0656  74 13			    JZ TW_DONE 
- 0658  83 C3 08			    ADD BX,8 
- 065B  3C 7F			    CMP AL,GLYPH_X 
- 065D  75 03			    JNE TW_TAG 
- 065F  46			    INC SI                          ; skip the 
-				glyph number 
- 0660  EB 04			    JMP SHORT TW_WIDE 
- 0662				TW_TAG: 
- 0662  A8 80			    TEST AL,GLYPH_TAG 
- 0664  74 EB			    JZ TW_NEXT 
- 0666				TW_WIDE: 
- 0666  83 C3 08			    ADD BX,8 
- 0669  EB E6			    JMP TW_NEXT 
- 066B				TW_DONE: 
- 066B  5E			    POP SI 
- 066C  58			    POP AX 
- 066D  C3			    RET 
- 066E				TEXT_WIDTH ENDP 
-				 
-				; Text centred in the side panel: DX = y, CL = 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0648				TEXT_WIDTH PROC NEAR 
+ 0648  50			    PUSH AX 
+ 0649  56			    PUSH SI 
+ 064A  33 DB			    XOR BX,BX 
+ 064C				TW_NEXT: 
+ 064C  8A 04			    MOV AL,[SI] 
+ 064E  46			    INC SI 
+ 064F  0A C0			    OR AL,AL 
+ 0651  74 13			    JZ TW_DONE 
+ 0653  83 C3 08			    ADD BX,8 
+ 0656  3C 7F			    CMP AL,GLYPH_X 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-22
 
 
+ 0658  75 03			    JNE TW_TAG 
+ 065A  46			    INC SI                          ; skip the 
+				glyph number 
+ 065B  EB 04			    JMP SHORT TW_WIDE 
+ 065D				TW_TAG: 
+ 065D  A8 80			    TEST AL,GLYPH_TAG 
+ 065F  74 EB			    JZ TW_NEXT 
+ 0661				TW_WIDE: 
+ 0661  83 C3 08			    ADD BX,8 
+ 0664  EB E6			    JMP TW_NEXT 
+ 0666				TW_DONE: 
+ 0666  5E			    POP SI 
+ 0667  58			    POP AX 
+ 0668  C3			    RET 
+ 0669				TEXT_WIDTH ENDP 
+				 
+				; Text centred in the side panel: DX = y, CL = 
 				colour, SI -> string 
- 066E				CENTRE_TEXT PROC NEAR 
- 066E  50			    PUSH AX 
- 066F  53			    PUSH BX 
- 0670  E8 064D R		    CALL TEXT_WIDTH 
- 0673  D1 EB			    SHR BX,1 
- 0675  B8 0104			    MOV AX,260 
- 0678  2B C3			    SUB AX,BX 
- 067A  E8 061F R		    CALL DRAW_TEXT 
- 067D  5B			    POP BX 
- 067E  58			    POP AX 
- 067F  C3			    RET 
- 0680				CENTRE_TEXT ENDP 
+ 0669				CENTRE_TEXT PROC NEAR 
+ 0669  50			    PUSH AX 
+ 066A  53			    PUSH BX 
+ 066B  E8 0648 R		    CALL TEXT_WIDTH 
+ 066E  D1 EB			    SHR BX,1 
+ 0670  B8 0104			    MOV AX,260 
+ 0673  2B C3			    SUB AX,BX 
+ 0675  E8 061A R		    CALL DRAW_TEXT 
+ 0678  5B			    POP BX 
+ 0679  58			    POP AX 
+ 067A  C3			    RET 
+ 067B				CENTRE_TEXT ENDP 
 				 
 				; Clear one 16-pixel text row of the side panel
 				: DX = y 
- 0680				CLEAR_ROW PROC NEAR 
- 0680  50			    PUSH AX 
- 0681  53			    PUSH BX 
- 0682  51			    PUSH CX 
- 0683  56			    PUSH SI 
- 0684  B8 00CC			    MOV AX,204 
- 0687  BB 013B			    MOV BX,315 
- 068A  8B F2			    MOV SI,DX 
- 068C  83 C6 0F			    ADD SI,15 
- 068F  B1 0A			    MOV CL,C_PANEL 
- 0691  E8 046C R		    CALL FILL_RECT 
- 0694  5E			    POP SI 
- 0695  59			    POP CX 
- 0696  5B			    POP BX 
- 0697  58			    POP AX 
- 0698  C3			    RET 
- 0699				CLEAR_ROW ENDP 
+ 067B				CLEAR_ROW PROC NEAR 
+ 067B  50			    PUSH AX 
+ 067C  53			    PUSH BX 
+ 067D  51			    PUSH CX 
+ 067E  56			    PUSH SI 
+ 067F  B8 00CC			    MOV AX,204 
+ 0682  BB 013B			    MOV BX,315 
+ 0685  8B F2			    MOV SI,DX 
+ 0687  83 C6 0F			    ADD SI,15 
+ 068A  B1 0A			    MOV CL,C_PANEL 
+ 068C  E8 0467 R		    CALL FILL_RECT 
+ 068F  5E			    POP SI 
+ 0690  59			    POP CX 
+ 0691  5B			    POP BX 
+ 0692  58			    POP AX 
+ 0693  C3			    RET 
+ 0694				CLEAR_ROW ENDP 
 				 
 				; ---------------------------------------------
 				--------------------- 
 				; Board 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-23
+
+
 				; ---------------------------------------------
 				--------------------- 
 				 
 				; BL = square -> AX = x, DX = y of its grid poi
 				nt 
- 0699				SQ_XY PROC NEAR 
- 0699  53			    PUSH BX 
- 069A  51			    PUSH CX 
- 069B  8A C3			    MOV AL,BL 
- 069D  E8 0000 E		    CALL SQ_SPLIT                   ; CH = rank
+ 0694				SQ_XY PROC NEAR 
+ 0694  53			    PUSH BX 
+ 0695  51			    PUSH CX 
+ 0696  8A C3			    MOV AL,BL 
+ 0698  E8 0000 E		    CALL SQ_SPLIT                   ; CH = rank
 				, CL = file 
- 06A0  8A C1			    MOV AL,CL 
- 06A2  B4 14			    MOV AH,20 
- 06A4  F6 E4			    MUL AH 
- 06A6  05 0014			    ADD AX,20 
- 06A9  50			    PUSH AX 
- 06AA  8A C5			    MOV AL,CH 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-23
-
-
- 06AC  B4 14			    MOV AH,20 
- 06AE  F6 E4			    MUL AH 
- 06B0  BA 00BE			    MOV DX,190 
- 06B3  2B D0			    SUB DX,AX 
- 06B5  58			    POP AX 
- 06B6  59			    POP CX 
- 06B7  5B			    POP BX 
- 06B8  C3			    RET 
- 06B9				SQ_XY ENDP 
+ 069B  8A C1			    MOV AL,CL 
+ 069D  B4 14			    MOV AH,20 
+ 069F  F6 E4			    MUL AH 
+ 06A1  05 0014			    ADD AX,20 
+ 06A4  50			    PUSH AX 
+ 06A5  8A C5			    MOV AL,CH 
+ 06A7  B4 14			    MOV AH,20 
+ 06A9  F6 E4			    MUL AH 
+ 06AB  BA 00BE			    MOV DX,190 
+ 06AE  2B D0			    SUB DX,AX 
+ 06B0  58			    POP AX 
+ 06B1  59			    POP CX 
+ 06B2  5B			    POP BX 
+ 06B3  C3			    RET 
+ 06B4				SQ_XY ENDP 
 				 
 				; Lines, palace diagonals, river text and posit
 				ion marks, clipped. 
- 06B9				DRAW_STATIC PROC NEAR 
- 06B9  50			    PUSH AX 
- 06BA  53			    PUSH BX 
- 06BB  51			    PUSH CX 
- 06BC  52			    PUSH DX 
- 06BD  56			    PUSH SI 
- 06BE  55			    PUSH BP 
- 06BF  B1 02			    MOV CL,C_LINE 
- 06C1  BE 00E3 R		    MOV SI,OFFSET H_LINES 
- 06C4  BD 000E			    MOV BP,H_COUNT 
- 06C7				DS_HLINE: 
- 06C7  8B 04			    MOV AX,[SI] 
- 06C9  8B 5C 02			    MOV BX,[SI+2] 
- 06CC  8B 54 04			    MOV DX,[SI+4] 
- 06CF  E8 03F9 R		    CALL HLINE 
- 06D2  83 C6 06			    ADD SI,6 
- 06D5  4D			    DEC BP 
- 06D6  75 EF			    JNZ DS_HLINE 
- 06D8  BE 0137 R		    MOV SI,OFFSET V_LINES 
- 06DB  BD 0014			    MOV BP,V_COUNT 
- 06DE				DS_VLINE: 
- 06DE  8B 04			    MOV AX,[SI] 
- 06E0  8B 54 02			    MOV DX,[SI+2] 
- 06E3  8B 5C 04			    MOV BX,[SI+4] 
- 06E6  E8 0431 R		    CALL VLINE 
- 06E9  83 C6 06			    ADD SI,6 
- 06EC  4D			    DEC BP 
- 06ED  75 EF			    JNZ DS_VLINE 
- 06EF  BE 01AF R		    MOV SI,OFFSET DIAGS 
- 06F2  BD 0004			    MOV BP,4 
- 06F5				DS_DIAG: 
- 06F5  8B 04			    MOV AX,[SI] 
- 06F7  8B 54 02			    MOV DX,[SI+2] 
- 06FA  8B 5C 04			    MOV BX,[SI+4] 
- 06FD  E8 0504 R		    CALL DIAG 
- 0700  83 C6 06			    ADD SI,6 
- 0703  4D			    DEC BP 
- 0704  75 EF			    JNZ DS_DIAG 
- 0706  BE 01C7 R		    MOV SI,OFFSET RIVER 
- 0709  BD 0004			    MOV BP,4 
- 070C				DS_RIVER: 
- 070C  8B 04			    MOV AX,[SI] 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 06B4				DRAW_STATIC PROC NEAR 
+ 06B4  50			    PUSH AX 
+ 06B5  53			    PUSH BX 
+ 06B6  51			    PUSH CX 
+ 06B7  52			    PUSH DX 
+ 06B8  56			    PUSH SI 
+ 06B9  55			    PUSH BP 
+ 06BA  B1 02			    MOV CL,C_LINE 
+ 06BC  BE 00E3 R		    MOV SI,OFFSET H_LINES 
+ 06BF  BD 000E			    MOV BP,H_COUNT 
+ 06C2				DS_HLINE: 
+ 06C2  8B 04			    MOV AX,[SI] 
+ 06C4  8B 5C 02			    MOV BX,[SI+2] 
+ 06C7  8B 54 04			    MOV DX,[SI+4] 
+ 06CA  E8 03F4 R		    CALL HLINE 
+ 06CD  83 C6 06			    ADD SI,6 
+ 06D0  4D			    DEC BP 
+ 06D1  75 EF			    JNZ DS_HLINE 
+ 06D3  BE 0137 R		    MOV SI,OFFSET V_LINES 
+ 06D6  BD 0014			    MOV BP,V_COUNT 
+ 06D9				DS_VLINE: 
+ 06D9  8B 04			    MOV AX,[SI] 
+ 06DB  8B 54 02			    MOV DX,[SI+2] 
+ 06DE  8B 5C 04			    MOV BX,[SI+4] 
+ 06E1  E8 042C R		    CALL VLINE 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-24
 
 
- 070E  8B 54 02			    MOV DX,[SI+2] 
- 0711  8A 5C 04			    MOV BL,[SI+4] 
- 0714  E8 0528 R		    CALL GLYPH 
- 0717  83 C6 06			    ADD SI,6 
- 071A  4D			    DEC BP 
- 071B  75 EF			    JNZ DS_RIVER 
- 071D  BE 01DF R		    MOV SI,OFFSET MARKS 
- 0720  BD 000E			    MOV BP,MARK_COUNT 
- 0723				DS_MARK: 
- 0723  E8 0733 R		    CALL MARK 
- 0726  83 C6 02			    ADD SI,2 
- 0729  4D			    DEC BP 
- 072A  75 F7			    JNZ DS_MARK 
- 072C  5D			    POP BP 
- 072D  5E			    POP SI 
- 072E  5A			    POP DX 
- 072F  59			    POP CX 
- 0730  5B			    POP BX 
- 0731  58			    POP AX 
- 0732  C3			    RET 
- 0733				DRAW_STATIC ENDP 
+ 06E4  83 C6 06			    ADD SI,6 
+ 06E7  4D			    DEC BP 
+ 06E8  75 EF			    JNZ DS_VLINE 
+ 06EA  BE 01AF R		    MOV SI,OFFSET DIAGS 
+ 06ED  BD 0004			    MOV BP,4 
+ 06F0				DS_DIAG: 
+ 06F0  8B 04			    MOV AX,[SI] 
+ 06F2  8B 54 02			    MOV DX,[SI+2] 
+ 06F5  8B 5C 04			    MOV BX,[SI+4] 
+ 06F8  E8 04FF R		    CALL DIAG 
+ 06FB  83 C6 06			    ADD SI,6 
+ 06FE  4D			    DEC BP 
+ 06FF  75 EF			    JNZ DS_DIAG 
+ 0701  BE 01C7 R		    MOV SI,OFFSET RIVER 
+ 0704  BD 0004			    MOV BP,4 
+ 0707				DS_RIVER: 
+ 0707  8B 04			    MOV AX,[SI] 
+ 0709  8B 54 02			    MOV DX,[SI+2] 
+ 070C  8A 5C 04			    MOV BL,[SI+4] 
+ 070F  E8 0523 R		    CALL GLYPH 
+ 0712  83 C6 06			    ADD SI,6 
+ 0715  4D			    DEC BP 
+ 0716  75 EF			    JNZ DS_RIVER 
+ 0718  BE 01DF R		    MOV SI,OFFSET MARKS 
+ 071B  BD 000E			    MOV BP,MARK_COUNT 
+ 071E				DS_MARK: 
+ 071E  E8 072E R		    CALL MARK 
+ 0721  83 C6 02			    ADD SI,2 
+ 0724  4D			    DEC BP 
+ 0725  75 F7			    JNZ DS_MARK 
+ 0727  5D			    POP BP 
+ 0728  5E			    POP SI 
+ 0729  5A			    POP DX 
+ 072A  59			    POP CX 
+ 072B  5B			    POP BX 
+ 072C  58			    POP AX 
+ 072D  C3			    RET 
+ 072E				DRAW_STATIC ENDP 
 				 
 				; Little corner marks around a cannon or pawn p
 				oint. 
 				; SI -> file, rank; CL = colour.  No marks beyo
 				nd the board edge. 
- 0733				MARK PROC NEAR 
- 0733  50			    PUSH AX 
- 0734  53			    PUSH BX 
- 0735  52			    PUSH DX 
- 0736  57			    PUSH DI 
- 0737  55			    PUSH BP 
- 0738  8A 04			    MOV AL,[SI] 
- 073A  B4 14			    MOV AH,20 
- 073C  F6 E4			    MUL AH 
- 073E  05 0014			    ADD AX,20 
- 0741  8B E8			    MOV BP,AX                       ; BP = x 
- 0743  8A 44 01			    MOV AL,[SI+1] 
- 0746  B4 14			    MOV AH,20 
- 0748  F6 E4			    MUL AH 
- 074A  BF 00BE			    MOV DI,190 
- 074D  2B F8			    SUB DI,AX                       ; DI = y 
- 074F  80 3C 00			    CMP BYTE PTR [SI],0 
- 0752  74 39			    JE MK_RIGHT 
- 0754  8B C5			    MOV AX,BP                       ; left-hand
-				 marks 
- 0756  2D 0006			    SUB AX,6 
- 0759  8B DD			    MOV BX,BP 
- 075B  83 EB 03			    SUB BX,3 
- 075E  8B D7			    MOV DX,DI 
- 0760  83 EA 03			    SUB DX,3 
- 0763  E8 03F9 R		    CALL HLINE 
- 0766  8B D7			    MOV DX,DI 
- 0768  83 C2 03			    ADD DX,3 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 072E				MARK PROC NEAR 
+ 072E  50			    PUSH AX 
+ 072F  53			    PUSH BX 
+ 0730  52			    PUSH DX 
+ 0731  57			    PUSH DI 
+ 0732  55			    PUSH BP 
+ 0733  8A 04			    MOV AL,[SI] 
+ 0735  B4 14			    MOV AH,20 
+ 0737  F6 E4			    MUL AH 
+ 0739  05 0014			    ADD AX,20 
+ 073C  8B E8			    MOV BP,AX                       ; BP = x 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-25
 
 
- 076B  E8 03F9 R		    CALL HLINE 
- 076E  8B C5			    MOV AX,BP 
- 0770  2D 0003			    SUB AX,3 
- 0773  8B D7			    MOV DX,DI 
- 0775  83 EA 06			    SUB DX,6 
- 0778  8B DF			    MOV BX,DI 
- 077A  83 EB 03			    SUB BX,3 
- 077D  E8 0431 R		    CALL VLINE 
- 0780  8B D7			    MOV DX,DI 
- 0782  83 C2 03			    ADD DX,3 
- 0785  8B DF			    MOV BX,DI 
- 0787  83 C3 06			    ADD BX,6 
- 078A  E8 0431 R		    CALL VLINE 
- 078D				MK_RIGHT: 
- 078D  80 3C 08			    CMP BYTE PTR [SI],8 
- 0790  74 39			    JE MK_DONE 
- 0792  8B C5			    MOV AX,BP                       ; right-han
+ 073E  8A 44 01			    MOV AL,[SI+1] 
+ 0741  B4 14			    MOV AH,20 
+ 0743  F6 E4			    MUL AH 
+ 0745  BF 00BE			    MOV DI,190 
+ 0748  2B F8			    SUB DI,AX                       ; DI = y 
+ 074A  80 3C 00			    CMP BYTE PTR [SI],0 
+ 074D  74 39			    JE MK_RIGHT 
+ 074F  8B C5			    MOV AX,BP                       ; left-hand
+				 marks 
+ 0751  2D 0006			    SUB AX,6 
+ 0754  8B DD			    MOV BX,BP 
+ 0756  83 EB 03			    SUB BX,3 
+ 0759  8B D7			    MOV DX,DI 
+ 075B  83 EA 03			    SUB DX,3 
+ 075E  E8 03F4 R		    CALL HLINE 
+ 0761  8B D7			    MOV DX,DI 
+ 0763  83 C2 03			    ADD DX,3 
+ 0766  E8 03F4 R		    CALL HLINE 
+ 0769  8B C5			    MOV AX,BP 
+ 076B  2D 0003			    SUB AX,3 
+ 076E  8B D7			    MOV DX,DI 
+ 0770  83 EA 06			    SUB DX,6 
+ 0773  8B DF			    MOV BX,DI 
+ 0775  83 EB 03			    SUB BX,3 
+ 0778  E8 042C R		    CALL VLINE 
+ 077B  8B D7			    MOV DX,DI 
+ 077D  83 C2 03			    ADD DX,3 
+ 0780  8B DF			    MOV BX,DI 
+ 0782  83 C3 06			    ADD BX,6 
+ 0785  E8 042C R		    CALL VLINE 
+ 0788				MK_RIGHT: 
+ 0788  80 3C 08			    CMP BYTE PTR [SI],8 
+ 078B  74 39			    JE MK_DONE 
+ 078D  8B C5			    MOV AX,BP                       ; right-han
 				d marks 
- 0794  05 0003			    ADD AX,3 
- 0797  8B DD			    MOV BX,BP 
- 0799  83 C3 06			    ADD BX,6 
- 079C  8B D7			    MOV DX,DI 
- 079E  83 EA 03			    SUB DX,3 
- 07A1  E8 03F9 R		    CALL HLINE 
- 07A4  8B D7			    MOV DX,DI 
- 07A6  83 C2 03			    ADD DX,3 
- 07A9  E8 03F9 R		    CALL HLINE 
- 07AC  8B C5			    MOV AX,BP 
- 07AE  05 0003			    ADD AX,3 
- 07B1  8B D7			    MOV DX,DI 
- 07B3  83 EA 06			    SUB DX,6 
- 07B6  8B DF			    MOV BX,DI 
- 07B8  83 EB 03			    SUB BX,3 
- 07BB  E8 0431 R		    CALL VLINE 
- 07BE  8B D7			    MOV DX,DI 
- 07C0  83 C2 03			    ADD DX,3 
- 07C3  8B DF			    MOV BX,DI 
- 07C5  83 C3 06			    ADD BX,6 
- 07C8  E8 0431 R		    CALL VLINE 
- 07CB				MK_DONE: 
- 07CB  5D			    POP BP 
- 07CC  5F			    POP DI 
- 07CD  5A			    POP DX 
- 07CE  5B			    POP BX 
- 07CF  58			    POP AX 
- 07D0  C3			    RET 
- 07D1				MARK ENDP 
-				 
-				; BL = square -> CF = 1 if it is a legal target
-				 of the selected piece. 
- 07D1				IS_HINT PROC NEAR 
- 07D1  51			    PUSH CX 
- 07D2  56			    PUSH SI 
- 07D3  32 ED			    XOR CH,CH 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 078F  05 0003			    ADD AX,3 
+ 0792  8B DD			    MOV BX,BP 
+ 0794  83 C3 06			    ADD BX,6 
+ 0797  8B D7			    MOV DX,DI 
+ 0799  83 EA 03			    SUB DX,3 
+ 079C  E8 03F4 R		    CALL HLINE 
+ 079F  8B D7			    MOV DX,DI 
+ 07A1  83 C2 03			    ADD DX,3 
+ 07A4  E8 03F4 R		    CALL HLINE 
+ 07A7  8B C5			    MOV AX,BP 
+ 07A9  05 0003			    ADD AX,3 
+ 07AC  8B D7			    MOV DX,DI 
+ 07AE  83 EA 06			    SUB DX,6 
+ 07B1  8B DF			    MOV BX,DI 
+ 07B3  83 EB 03			    SUB BX,3 
+ 07B6  E8 042C R		    CALL VLINE 
+ 07B9  8B D7			    MOV DX,DI 
+ 07BB  83 C2 03			    ADD DX,3 
+ 07BE  8B DF			    MOV BX,DI 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-26
 
 
- 07D5  8A 0E 0000 E		    MOV CL,HINT_N 
- 07D9  E3 0A			    JCXZ IH_NO 
- 07DB  BE 0000 E		    MOV SI,OFFSET HINTS 
- 07DE				IH_SCAN: 
- 07DE  3A 1C			    CMP BL,[SI] 
- 07E0  74 06			    JE IH_YES 
- 07E2  46			    INC SI 
- 07E3  E2 F9			    LOOP IH_SCAN 
- 07E5				IH_NO: 
- 07E5  F8			    CLC 
- 07E6  EB 01			    JMP SHORT IH_DONE 
- 07E8				IH_YES: 
- 07E8  F9			    STC 
- 07E9				IH_DONE: 
- 07E9  5E			    POP SI 
- 07EA  59			    POP CX 
- 07EB  C3			    RET 
- 07EC				IS_HINT ENDP 
+ 07C0  83 C3 06			    ADD BX,6 
+ 07C3  E8 042C R		    CALL VLINE 
+ 07C6				MK_DONE: 
+ 07C6  5D			    POP BP 
+ 07C7  5F			    POP DI 
+ 07C8  5A			    POP DX 
+ 07C9  5B			    POP BX 
+ 07CA  58			    POP AX 
+ 07CB  C3			    RET 
+ 07CC				MARK ENDP 
+				 
+				; BL = square -> CF = 1 if it is a legal target
+				 of the selected piece. 
+ 07CC				IS_HINT PROC NEAR 
+ 07CC  51			    PUSH CX 
+ 07CD  56			    PUSH SI 
+ 07CE  32 ED			    XOR CH,CH 
+ 07D0  8A 0E 0000 E		    MOV CL,HINT_N 
+ 07D4  E3 0A			    JCXZ IH_NO 
+ 07D6  BE 0000 E		    MOV SI,OFFSET HINTS 
+ 07D9				IH_SCAN: 
+ 07D9  3A 1C			    CMP BL,[SI] 
+ 07DB  74 06			    JE IH_YES 
+ 07DD  46			    INC SI 
+ 07DE  E2 F9			    LOOP IH_SCAN 
+ 07E0				IH_NO: 
+ 07E0  F8			    CLC 
+ 07E1  EB 01			    JMP SHORT IH_DONE 
+ 07E3				IH_YES: 
+ 07E3  F9			    STC 
+ 07E4				IH_DONE: 
+ 07E4  5E			    POP SI 
+ 07E5  59			    POP CX 
+ 07E6  C3			    RET 
+ 07E7				IS_HINT ENDP 
 				 
 				; Piece or marker on square BL.  Rim and face c
 				olours show, in rising 
@@ -1479,327 +1496,327 @@
 				lected piece may go 
 				; there, or an orange ring where the last move 
 				started. 
- 07EC				DRAW_CONTENT PROC NEAR 
- 07EC  50			    PUSH AX 
- 07ED  53			    PUSH BX 
- 07EE  51			    PUSH CX 
- 07EF  52			    PUSH DX 
- 07F0  56			    PUSH SI 
- 07F1  E8 0699 R		    CALL SQ_XY 
- 07F4  32 FF			    XOR BH,BH 
- 07F6  8A AF 0000 E		    MOV CH,BOARD[BX] 
- 07FA  0A ED			    OR CH,CH 
- 07FC  75 03			    JNZ DC_PIECE 
- 07FE  EB 75 90			    JMP DC_EMPTY 
- 0801				DC_PIECE: 
- 0801  C6 06 001F R 06		    MOV DC_RIM,C_EDGE 
- 0806  C6 06 0020 R 03		    MOV DC_FACE,C_FACE 
- 080B  3A 1E 0000 E		    CMP BL,LAST_TO 
- 080F  75 05			    JNE DC_TEST_HINT 
- 0811  C6 06 001F R 09		    MOV DC_RIM,C_LAST 
- 0816				DC_TEST_HINT: 
- 0816  E8 07D1 R		    CALL IS_HINT 
- 0819  73 0A			    JNC DC_TEST_CHECK 
- 081B  C6 06 001F R 08		    MOV DC_RIM,C_HINT 
- 0820  C6 06 0020 R 11		    MOV DC_FACE,C_FACE_HIT 
- 0825				DC_TEST_CHECK: 
- 0825  3A 1E 0000 E		    CMP BL,CHECK_SQ 
- 0829  75 0A			    JNE DC_TEST_SEL 
- 082B  C6 06 001F R 0D		    MOV DC_RIM,C_CHECK 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 07E7				DRAW_CONTENT PROC NEAR 
+ 07E7  50			    PUSH AX 
+ 07E8  53			    PUSH BX 
+ 07E9  51			    PUSH CX 
+ 07EA  52			    PUSH DX 
+ 07EB  56			    PUSH SI 
+ 07EC  E8 0694 R		    CALL SQ_XY 
+ 07EF  32 FF			    XOR BH,BH 
+ 07F1  8A AF 0000 E		    MOV CH,BOARD[BX] 
+ 07F5  0A ED			    OR CH,CH 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-27
 
 
- 0830  C6 06 0020 R 12		    MOV DC_FACE,C_FACE_CHK 
- 0835				DC_TEST_SEL: 
- 0835  3A 1E 0000 E		    CMP BL,SEL_SQ 
- 0839  75 0A			    JNE DC_PAINT 
- 083B  C6 06 001F R 07		    MOV DC_RIM,C_SEL 
- 0840  C6 06 0020 R 10		    MOV DC_FACE,C_FACE_SEL 
- 0845				DC_PAINT: 
- 0845  8A 0E 001F R		    MOV CL,DC_RIM 
- 0849  BE 0084 R		    MOV SI,OFFSET DISC_RIM 
- 084C  E8 04D8 R		    CALL DISC 
- 084F  8A 0E 0020 R		    MOV CL,DC_FACE 
- 0853  BE 0097 R		    MOV SI,OFFSET DISC_FACE 
- 0856  E8 04D8 R		    CALL DISC 
- 0859  8A DD			    MOV BL,CH 
- 085B  32 FF			    XOR BH,BH 
- 085D  B1 04			    MOV CL,C_RED 
- 085F  F6 C3 08			    TEST BL,BLACK 
- 0862  74 02			    JZ DC_INK 
- 0864  B1 05			    MOV CL,C_INK 
- 0866				DC_INK: 
- 0866  8A 9F 0000 E		    MOV BL,PIECE_GLYPH[BX] 
- 086A  2D 0008			    SUB AX,8 
- 086D  83 EA 08			    SUB DX,8 
- 0870  E8 0528 R		    CALL GLYPH 
- 0873  EB 25			    JMP SHORT DC_DONE 
- 0875				DC_EMPTY: 
- 0875  E8 07D1 R		    CALL IS_HINT 
- 0878  73 0A			    JNC DC_NO_HINT 
- 087A  B1 08			    MOV CL,C_HINT 
- 087C  BE 00AA R		    MOV SI,OFFSET DISC_DOT 
- 087F  E8 04D8 R		    CALL DISC 
- 0882  EB 16			    JMP SHORT DC_DONE 
- 0884				DC_NO_HINT: 
- 0884  3A 1E 0000 E		    CMP BL,LAST_FROM 
- 0888  75 10			    JNE DC_DONE 
- 088A  B1 09			    MOV CL,C_LAST 
- 088C  BE 00BD R		    MOV SI,OFFSET DISC_RING 
- 088F  E8 04D8 R		    CALL DISC 
- 0892  B1 01			    MOV CL,C_WOOD 
- 0894  BE 00D0 R		    MOV SI,OFFSET DISC_HOLE 
- 0897  E8 04D8 R		    CALL DISC 
- 089A				DC_DONE: 
- 089A  5E			    POP SI 
- 089B  5A			    POP DX 
- 089C  59			    POP CX 
- 089D  5B			    POP BX 
- 089E  58			    POP AX 
- 089F  C3			    RET 
- 08A0				DRAW_CONTENT ENDP 
+ 07F7  75 03			    JNZ DC_PIECE 
+ 07F9  EB 75 90			    JMP DC_EMPTY 
+ 07FC				DC_PIECE: 
+ 07FC  C6 06 001F R 06		    MOV DC_RIM,C_EDGE 
+ 0801  C6 06 0020 R 03		    MOV DC_FACE,C_FACE 
+ 0806  3A 1E 0000 E		    CMP BL,LAST_TO 
+ 080A  75 05			    JNE DC_TEST_HINT 
+ 080C  C6 06 001F R 09		    MOV DC_RIM,C_LAST 
+ 0811				DC_TEST_HINT: 
+ 0811  E8 07CC R		    CALL IS_HINT 
+ 0814  73 0A			    JNC DC_TEST_CHECK 
+ 0816  C6 06 001F R 08		    MOV DC_RIM,C_HINT 
+ 081B  C6 06 0020 R 11		    MOV DC_FACE,C_FACE_HIT 
+ 0820				DC_TEST_CHECK: 
+ 0820  3A 1E 0000 E		    CMP BL,CHECK_SQ 
+ 0824  75 0A			    JNE DC_TEST_SEL 
+ 0826  C6 06 001F R 0D		    MOV DC_RIM,C_CHECK 
+ 082B  C6 06 0020 R 12		    MOV DC_FACE,C_FACE_CHK 
+ 0830				DC_TEST_SEL: 
+ 0830  3A 1E 0000 E		    CMP BL,SEL_SQ 
+ 0834  75 0A			    JNE DC_PAINT 
+ 0836  C6 06 001F R 07		    MOV DC_RIM,C_SEL 
+ 083B  C6 06 0020 R 10		    MOV DC_FACE,C_FACE_SEL 
+ 0840				DC_PAINT: 
+ 0840  8A 0E 001F R		    MOV CL,DC_RIM 
+ 0844  BE 0084 R		    MOV SI,OFFSET DISC_RIM 
+ 0847  E8 04D3 R		    CALL DISC 
+ 084A  8A 0E 0020 R		    MOV CL,DC_FACE 
+ 084E  BE 0097 R		    MOV SI,OFFSET DISC_FACE 
+ 0851  E8 04D3 R		    CALL DISC 
+ 0854  8A DD			    MOV BL,CH 
+ 0856  32 FF			    XOR BH,BH 
+ 0858  B1 04			    MOV CL,C_RED 
+ 085A  F6 C3 08			    TEST BL,BLACK 
+ 085D  74 02			    JZ DC_INK 
+ 085F  B1 05			    MOV CL,C_INK 
+ 0861				DC_INK: 
+ 0861  8A 9F 0000 E		    MOV BL,PIECE_GLYPH[BX] 
+ 0865  2D 0008			    SUB AX,8 
+ 0868  83 EA 08			    SUB DX,8 
+ 086B  E8 0523 R		    CALL GLYPH 
+ 086E  EB 25			    JMP SHORT DC_DONE 
+ 0870				DC_EMPTY: 
+ 0870  E8 07CC R		    CALL IS_HINT 
+ 0873  73 0A			    JNC DC_NO_HINT 
+ 0875  B1 08			    MOV CL,C_HINT 
+ 0877  BE 00AA R		    MOV SI,OFFSET DISC_DOT 
+ 087A  E8 04D3 R		    CALL DISC 
+ 087D  EB 16			    JMP SHORT DC_DONE 
+ 087F				DC_NO_HINT: 
+ 087F  3A 1E 0000 E		    CMP BL,LAST_FROM 
+ 0883  75 10			    JNE DC_DONE 
+ 0885  B1 09			    MOV CL,C_LAST 
+ 0887  BE 00BD R		    MOV SI,OFFSET DISC_RING 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-28
+
+
+ 088A  E8 04D3 R		    CALL DISC 
+ 088D  B1 01			    MOV CL,C_WOOD 
+ 088F  BE 00D0 R		    MOV SI,OFFSET DISC_HOLE 
+ 0892  E8 04D3 R		    CALL DISC 
+ 0895				DC_DONE: 
+ 0895  5E			    POP SI 
+ 0896  5A			    POP DX 
+ 0897  59			    POP CX 
+ 0898  5B			    POP BX 
+ 0899  58			    POP AX 
+ 089A  C3			    RET 
+ 089B				DRAW_CONTENT ENDP 
 				 
 				; Redraw one grid point: wood, board lines and 
 				marks, then its content, 
 				; all clipped to the 21x21 box around it.  BL =
 				 square. 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-28
-
-
- 08A0				REDRAW_SQ PROC NEAR 
+ 089B				REDRAW_SQ PROC NEAR 
 				ENDIF 
- 08A0  50			    PUSH AX 
- 08A1  53			    PUSH BX 
- 08A2  51			    PUSH CX 
- 08A3  52			    PUSH DX 
- 08A4  56			    PUSH SI 
- 08A5  06			    PUSH ES 
- 08A6  B8 A000			    MOV AX,VGA_SEG 
- 08A9  8E C0			    MOV ES,AX 
- 08AB  E8 0699 R		    CALL SQ_XY 
- 08AE  8B C8			    MOV CX,AX 
- 08B0  83 E9 0A			    SUB CX,10 
- 08B3  89 0E 0004 R		    MOV CLIP_X0,CX 
- 08B7  83 C1 14			    ADD CX,20 
- 08BA  89 0E 0008 R		    MOV CLIP_X1,CX 
- 08BE  8B CA			    MOV CX,DX 
- 08C0  83 E9 0A			    SUB CX,10 
- 08C3  89 0E 0006 R		    MOV CLIP_Y0,CX 
- 08C7  83 C1 14			    ADD CX,20 
- 08CA  81 F9 00C7		    CMP CX,199 
- 08CE  7E 03			    JLE RS_BOTTOM 
- 08D0  B9 00C7			    MOV CX,199 
- 08D3				RS_BOTTOM: 
- 08D3  89 0E 000A R		    MOV CLIP_Y1,CX 
- 08D7  53			    PUSH BX 
- 08D8  A1 0004 R		    MOV AX,CLIP_X0 
- 08DB  8B 16 0006 R		    MOV DX,CLIP_Y0 
- 08DF  8B 1E 0008 R		    MOV BX,CLIP_X1 
- 08E3  8B 36 000A R		    MOV SI,CLIP_Y1 
- 08E7  B1 01			    MOV CL,C_WOOD 
- 08E9  E8 046C R		    CALL FILL_RECT 
- 08EC  5B			    POP BX 
- 08ED  E8 06B9 R		    CALL DRAW_STATIC 
- 08F0  E8 07EC R		    CALL DRAW_CONTENT 
- 08F3  E8 03AC R		    CALL CLIP_FULL 
- 08F6  07			    POP ES 
- 08F7  5E			    POP SI 
- 08F8  5A			    POP DX 
- 08F9  59			    POP CX 
- 08FA  5B			    POP BX 
- 08FB  58			    POP AX 
- 08FC  C3			    RET 
- 08FD				REDRAW_SQ ENDP 
-				 
-				; The whole board area (x 0-199). 
- 08FD				DRAW_BOARD PROC NEAR 
- 08FD  50			    PUSH AX 
- 08FE  53			    PUSH BX 
- 08FF  51			    PUSH CX 
- 0900  52			    PUSH DX 
- 0901  56			    PUSH SI 
- 0902  E8 03AC R		    CALL CLIP_FULL 
- 0905  33 C0			    XOR AX,AX 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 089B  50			    PUSH AX 
+ 089C  53			    PUSH BX 
+ 089D  51			    PUSH CX 
+ 089E  52			    PUSH DX 
+ 089F  56			    PUSH SI 
+ 08A0  06			    PUSH ES 
+ 08A1  B8 A000			    MOV AX,VGA_SEG 
+ 08A4  8E C0			    MOV ES,AX 
+ 08A6  E8 0694 R		    CALL SQ_XY 
+ 08A9  8B C8			    MOV CX,AX 
+ 08AB  83 E9 0A			    SUB CX,10 
+ 08AE  89 0E 0004 R		    MOV CLIP_X0,CX 
+ 08B2  83 C1 14			    ADD CX,20 
+ 08B5  89 0E 0008 R		    MOV CLIP_X1,CX 
+ 08B9  8B CA			    MOV CX,DX 
+ 08BB  83 E9 0A			    SUB CX,10 
+ 08BE  89 0E 0006 R		    MOV CLIP_Y0,CX 
+ 08C2  83 C1 14			    ADD CX,20 
+ 08C5  81 F9 00C7		    CMP CX,199 
+ 08C9  7E 03			    JLE RS_BOTTOM 
+ 08CB  B9 00C7			    MOV CX,199 
+ 08CE				RS_BOTTOM: 
+ 08CE  89 0E 000A R		    MOV CLIP_Y1,CX 
+ 08D2  53			    PUSH BX 
+ 08D3  A1 0004 R		    MOV AX,CLIP_X0 
+ 08D6  8B 16 0006 R		    MOV DX,CLIP_Y0 
+ 08DA  8B 1E 0008 R		    MOV BX,CLIP_X1 
+ 08DE  8B 36 000A R		    MOV SI,CLIP_Y1 
+ 08E2  B1 01			    MOV CL,C_WOOD 
+ 08E4  E8 0467 R		    CALL FILL_RECT 
+ 08E7  5B			    POP BX 
+ 08E8  E8 06B4 R		    CALL DRAW_STATIC 
+ 08EB  E8 07E7 R		    CALL DRAW_CONTENT 
+ 08EE  E8 03A7 R		    CALL CLIP_FULL 
+ 08F1  07			    POP ES 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-29
 
 
- 0907  33 D2			    XOR DX,DX 
- 0909  BB 00C7			    MOV BX,199 
- 090C  BE 00C7			    MOV SI,199 
- 090F  B1 01			    MOV CL,C_WOOD 
- 0911  E8 046C R		    CALL FILL_RECT 
- 0914  E8 06B9 R		    CALL DRAW_STATIC 
- 0917  BB 0022			    MOV BX,FIRST_SQ 
- 091A				DB_SQUARE: 
- 091A  80 BF 0000 E 00		    CMP SQFLAGS[BX],0 
- 091F  74 03			    JE DB_NEXT 
- 0921  E8 07EC R		    CALL DRAW_CONTENT 
- 0924				DB_NEXT: 
- 0924  43			    INC BX 
- 0925  81 FB 00BB		    CMP BX,END_SQ 
- 0929  72 EF			    JB DB_SQUARE 
- 092B  5E			    POP SI 
- 092C  5A			    POP DX 
- 092D  59			    POP CX 
- 092E  5B			    POP BX 
- 092F  58			    POP AX 
- 0930  C3			    RET 
- 0931				DRAW_BOARD ENDP 
+ 08F2  5E			    POP SI 
+ 08F3  5A			    POP DX 
+ 08F4  59			    POP CX 
+ 08F5  5B			    POP BX 
+ 08F6  58			    POP AX 
+ 08F7  C3			    RET 
+ 08F8				REDRAW_SQ ENDP 
 				 
- 0931				SET_PALETTE PROC NEAR 
- 0931  50			    PUSH AX 
- 0932  51			    PUSH CX 
- 0933  52			    PUSH DX 
- 0934  56			    PUSH SI 
- 0935  BA 03C8			    MOV DX,3C8H 
- 0938  32 C0			    XOR AL,AL 
- 093A  EE			    OUT DX,AL 
- 093B  42			    INC DX 
- 093C  BE 0033 R		    MOV SI,OFFSET PALETTE 
- 093F  B9 004B			    MOV CX,PAL_COUNT*3 
- 0942				SPAL_RGB: 
- 0942  AC			    LODSB 
- 0943  EE			    OUT DX,AL 
- 0944  E2 FC			    LOOP SPAL_RGB 
- 0946  80 3E 0000 E 00		    CMP SANDBOX,0 
- 094B  74 0F			    JE SPAL_XOR 
- 094D  4A			    DEC DX                          ; sandbox: 
-				other wood and line colours 
- 094E  B0 01			    MOV AL,C_WOOD 
- 0950  EE			    OUT DX,AL 
- 0951  42			    INC DX 
- 0952  BE 007E R		    MOV SI,OFFSET SAND_RGB 
- 0955  B9 0006			    MOV CX,6 
- 0958				SPAL_SAND: 
- 0958  AC			    LODSB 
- 0959  EE			    OUT DX,AL 
- 095A  E2 FC			    LOOP SPAL_SAND 
- 095C				SPAL_XOR: 
- 095C  4A			    DEC DX 
- 095D  B0 20			    MOV AL,32                       ; entries 3
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+				; The whole board area (x 0-199). 
+ 08F8				DRAW_BOARD PROC NEAR 
+ 08F8  50			    PUSH AX 
+ 08F9  53			    PUSH BX 
+ 08FA  51			    PUSH CX 
+ 08FB  52			    PUSH DX 
+ 08FC  56			    PUSH SI 
+ 08FD  E8 03A7 R		    CALL CLIP_FULL 
+ 0900  33 C0			    XOR AX,AX 
+ 0902  33 D2			    XOR DX,DX 
+ 0904  BB 00C7			    MOV BX,199 
+ 0907  BE 00C7			    MOV SI,199 
+ 090A  B1 01			    MOV CL,C_WOOD 
+ 090C  E8 0467 R		    CALL FILL_RECT 
+ 090F  E8 06B4 R		    CALL DRAW_STATIC 
+ 0912  BB 0022			    MOV BX,FIRST_SQ 
+ 0915				DB_SQUARE: 
+ 0915  80 BF 0000 E 00		    CMP SQFLAGS[BX],0 
+ 091A  74 03			    JE DB_NEXT 
+ 091C  E8 07E7 R		    CALL DRAW_CONTENT 
+ 091F				DB_NEXT: 
+ 091F  43			    INC BX 
+ 0920  81 FB 00BB		    CMP BX,END_SQ 
+ 0924  72 EF			    JB DB_SQUARE 
+ 0926  5E			    POP SI 
+ 0927  5A			    POP DX 
+ 0928  59			    POP CX 
+ 0929  5B			    POP BX 
+ 092A  58			    POP AX 
+ 092B  C3			    RET 
+ 092C				DRAW_BOARD ENDP 
+				 
+ 092C				SET_PALETTE PROC NEAR 
+ 092C  50			    PUSH AX 
+ 092D  51			    PUSH CX 
+ 092E  52			    PUSH DX 
+ 092F  56			    PUSH SI 
+ 0930  BA 03C8			    MOV DX,3C8H 
+ 0933  32 C0			    XOR AL,AL 
+ 0935  EE			    OUT DX,AL 
+ 0936  42			    INC DX 
+ 0937  BE 0033 R		    MOV SI,OFFSET PALETTE 
+ 093A  B9 004B			    MOV CX,PAL_COUNT*3 
+ 093D				SPAL_RGB: 
+ 093D  AC			    LODSB 
+ 093E  EE			    OUT DX,AL 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-30
 
 
+ 093F  E2 FC			    LOOP SPAL_RGB 
+ 0941  80 3E 0000 E 00		    CMP SANDBOX,0 
+ 0946  74 0F			    JE SPAL_XOR 
+ 0948  4A			    DEC DX                          ; sandbox: 
+				other wood and line colours 
+ 0949  B0 01			    MOV AL,C_WOOD 
+ 094B  EE			    OUT DX,AL 
+ 094C  42			    INC DX 
+ 094D  BE 007E R		    MOV SI,OFFSET SAND_RGB 
+ 0950  B9 0006			    MOV CX,6 
+ 0953				SPAL_SAND: 
+ 0953  AC			    LODSB 
+ 0954  EE			    OUT DX,AL 
+ 0955  E2 FC			    LOOP SPAL_SAND 
+ 0957				SPAL_XOR: 
+ 0957  4A			    DEC DX 
+ 0958  B0 20			    MOV AL,32                       ; entries 3
 				2-63: what the cursor XOR gives 
- 095F  EE			    OUT DX,AL 
- 0960  42			    INC DX 
- 0961  B9 0020			    MOV CX,32 
- 0964				SPAL_CURSOR: 
- 0964  B0 0A			    MOV AL,10 
- 0966  EE			    OUT DX,AL 
- 0967  B0 3F			    MOV AL,63 
- 0969  EE			    OUT DX,AL 
- 096A  B0 32			    MOV AL,50 
- 096C  EE			    OUT DX,AL 
- 096D  E2 F5			    LOOP SPAL_CURSOR 
- 096F  5E			    POP SI 
- 0970  5A			    POP DX 
- 0971  59			    POP CX 
- 0972  58			    POP AX 
- 0973  C3			    RET 
- 0974				SET_PALETTE ENDP 
+ 095A  EE			    OUT DX,AL 
+ 095B  42			    INC DX 
+ 095C  B9 0020			    MOV CX,32 
+ 095F				SPAL_CURSOR: 
+ 095F  B0 0A			    MOV AL,10 
+ 0961  EE			    OUT DX,AL 
+ 0962  B0 3F			    MOV AL,63 
+ 0964  EE			    OUT DX,AL 
+ 0965  B0 32			    MOV AL,50 
+ 0967  EE			    OUT DX,AL 
+ 0968  E2 F5			    LOOP SPAL_CURSOR 
+ 096A  5E			    POP SI 
+ 096B  5A			    POP DX 
+ 096C  59			    POP CX 
+ 096D  58			    POP AX 
+ 096E  C3			    RET 
+ 096F				SET_PALETTE ENDP 
 				 
 				; Palette, board and side panel.  The cursor is
 				 drawn by the caller. 
- 0974				DRAW_ALL PROC NEAR 
+ 096F				DRAW_ALL PROC NEAR 
 				ENDIF 
- 0974  50			    PUSH AX 
- 0975  06			    PUSH ES 
- 0976  B8 A000			    MOV AX,VGA_SEG 
- 0979  8E C0			    MOV ES,AX 
- 097B  E8 0931 R		    CALL SET_PALETTE 
- 097E  E8 03AC R		    CALL CLIP_FULL 
- 0981  E8 08FD R		    CALL DRAW_BOARD 
- 0984  E8 0A12 R		    CALL DRAW_PANEL 
- 0987  C6 06 0018 R 00		    MOV CUR_ON,0 
- 098C  07			    POP ES 
- 098D  58			    POP AX 
- 098E  C3			    RET 
- 098F				DRAW_ALL ENDP 
+ 096F  50			    PUSH AX 
+ 0970  06			    PUSH ES 
+ 0971  B8 A000			    MOV AX,VGA_SEG 
+ 0974  8E C0			    MOV ES,AX 
+ 0976  E8 092C R		    CALL SET_PALETTE 
+ 0979  E8 03A7 R		    CALL CLIP_FULL 
+ 097C  E8 08F8 R		    CALL DRAW_BOARD 
+ 097F  E8 0A0D R		    CALL DRAW_PANEL 
+ 0982  C6 06 0018 R 00		    MOV CUR_ON,0 
+ 0987  07			    POP ES 
+ 0988  58			    POP AX 
+ 0989  C3			    RET 
+ 098A				DRAW_ALL ENDP 
 				 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Page     1-31
+
+
 				; ---------------------------------------------
 				--------------------- 
 				; Cursor: corner brackets XORed around CUR_SQ 
 				; ---------------------------------------------
 				--------------------- 
 				 
- 098F				CURSOR_XOR PROC NEAR 
- 098F  50			    PUSH AX 
- 0990  53			    PUSH BX 
- 0991  51			    PUSH CX 
- 0992  52			    PUSH DX 
- 0993  56			    PUSH SI 
- 0994  06			    PUSH ES 
- 0995  B8 A000			    MOV AX,VGA_SEG 
- 0998  8E C0			    MOV ES,AX 
- 099A  8A 1E 0000 E		    MOV BL,CUR_SQ 
- 099E  E8 0699 R		    CALL SQ_XY 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Page     1-31
-
-
- 09A1  A3 0014 R		    MOV CUR_CX,AX 
- 09A4  89 16 0016 R		    MOV CUR_CY,DX 
- 09A8  BE 01FB R		    MOV SI,OFFSET CORNERS 
- 09AB  B9 0008			    MOV CX,8 
- 09AE				CX_RECT: 
- 09AE  8B 04			    MOV AX,[SI] 
- 09B0  03 06 0014 R		    ADD AX,CUR_CX 
- 09B4  A3 000C R		    MOV R_X0,AX 
- 09B7  8B 44 02			    MOV AX,[SI+2] 
- 09BA  03 06 0016 R		    ADD AX,CUR_CY 
- 09BE  A3 000E R		    MOV R_Y0,AX 
- 09C1  8B 44 04			    MOV AX,[SI+4] 
- 09C4  03 06 0014 R		    ADD AX,CUR_CX 
- 09C8  A3 0010 R		    MOV R_X1,AX 
- 09CB  8B 44 06			    MOV AX,[SI+6] 
- 09CE  03 06 0016 R		    ADD AX,CUR_CY 
- 09D2  A3 0012 R		    MOV R_Y1,AX 
- 09D5  E8 0479 R		    CALL XOR_RECT 
- 09D8  83 C6 08			    ADD SI,8 
- 09DB  E2 D1			    LOOP CX_RECT 
- 09DD  07			    POP ES 
- 09DE  5E			    POP SI 
- 09DF  5A			    POP DX 
- 09E0  59			    POP CX 
- 09E1  5B			    POP BX 
- 09E2  58			    POP AX 
- 09E3  C3			    RET 
- 09E4				CURSOR_XOR ENDP 
+ 098A				CURSOR_XOR PROC NEAR 
+ 098A  50			    PUSH AX 
+ 098B  53			    PUSH BX 
+ 098C  51			    PUSH CX 
+ 098D  52			    PUSH DX 
+ 098E  56			    PUSH SI 
+ 098F  06			    PUSH ES 
+ 0990  B8 A000			    MOV AX,VGA_SEG 
+ 0993  8E C0			    MOV ES,AX 
+ 0995  8A 1E 0000 E		    MOV BL,CUR_SQ 
+ 0999  E8 0694 R		    CALL SQ_XY 
+ 099C  A3 0014 R		    MOV CUR_CX,AX 
+ 099F  89 16 0016 R		    MOV CUR_CY,DX 
+ 09A3  BE 01FB R		    MOV SI,OFFSET CORNERS 
+ 09A6  B9 0008			    MOV CX,8 
+ 09A9				CX_RECT: 
+ 09A9  8B 04			    MOV AX,[SI] 
+ 09AB  03 06 0014 R		    ADD AX,CUR_CX 
+ 09AF  A3 000C R		    MOV R_X0,AX 
+ 09B2  8B 44 02			    MOV AX,[SI+2] 
+ 09B5  03 06 0016 R		    ADD AX,CUR_CY 
+ 09B9  A3 000E R		    MOV R_Y0,AX 
+ 09BC  8B 44 04			    MOV AX,[SI+4] 
+ 09BF  03 06 0014 R		    ADD AX,CUR_CX 
+ 09C3  A3 0010 R		    MOV R_X1,AX 
+ 09C6  8B 44 06			    MOV AX,[SI+6] 
+ 09C9  03 06 0016 R		    ADD AX,CUR_CY 
+ 09CD  A3 0012 R		    MOV R_Y1,AX 
+ 09D0  E8 0474 R		    CALL XOR_RECT 
+ 09D3  83 C6 08			    ADD SI,8 
+ 09D6  E2 D1			    LOOP CX_RECT 
+ 09D8  07			    POP ES 
+ 09D9  5E			    POP SI 
+ 09DA  5A			    POP DX 
+ 09DB  59			    POP CX 
+ 09DC  5B			    POP BX 
+ 09DD  58			    POP AX 
+ 09DE  C3			    RET 
+ 09DF				CURSOR_XOR ENDP 
 				 
 				; Only on the board: a menu screen or a hidden 
 				board gets no cursor. 
- 09E4				CURSOR_SHOW PROC NEAR 
+ 09DF				CURSOR_SHOW PROC NEAR 
 				ENDIF 
- 09E4  80 3E 0018 R 00		    CMP CUR_ON,0 
- 09E9  75 16			    JNE CSH_DONE 
- 09EB  80 3E 0000 E 00		    CMP VISIBLE,0 
- 09F0  74 0F			    JE CSH_DONE 
- 09F2  80 3E 0000 E 00		    CMP SCREEN,SCR_GAME 
- 09F7  75 08			    JNE CSH_DONE 
- 09F9  E8 098F R		    CALL CURSOR_XOR 
- 09FC  C6 06 0018 R 01		    MOV CUR_ON,1 
- 0A01				CSH_DONE: 
- 0A01  C3			    RET 
- 0A02				CURSOR_SHOW ENDP 
-				 
- 0A02				CURSOR_HIDE PROC NEAR 
-				ENDIF 
- 0A02  80 3E 0018 R 00		    CMP CUR_ON,0 
- 0A07  74 08			    JE CHD_DONE 
- 0A09  E8 098F R		    CALL CURSOR_XOR 
- 0A0C  C6 06 0018 R 00		    MOV CUR_ON,0 
- 0A11				CHD_DONE: 
- 0A11  C3			    RET 
- 0A12				CURSOR_HIDE ENDP 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 09DF  80 3E 0018 R 00		    CMP CUR_ON,0 
+ 09E4  75 16			    JNE CSH_DONE 
+ 09E6  80 3E 0000 E 00		    CMP VISIBLE,0 
+ 09EB  74 0F			    JE CSH_DONE 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-32
 
 
+ 09ED  80 3E 0000 E 00		    CMP SCREEN,SCR_GAME 
+ 09F2  75 08			    JNE CSH_DONE 
+ 09F4  E8 098A R		    CALL CURSOR_XOR 
+ 09F7  C6 06 0018 R 01		    MOV CUR_ON,1 
+ 09FC				CSH_DONE: 
+ 09FC  C3			    RET 
+ 09FD				CURSOR_SHOW ENDP 
+				 
+ 09FD				CURSOR_HIDE PROC NEAR 
+				ENDIF 
+ 09FD  80 3E 0018 R 00		    CMP CUR_ON,0 
+ 0A02  74 08			    JE CHD_DONE 
+ 0A04  E8 098A R		    CALL CURSOR_XOR 
+ 0A07  C6 06 0018 R 00		    MOV CUR_ON,0 
+ 0A0C				CHD_DONE: 
+ 0A0C  C3			    RET 
+ 0A0D				CURSOR_HIDE ENDP 
 				 
 				; ---------------------------------------------
 				--------------------- 
@@ -1807,676 +1824,669 @@
 				; ---------------------------------------------
 				--------------------- 
 				 
- 0A12				DRAW_PANEL PROC NEAR 
- 0A12  50			    PUSH AX 
- 0A13  53			    PUSH BX 
- 0A14  51			    PUSH CX 
- 0A15  52			    PUSH DX 
- 0A16  56			    PUSH SI 
- 0A17  B8 00C8			    MOV AX,200 
- 0A1A  33 D2			    XOR DX,DX 
- 0A1C  BB 013F			    MOV BX,319 
- 0A1F  BE 00C7			    MOV SI,199 
- 0A22  B1 0A			    MOV CL,C_PANEL 
- 0A24  E8 046C R		    CALL FILL_RECT 
- 0A27  BA 0003			    MOV DX,TITLE_Y 
- 0A2A  B1 0E			    MOV CL,C_GOLD 
- 0A2C  BE 023B R		    MOV SI,OFFSET TXT_TITLE 
- 0A2F  80 3E 0000 E 02		    CMP GAME_MODE,MODE_REPLAY 
- 0A34  75 03			    JNE DP_PZ_TITLE 
- 0A36  BE 02D1 R		    MOV SI,OFFSET TXT_REPLAY 
- 0A39				DP_PZ_TITLE: 
- 0A39  80 3E 0000 E 03		    CMP GAME_MODE,MODE_PUZZLE 
- 0A3E  75 03			    JNE DP_KIND 
- 0A40  BE 0265 R		    MOV SI,OFFSET TXT_PUZZLE 
- 0A43				DP_KIND: 
- 0A43  80 3E 0000 E 00		    CMP SANDBOX,0 
- 0A48  74 05			    JE DP_TITLE 
- 0A4A  B1 18			    MOV CL,C_TRY                    ; the sandb
-				ox says so at the top 
- 0A4C  BE 0240 R		    MOV SI,OFFSET TXT_SANDBOX 
- 0A4F				DP_TITLE: 
- 0A4F  E8 066E R		    CALL CENTRE_TEXT 
- 0A52  B8 00D0			    MOV AX,208 
- 0A55  BB 0137			    MOV BX,311 
- 0A58  B1 0C			    MOV CL,C_DIM 
- 0A5A  BA 0015			    MOV DX,LINE1_Y 
- 0A5D  E8 03F9 R		    CALL HLINE 
- 0A60  BA 003C			    MOV DX,LINE2_Y 
- 0A63  E8 03F9 R		    CALL HLINE 
- 0A66  E8 0B8E R		    CALL PZ_PANEL 
- 0A69  73 06			    JNC DP_NOT_PZ 
- 0A6B  E8 0BA0 R		    CALL DRAW_PZ_ROWS               ; level and
-				 result instead of clocks 
- 0A6E  EB 6C 90			    JMP DP_BTNS 
- 0A71				DP_NOT_PZ: 
- 0A71  80 3E 0000 E 02		    CMP GAME_MODE,MODE_REPLAY 
- 0A76  75 48			    JNE DP_LIVE 
- 0A78  80 3E 0000 E 00		    CMP SANDBOX,0 
- 0A7D  75 41			    JNE DP_LIVE 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0A0D				DRAW_PANEL PROC NEAR 
+ 0A0D  50			    PUSH AX 
+ 0A0E  53			    PUSH BX 
+ 0A0F  51			    PUSH CX 
+ 0A10  52			    PUSH DX 
+ 0A11  56			    PUSH SI 
+ 0A12  B8 00C8			    MOV AX,200 
+ 0A15  33 D2			    XOR DX,DX 
+ 0A17  BB 013F			    MOV BX,319 
+ 0A1A  BE 00C7			    MOV SI,199 
+ 0A1D  B1 0A			    MOV CL,C_PANEL 
+ 0A1F  E8 0467 R		    CALL FILL_RECT 
+ 0A22  BA 0003			    MOV DX,TITLE_Y 
+ 0A25  B1 0E			    MOV CL,C_GOLD 
+ 0A27  BE 023B R		    MOV SI,OFFSET TXT_TITLE 
+ 0A2A  80 3E 0000 E 02		    CMP GAME_MODE,MODE_REPLAY 
+ 0A2F  75 03			    JNE DP_PZ_TITLE 
+ 0A31  BE 02CC R		    MOV SI,OFFSET TXT_REPLAY 
+ 0A34				DP_PZ_TITLE: 
+ 0A34  80 3E 0000 E 03		    CMP GAME_MODE,MODE_PUZZLE 
+ 0A39  75 0F			    JNE DP_KIND 
+ 0A3B  53			    PUSH BX                         ; an endgam
+				e: the name of its level 
+ 0A3C  8A 1E 0000 E		    MOV BL,PZ_LEVEL 
+ 0A40  32 FF			    XOR BH,BH 
+ 0A42  4B			    DEC BX 
+ 0A43  D1 E3			    SHL BX,1 
+ 0A45  8B B7 0000 E		    MOV SI,PZ_NAMES[BX] 
+ 0A49  5B			    POP BX 
+ 0A4A				DP_KIND: 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-33
 
 
- 0A7F  57			    PUSH DI 
- 0A80  BF 02FC R		    MOV DI,OFFSET TXT_PROGRESS 
- 0A83  A1 0000 E		    MOV AX,PLY 
- 0A86  E8 0000 E		    CALL APPEND_NUM 
- 0A89  C6 05 2F			    MOV BYTE PTR [DI],'/' 
- 0A8C  47			    INC DI 
- 0A8D  A1 0000 E		    MOV AX,RP_TOTAL 
- 0A90  E8 0000 E		    CALL APPEND_NUM 
- 0A93  5F			    POP DI 
- 0A94  BA 0018			    MOV DX,BLACK_Y 
- 0A97  BE 02FC R		    MOV SI,OFFSET TXT_PROGRESS 
- 0A9A  B1 0B			    MOV CL,C_TEXT 
- 0A9C  E8 066E R		    CALL CENTRE_TEXT 
- 0A9F  BA 002A			    MOV DX,RED_Y 
- 0AA2  BE 02EC R		    MOV SI,OFFSET TXT_BADREC 
- 0AA5  80 3E 0000 E 00		    CMP RP_ERROR,0 
- 0AAA  75 0D			    JNE DP_MODE 
- 0AAC  BE 02DC R		    MOV SI,OFFSET TXT_AUTO 
- 0AAF  80 3E 0000 E 00		    CMP RP_AUTO,0 
- 0AB4  75 03			    JNE DP_MODE 
- 0AB6  BE 02F9 R		    MOV SI,OFFSET TXT_STEP 
- 0AB9				DP_MODE: 
- 0AB9  B1 0E			    MOV CL,C_GOLD 
- 0ABB  E8 066E R		    CALL CENTRE_TEXT 
- 0ABE  EB 1C			    JMP SHORT DP_BTNS 
- 0AC0				DP_LIVE: 
- 0AC0  B8 00D8			    MOV AX,216 
- 0AC3  BA 0018			    MOV DX,BLACK_Y 
- 0AC6  B1 0B			    MOV CL,C_TEXT 
- 0AC8  BE 0255 R		    MOV SI,OFFSET TXT_BLACK 
- 0ACB  E8 061F R		    CALL DRAW_TEXT 
- 0ACE  B8 00D8			    MOV AX,216 
- 0AD1  BA 002A			    MOV DX,RED_Y 
- 0AD4  B1 15			    MOV CL,C_RTEXT 
- 0AD6  BE 0258 R		    MOV SI,OFFSET TXT_RED 
- 0AD9  E8 061F R		    CALL DRAW_TEXT 
- 0ADC				DP_BTNS: 
- 0ADC  B0 01			    MOV AL,1 
- 0ADE				DP_BUTTON: 
- 0ADE  E8 0B05 R		    CALL DRAW_BUTTON 
- 0AE1  FE C0			    INC AL 
- 0AE3  3C 05			    CMP AL,BTN_COUNT 
- 0AE5  76 F7			    JBE DP_BUTTON 
- 0AE7  E8 0C5C R		    CALL DRAW_TURN 
- 0AEA  E8 0D09 R		    CALL DRAW_NOTE 
- 0AED  E8 0D85 R		    CALL DRAW_STATUS 
- 0AF0  80 3E 0000 E 02		    CMP GAME_MODE,MODE_REPLAY 
- 0AF5  74 08			    JE DP_END 
- 0AF7  E8 0B8E R		    CALL PZ_PANEL 
- 0AFA  72 03			    JC DP_END 
- 0AFC  E8 0E86 R		    CALL DRAW_CLOCKS 
- 0AFF				DP_END: 
- 0AFF  5E			    POP SI 
- 0B00  5A			    POP DX 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0A4A  80 3E 0000 E 00		    CMP SANDBOX,0 
+ 0A4F  74 05			    JE DP_TITLE 
+ 0A51  B1 18			    MOV CL,C_TRY                    ; the sandb
+				ox says so at the top 
+ 0A53  BE 0240 R		    MOV SI,OFFSET TXT_SANDBOX 
+ 0A56				DP_TITLE: 
+ 0A56  E8 0669 R		    CALL CENTRE_TEXT 
+ 0A59  B8 00D0			    MOV AX,208 
+ 0A5C  BB 0137			    MOV BX,311 
+ 0A5F  B1 0C			    MOV CL,C_DIM 
+ 0A61  BA 0015			    MOV DX,LINE1_Y 
+ 0A64  E8 03F4 R		    CALL HLINE 
+ 0A67  BA 003C			    MOV DX,LINE2_Y 
+ 0A6A  E8 03F4 R		    CALL HLINE 
+ 0A6D  E8 0B95 R		    CALL PZ_PANEL 
+ 0A70  73 06			    JNC DP_NOT_PZ 
+ 0A72  E8 0BA7 R		    CALL DRAW_PZ_ROWS               ; level and
+				 result instead of clocks 
+ 0A75  EB 6C 90			    JMP DP_BTNS 
+ 0A78				DP_NOT_PZ: 
+ 0A78  80 3E 0000 E 02		    CMP GAME_MODE,MODE_REPLAY 
+ 0A7D  75 48			    JNE DP_LIVE 
+ 0A7F  80 3E 0000 E 00		    CMP SANDBOX,0 
+ 0A84  75 41			    JNE DP_LIVE 
+ 0A86  57			    PUSH DI 
+ 0A87  BF 02F7 R		    MOV DI,OFFSET TXT_PROGRESS 
+ 0A8A  A1 0000 E		    MOV AX,PLY 
+ 0A8D  E8 0000 E		    CALL APPEND_NUM 
+ 0A90  C6 05 2F			    MOV BYTE PTR [DI],'/' 
+ 0A93  47			    INC DI 
+ 0A94  A1 0000 E		    MOV AX,RP_TOTAL 
+ 0A97  E8 0000 E		    CALL APPEND_NUM 
+ 0A9A  5F			    POP DI 
+ 0A9B  BA 0018			    MOV DX,BLACK_Y 
+ 0A9E  BE 02F7 R		    MOV SI,OFFSET TXT_PROGRESS 
+ 0AA1  B1 0B			    MOV CL,C_TEXT 
+ 0AA3  E8 0669 R		    CALL CENTRE_TEXT 
+ 0AA6  BA 002A			    MOV DX,RED_Y 
+ 0AA9  BE 02E7 R		    MOV SI,OFFSET TXT_BADREC 
+ 0AAC  80 3E 0000 E 00		    CMP RP_ERROR,0 
+ 0AB1  75 0D			    JNE DP_MODE 
+ 0AB3  BE 02D7 R		    MOV SI,OFFSET TXT_AUTO 
+ 0AB6  80 3E 0000 E 00		    CMP RP_AUTO,0 
+ 0ABB  75 03			    JNE DP_MODE 
+ 0ABD  BE 02F4 R		    MOV SI,OFFSET TXT_STEP 
+ 0AC0				DP_MODE: 
+ 0AC0  B1 0E			    MOV CL,C_GOLD 
+ 0AC2  E8 0669 R		    CALL CENTRE_TEXT 
+ 0AC5  EB 1C			    JMP SHORT DP_BTNS 
+ 0AC7				DP_LIVE: 
+ 0AC7  B8 00D8			    MOV AX,216 
+ 0ACA  BA 0018			    MOV DX,BLACK_Y 
+ 0ACD  B1 0B			    MOV CL,C_TEXT 
+ 0ACF  BE 0255 R		    MOV SI,OFFSET TXT_BLACK 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-34
 
 
- 0B01  59			    POP CX 
- 0B02  5B			    POP BX 
- 0B03  58			    POP AX 
- 0B04  C3			    RET 
- 0B05				DRAW_PANEL ENDP 
+ 0AD2  E8 061A R		    CALL DRAW_TEXT 
+ 0AD5  B8 00D8			    MOV AX,216 
+ 0AD8  BA 002A			    MOV DX,RED_Y 
+ 0ADB  B1 15			    MOV CL,C_RTEXT 
+ 0ADD  BE 0258 R		    MOV SI,OFFSET TXT_RED 
+ 0AE0  E8 061A R		    CALL DRAW_TEXT 
+ 0AE3				DP_BTNS: 
+ 0AE3  B0 01			    MOV AL,1 
+ 0AE5				DP_BUTTON: 
+ 0AE5  E8 0B0C R		    CALL DRAW_BUTTON 
+ 0AE8  FE C0			    INC AL 
+ 0AEA  3C 05			    CMP AL,BTN_COUNT 
+ 0AEC  76 F7			    JBE DP_BUTTON 
+ 0AEE  E8 0C3D R		    CALL DRAW_TURN 
+ 0AF1  E8 0CEA R		    CALL DRAW_NOTE 
+ 0AF4  E8 0D66 R		    CALL DRAW_STATUS 
+ 0AF7  80 3E 0000 E 02		    CMP GAME_MODE,MODE_REPLAY 
+ 0AFC  74 08			    JE DP_END 
+ 0AFE  E8 0B95 R		    CALL PZ_PANEL 
+ 0B01  72 03			    JC DP_END 
+ 0B03  E8 0E67 R		    CALL DRAW_CLOCKS 
+ 0B06				DP_END: 
+ 0B06  5E			    POP SI 
+ 0B07  5A			    POP DX 
+ 0B08  59			    POP CX 
+ 0B09  5B			    POP BX 
+ 0B0A  58			    POP AX 
+ 0B0B  C3			    RET 
+ 0B0C				DRAW_PANEL ENDP 
 				 
 				; AL = button 1..BTN_COUNT: a face with rounded
 				 corners, lighter while 
 				; the mouse pointer is on it, then the key name
 				 and the label. 
- 0B05				DRAW_BUTTON PROC NEAR 
+ 0B0C				DRAW_BUTTON PROC NEAR 
 				ENDIF 
- 0B05  50			    PUSH AX 
- 0B06  53			    PUSH BX 
- 0B07  51			    PUSH CX 
- 0B08  52			    PUSH DX 
- 0B09  56			    PUSH SI 
- 0B0A  57			    PUSH DI 
- 0B0B  06			    PUSH ES 
- 0B0C  B9 A000			    MOV CX,VGA_SEG 
- 0B0F  8E C1			    MOV ES,CX 
- 0B11  B1 13			    MOV CL,C_BTN 
- 0B13  3A 06 0000 E		    CMP AL,HOVER_BTN 
- 0B17  75 02			    JNE DBT_FACE 
- 0B19  B1 14			    MOV CL,C_BTN_HOT 
- 0B1B				DBT_FACE: 
- 0B1B  32 E4			    XOR AH,AH 
- 0B1D  48			    DEC AX 
- 0B1E  51			    PUSH CX 
- 0B1F  B1 04			    MOV CL,4 
- 0B21  D3 E0			    SHL AX,CL                       ; 16 bytes 
-				per button 
- 0B23  59			    POP CX 
- 0B24  80 3E 0000 E 02		    CMP GAME_MODE,MODE_REPLAY 
- 0B29  75 0C			    JNE DBT_NORMAL 
- 0B2B  80 3E 0000 E 00		    CMP SANDBOX,0 
- 0B30  75 05			    JNE DBT_NORMAL 
- 0B32  05 030C R		    ADD AX,OFFSET RP_BUTTONS 
- 0B35  EB 03			    JMP SHORT DBT_TABLE 
- 0B37				DBT_NORMAL: 
- 0B37  05 035C R		    ADD AX,OFFSET BUTTONS 
- 0B3A				DBT_TABLE: 
- 0B3A  8B F8			    MOV DI,AX 
- 0B3C  8B 05			    MOV AX,[DI] 
- 0B3E  8B 55 02			    MOV DX,[DI+2] 
- 0B41  8B 5D 04			    MOV BX,[DI+4] 
- 0B44  8B 75 06			    MOV SI,[DI+6] 
- 0B47  42			    INC DX 
- 0B48  4E			    DEC SI 
- 0B49  E8 046C R		    CALL FILL_RECT                  ; every row
-				 but the first and the last 
- 0B4C  40			    INC AX 
- 0B4D  4B			    DEC BX 
- 0B4E  8B 55 02			    MOV DX,[DI+2] 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0B0C  50			    PUSH AX 
+ 0B0D  53			    PUSH BX 
+ 0B0E  51			    PUSH CX 
+ 0B0F  52			    PUSH DX 
+ 0B10  56			    PUSH SI 
+ 0B11  57			    PUSH DI 
+ 0B12  06			    PUSH ES 
+ 0B13  B9 A000			    MOV CX,VGA_SEG 
+ 0B16  8E C1			    MOV ES,CX 
+ 0B18  B1 13			    MOV CL,C_BTN 
+ 0B1A  3A 06 0000 E		    CMP AL,HOVER_BTN 
+ 0B1E  75 02			    JNE DBT_FACE 
+ 0B20  B1 14			    MOV CL,C_BTN_HOT 
+ 0B22				DBT_FACE: 
+ 0B22  32 E4			    XOR AH,AH 
+ 0B24  48			    DEC AX 
+ 0B25  51			    PUSH CX 
+ 0B26  B1 04			    MOV CL,4 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-35
 
 
- 0B51  E8 03F9 R		    CALL HLINE                      ; those two
+ 0B28  D3 E0			    SHL AX,CL                       ; 16 bytes 
+				per button 
+ 0B2A  59			    POP CX 
+ 0B2B  80 3E 0000 E 02		    CMP GAME_MODE,MODE_REPLAY 
+ 0B30  75 0C			    JNE DBT_NORMAL 
+ 0B32  80 3E 0000 E 00		    CMP SANDBOX,0 
+ 0B37  75 05			    JNE DBT_NORMAL 
+ 0B39  05 0307 R		    ADD AX,OFFSET RP_BUTTONS 
+ 0B3C  EB 03			    JMP SHORT DBT_TABLE 
+ 0B3E				DBT_NORMAL: 
+ 0B3E  05 0357 R		    ADD AX,OFFSET BUTTONS 
+ 0B41				DBT_TABLE: 
+ 0B41  8B F8			    MOV DI,AX 
+ 0B43  8B 05			    MOV AX,[DI] 
+ 0B45  8B 55 02			    MOV DX,[DI+2] 
+ 0B48  8B 5D 04			    MOV BX,[DI+4] 
+ 0B4B  8B 75 06			    MOV SI,[DI+6] 
+ 0B4E  42			    INC DX 
+ 0B4F  4E			    DEC SI 
+ 0B50  E8 0467 R		    CALL FILL_RECT                  ; every row
+				 but the first and the last 
+ 0B53  40			    INC AX 
+ 0B54  4B			    DEC BX 
+ 0B55  8B 55 02			    MOV DX,[DI+2] 
+ 0B58  E8 03F4 R		    CALL HLINE                      ; those two
 				 are a pixel shorter at each 
- 0B54  8B 55 06			    MOV DX,[DI+6]                   ; end: roun
+ 0B5B  8B 55 06			    MOV DX,[DI+6]                   ; end: roun
 				ded corners 
- 0B57  E8 03F9 R		    CALL HLINE 
- 0B5A  8B 45 08			    MOV AX,[DI+8] 
- 0B5D  8B 55 02			    MOV DX,[DI+2] 
- 0B60  42			    INC DX 
- 0B61  B1 0E			    MOV CL,C_GOLD 
- 0B63  8B 75 0C			    MOV SI,[DI+12] 
- 0B66  E8 061F R		    CALL DRAW_TEXT 
- 0B69  8B 45 0A			    MOV AX,[DI+10] 
- 0B6C  B1 0B			    MOV CL,C_TEXT 
- 0B6E  8B 75 0E			    MOV SI,[DI+14] 
- 0B71  81 FF 037C R		    CMP DI,OFFSET BUTTONS+(BTN_SANDBOX-1)*16 
- 0B75  75 0C			    JNE DBT_LABEL 
- 0B77  80 3E 0000 E 00		    CMP SANDBOX,0 
- 0B7C  74 05			    JE DBT_LABEL 
- 0B7E  BE 0245 R		    MOV SI,OFFSET TXT_LEAVE         ; the same 
+ 0B5E  E8 03F4 R		    CALL HLINE 
+ 0B61  8B 45 08			    MOV AX,[DI+8] 
+ 0B64  8B 55 02			    MOV DX,[DI+2] 
+ 0B67  42			    INC DX 
+ 0B68  B1 0E			    MOV CL,C_GOLD 
+ 0B6A  8B 75 0C			    MOV SI,[DI+12] 
+ 0B6D  E8 061A R		    CALL DRAW_TEXT 
+ 0B70  8B 45 0A			    MOV AX,[DI+10] 
+ 0B73  B1 0B			    MOV CL,C_TEXT 
+ 0B75  8B 75 0E			    MOV SI,[DI+14] 
+ 0B78  81 FF 0377 R		    CMP DI,OFFSET BUTTONS+(BTN_SANDBOX-1)*16 
+ 0B7C  75 0C			    JNE DBT_LABEL 
+ 0B7E  80 3E 0000 E 00		    CMP SANDBOX,0 
+ 0B83  74 05			    JE DBT_LABEL 
+ 0B85  BE 0245 R		    MOV SI,OFFSET TXT_LEAVE         ; the same 
 				button takes you out again 
- 0B81  B1 18			    MOV CL,C_TRY 
- 0B83				DBT_LABEL: 
- 0B83  E8 061F R		    CALL DRAW_TEXT 
- 0B86  07			    POP ES 
- 0B87  5F			    POP DI 
- 0B88  5E			    POP SI 
- 0B89  5A			    POP DX 
- 0B8A  59			    POP CX 
- 0B8B  5B			    POP BX 
- 0B8C  58			    POP AX 
- 0B8D  C3			    RET 
- 0B8E				DRAW_BUTTON ENDP 
-				 
-				; CF = 1 when the panel shows an endgame: level
-				 and result rows, no clocks. 
- 0B8E				PZ_PANEL PROC NEAR 
- 0B8E  80 3E 0000 E 03		    CMP GAME_MODE,MODE_PUZZLE 
- 0B93  75 09			    JNE PZP_NO 
- 0B95  80 3E 0000 E 00		    CMP SANDBOX,0 
- 0B9A  75 02			    JNE PZP_NO 
- 0B9C  F9			    STC 
- 0B9D  C3			    RET 
- 0B9E				PZP_NO: 
- 0B9E  F8			    CLC 
- 0B9F  C3			    RET 
- 0BA0				PZ_PANEL ENDP 
-				 
-				; The two rows of an endgame: "<di> 4 <guan> <l
-				iang bu sha>" and either 
-				; "<yi zou> 1/2 <bu>", "<chuang guan cheng gong
-				>" or "<chuang guan shi bai>". 
- 0BA0				DRAW_PZ_ROWS PROC NEAR 
-				ENDIF 
- 0BA0  50			    PUSH AX 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0B88  B1 18			    MOV CL,C_TRY 
+ 0B8A				DBT_LABEL: 
+ 0B8A  E8 061A R		    CALL DRAW_TEXT 
+ 0B8D  07			    POP ES 
+ 0B8E  5F			    POP DI 
+ 0B8F  5E			    POP SI 
+ 0B90  5A			    POP DX 
+ 0B91  59			    POP CX 
+ 0B92  5B			    POP BX 
+ 0B93  58			    POP AX 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-36
 
 
- 0BA1  53			    PUSH BX 
- 0BA2  51			    PUSH CX 
- 0BA3  52			    PUSH DX 
- 0BA4  56			    PUSH SI 
- 0BA5  57			    PUSH DI 
- 0BA6  06			    PUSH ES 
- 0BA7  B8 A000			    MOV AX,VGA_SEG 
- 0BAA  8E C0			    MOV ES,AX 
- 0BAC  BA 0018			    MOV DX,BLACK_Y 
- 0BAF  E8 0680 R		    CALL CLEAR_ROW 
- 0BB2  BA 002A			    MOV DX,RED_Y 
- 0BB5  E8 0680 R		    CALL CLEAR_ROW 
- 0BB8  BF 027C R		    MOV DI,OFFSET PZ_ROW_TXT 
- 0BBB  C6 05 FE			    MOV BYTE PTR [DI],GLYPH_TAG+G_DI 
- 0BBE  47			    INC DI 
- 0BBF  A0 0000 E		    MOV AL,PZ_LEVEL 
- 0BC2  32 E4			    XOR AH,AH 
- 0BC4  E8 0000 E		    CALL APPEND_NUM 
- 0BC7  C6 05 CC			    MOV BYTE PTR [DI],GLYPH_TAG+G_GUAN 
- 0BCA  C6 45 01 20		    MOV BYTE PTR [DI+1],' ' 
- 0BCE  83 C7 02			    ADD DI,2 
- 0BD1  8A 1E 0000 E		    MOV BL,PZ_LEVEL 
- 0BD5  32 FF			    XOR BH,BH 
- 0BD7  8A 87 FFFF E		    MOV AL,PZ_LIMITS[BX-1] 
- 0BDB  B4 E0			    MOV AH,GLYPH_TAG+G_LIANG        ; "two" of 
-				"mate in two" 
- 0BDD  3C 02			    CMP AL,2 
- 0BDF  74 05			    JE DPZ_COUNT 
- 0BE1  8A E0			    MOV AH,AL 
- 0BE3  80 C4 9B			    ADD AH,GLYPH_TAG+G_N1-1 
- 0BE6				DPZ_COUNT: 
- 0BE6  88 25			    MOV [DI],AH 
- 0BE8  C6 45 01 D6		    MOV BYTE PTR [DI+1],GLYPH_TAG+G_BU 
- 0BEC  C6 45 02 98		    MOV BYTE PTR [DI+2],GLYPH_TAG+G_SHA 
- 0BF0  C6 45 03 00		    MOV BYTE PTR [DI+3],0 
- 0BF4  BA 0018			    MOV DX,BLACK_Y 
- 0BF7  B1 0B			    MOV CL,C_TEXT 
- 0BF9  BE 027C R		    MOV SI,OFFSET PZ_ROW_TXT 
- 0BFC  E8 066E R		    CALL CENTRE_TEXT 
- 0BFF  BA 002A			    MOV DX,RED_Y 
- 0C02  E8 0000 E		    CALL PZ_STATE 
- 0C05  B1 0E			    MOV CL,C_GOLD 
- 0C07  BE 026A R		    MOV SI,OFFSET TXT_PZ_WON 
- 0C0A  3C 01			    CMP AL,1 
- 0C0C  74 43			    JE DPZ_SHOW 
- 0C0E  B1 0D			    MOV CL,C_CHECK 
- 0C10  BE 0270 R		    MOV SI,OFFSET TXT_PZ_FAIL 
- 0C13  3C 02			    CMP AL,2 
- 0C15  74 3A			    JE DPZ_SHOW 
- 0C17  BF 027C R		    MOV DI,OFFSET PZ_ROW_TXT 
- 0C1A  C6 05 D5			    MOV BYTE PTR [DI],GLYPH_TAG+G_YI_D 
- 0C1D  C6 45 01 95		    MOV BYTE PTR [DI+1],GLYPH_TAG+G_ZOU 
- 0C21  C6 45 02 20		    MOV BYTE PTR [DI+2],' ' 
- 0C25  83 C7 03			    ADD DI,3 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0B94  C3			    RET 
+ 0B95				DRAW_BUTTON ENDP 
+				 
+				; CF = 1 when the panel shows an endgame: level
+				 and result rows, no clocks. 
+ 0B95				PZ_PANEL PROC NEAR 
+ 0B95  80 3E 0000 E 03		    CMP GAME_MODE,MODE_PUZZLE 
+ 0B9A  75 09			    JNE PZP_NO 
+ 0B9C  80 3E 0000 E 00		    CMP SANDBOX,0 
+ 0BA1  75 02			    JNE PZP_NO 
+ 0BA3  F9			    STC 
+ 0BA4  C3			    RET 
+ 0BA5				PZP_NO: 
+ 0BA5  F8			    CLC 
+ 0BA6  C3			    RET 
+ 0BA7				PZ_PANEL ENDP 
+				 
+				; The two rows of an endgame: "<di> 4 <guan>" a
+				nd either "<yi zou> 1/2 
+				; <bu>", "<chuang guan cheng gong>" or "<chuang
+				 guan shi bai>".  The level's 
+				; name is the panel title. 
+ 0BA7				DRAW_PZ_ROWS PROC NEAR 
+				ENDIF 
+ 0BA7  50			    PUSH AX 
+ 0BA8  53			    PUSH BX 
+ 0BA9  51			    PUSH CX 
+ 0BAA  52			    PUSH DX 
+ 0BAB  56			    PUSH SI 
+ 0BAC  57			    PUSH DI 
+ 0BAD  06			    PUSH ES 
+ 0BAE  B8 A000			    MOV AX,VGA_SEG 
+ 0BB1  8E C0			    MOV ES,AX 
+ 0BB3  BA 0018			    MOV DX,BLACK_Y 
+ 0BB6  E8 067B R		    CALL CLEAR_ROW 
+ 0BB9  BA 002A			    MOV DX,RED_Y 
+ 0BBC  E8 067B R		    CALL CLEAR_ROW 
+ 0BBF  BF 0277 R		    MOV DI,OFFSET PZ_ROW_TXT 
+ 0BC2  C6 05 FE			    MOV BYTE PTR [DI],GLYPH_TAG+G_DI 
+ 0BC5  47			    INC DI 
+ 0BC6  A0 0000 E		    MOV AL,PZ_LEVEL 
+ 0BC9  32 E4			    XOR AH,AH 
+ 0BCB  E8 0000 E		    CALL APPEND_NUM 
+ 0BCE  C6 05 CC			    MOV BYTE PTR [DI],GLYPH_TAG+G_GUAN 
+ 0BD1  C6 45 01 00		    MOV BYTE PTR [DI+1],0 
+ 0BD5  BA 0018			    MOV DX,BLACK_Y 
+ 0BD8  B1 0B			    MOV CL,C_TEXT 
+ 0BDA  BE 0277 R		    MOV SI,OFFSET PZ_ROW_TXT 
+ 0BDD  E8 0669 R		    CALL CENTRE_TEXT 
+ 0BE0  BA 002A			    MOV DX,RED_Y 
+ 0BE3  E8 0000 E		    CALL PZ_STATE 
+ 0BE6  B1 0E			    MOV CL,C_GOLD 
+ 0BE8  BE 0265 R		    MOV SI,OFFSET TXT_PZ_WON 
+ 0BEB  3C 01			    CMP AL,1 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-37
 
 
- 0C28  E8 0000 E		    CALL PZ_MOVES 
- 0C2B  E8 0000 E		    CALL APPEND_NUM 
- 0C2E  C6 05 2F			    MOV BYTE PTR [DI],'/' 
- 0C31  47			    INC DI 
- 0C32  8A 1E 0000 E		    MOV BL,PZ_LEVEL 
- 0C36  32 FF			    XOR BH,BH 
- 0C38  8A 87 FFFF E		    MOV AL,PZ_LIMITS[BX-1] 
- 0C3C  32 E4			    XOR AH,AH 
- 0C3E  E8 0000 E		    CALL APPEND_NUM 
- 0C41  C6 05 20			    MOV BYTE PTR [DI],' ' 
- 0C44  C6 45 01 D6		    MOV BYTE PTR [DI+1],GLYPH_TAG+G_BU 
- 0C48  C6 45 02 00		    MOV BYTE PTR [DI+2],0 
- 0C4C  B1 0B			    MOV CL,C_TEXT 
- 0C4E  BE 027C R		    MOV SI,OFFSET PZ_ROW_TXT 
- 0C51				DPZ_SHOW: 
- 0C51  E8 066E R		    CALL CENTRE_TEXT 
- 0C54  07			    POP ES 
- 0C55  5F			    POP DI 
- 0C56  5E			    POP SI 
- 0C57  5A			    POP DX 
- 0C58  59			    POP CX 
- 0C59  5B			    POP BX 
- 0C5A  58			    POP AX 
- 0C5B  C3			    RET 
- 0C5C				DRAW_PZ_ROWS ENDP 
+ 0BED  74 43			    JE DPZ_SHOW 
+ 0BEF  B1 0D			    MOV CL,C_CHECK 
+ 0BF1  BE 026B R		    MOV SI,OFFSET TXT_PZ_FAIL 
+ 0BF4  3C 02			    CMP AL,2 
+ 0BF6  74 3A			    JE DPZ_SHOW 
+ 0BF8  BF 0277 R		    MOV DI,OFFSET PZ_ROW_TXT 
+ 0BFB  C6 05 D5			    MOV BYTE PTR [DI],GLYPH_TAG+G_YI_D 
+ 0BFE  C6 45 01 95		    MOV BYTE PTR [DI+1],GLYPH_TAG+G_ZOU 
+ 0C02  C6 45 02 20		    MOV BYTE PTR [DI+2],' ' 
+ 0C06  83 C7 03			    ADD DI,3 
+ 0C09  E8 0000 E		    CALL PZ_MOVES 
+ 0C0C  E8 0000 E		    CALL APPEND_NUM 
+ 0C0F  C6 05 2F			    MOV BYTE PTR [DI],'/' 
+ 0C12  47			    INC DI 
+ 0C13  8A 1E 0000 E		    MOV BL,PZ_LEVEL 
+ 0C17  32 FF			    XOR BH,BH 
+ 0C19  8A 87 FFFF E		    MOV AL,PZ_LIMITS[BX-1] 
+ 0C1D  32 E4			    XOR AH,AH 
+ 0C1F  E8 0000 E		    CALL APPEND_NUM 
+ 0C22  C6 05 20			    MOV BYTE PTR [DI],' ' 
+ 0C25  C6 45 01 D6		    MOV BYTE PTR [DI+1],GLYPH_TAG+G_BU 
+ 0C29  C6 45 02 00		    MOV BYTE PTR [DI+2],0 
+ 0C2D  B1 0B			    MOV CL,C_TEXT 
+ 0C2F  BE 0277 R		    MOV SI,OFFSET PZ_ROW_TXT 
+ 0C32				DPZ_SHOW: 
+ 0C32  E8 0669 R		    CALL CENTRE_TEXT 
+ 0C35  07			    POP ES 
+ 0C36  5F			    POP DI 
+ 0C37  5E			    POP SI 
+ 0C38  5A			    POP DX 
+ 0C39  59			    POP CX 
+ 0C3A  5B			    POP BX 
+ 0C3B  58			    POP AX 
+ 0C3C  C3			    RET 
+ 0C3D				DRAW_PZ_ROWS ENDP 
 				 
 				; Turn marker beside the side to move and the t
 				urn line ("computer 
 				; thinking" on the computer's turn); after the 
 				game ends the turn line 
 				; names the winner. 
- 0C5C				DRAW_TURN PROC NEAR 
+ 0C3D				DRAW_TURN PROC NEAR 
 				ENDIF 
- 0C5C  50			    PUSH AX 
- 0C5D  53			    PUSH BX 
- 0C5E  51			    PUSH CX 
- 0C5F  52			    PUSH DX 
- 0C60  56			    PUSH SI 
- 0C61  06			    PUSH ES 
- 0C62  B8 A000			    MOV AX,VGA_SEG 
- 0C65  8E C0			    MOV ES,AX 
- 0C67  E8 0B8E R		    CALL PZ_PANEL 
- 0C6A  72 1A			    JC DTU_LINE                     ; endgame r
+ 0C3D  50			    PUSH AX 
+ 0C3E  53			    PUSH BX 
+ 0C3F  51			    PUSH CX 
+ 0C40  52			    PUSH DX 
+ 0C41  56			    PUSH SI 
+ 0C42  06			    PUSH ES 
+ 0C43  B8 A000			    MOV AX,VGA_SEG 
+ 0C46  8E C0			    MOV ES,AX 
+ 0C48  E8 0B95 R		    CALL PZ_PANEL 
+ 0C4B  72 1A			    JC DTU_LINE                     ; endgame r
 				ows: no turn arrows there 
- 0C6C  B8 00CC			    MOV AX,204 
- 0C6F  BB 00D5			    MOV BX,213 
- 0C72  B1 0A			    MOV CL,C_PANEL 
- 0C74  BA 0018			    MOV DX,BLACK_Y 
- 0C77  BE 0027			    MOV SI,BLACK_Y+15 
- 0C7A  E8 046C R		    CALL FILL_RECT 
- 0C7D  BA 002A			    MOV DX,RED_Y 
- 0C80  BE 0039			    MOV SI,RED_Y+15 
- 0C83  E8 046C R		    CALL FILL_RECT 
- 0C86				DTU_LINE: 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-38
 
 
- 0C86  BA 003F			    MOV DX,TURN_Y 
- 0C89  E8 0680 R		    CALL CLEAR_ROW 
- 0C8C  80 3E 0000 E 02		    CMP GAME_STATE,ST_MATE 
- 0C91  73 4C			    JAE DTU_OVER 
- 0C93  BA 002A			    MOV DX,RED_Y 
- 0C96  80 3E 0000 E 00		    CMP SIDE,0 
- 0C9B  74 03			    JE DTU_MARK 
- 0C9D  BA 0018			    MOV DX,BLACK_Y 
- 0CA0				DTU_MARK: 
- 0CA0  E8 0B8E R		    CALL PZ_PANEL 
- 0CA3  72 0B			    JC DTU_NO_MARK 
- 0CA5  B8 00CD			    MOV AX,205 
- 0CA8  B1 0E			    MOV CL,C_GOLD 
- 0CAA  BE 02B5 R		    MOV SI,OFFSET TXT_ARROW 
- 0CAD  E8 061F R		    CALL DRAW_TEXT 
- 0CB0				DTU_NO_MARK: 
- 0CB0  BA 003F			    MOV DX,TURN_Y 
- 0CB3  B1 15			    MOV CL,C_RTEXT 
- 0CB5  BE 025B R		    MOV SI,OFFSET TXT_RTURN 
- 0CB8  80 3E 0000 E 00		    CMP SIDE,0 
- 0CBD  74 05			    JE DTU_TEXT 
- 0CBF  B1 0B			    MOV CL,C_TEXT 
- 0CC1  BE 0260 R		    MOV SI,OFFSET TXT_BTURN 
- 0CC4				DTU_TEXT: 
- 0CC4  E8 0000 E		    CALL IS_AI_TURN 
- 0CC7  73 03			    JNC DTU_FAILED 
- 0CC9  BE 0294 R		    MOV SI,OFFSET TXT_THINK         ; in the co
+ 0C4D  B8 00CC			    MOV AX,204 
+ 0C50  BB 00D5			    MOV BX,213 
+ 0C53  B1 0A			    MOV CL,C_PANEL 
+ 0C55  BA 0018			    MOV DX,BLACK_Y 
+ 0C58  BE 0027			    MOV SI,BLACK_Y+15 
+ 0C5B  E8 0467 R		    CALL FILL_RECT 
+ 0C5E  BA 002A			    MOV DX,RED_Y 
+ 0C61  BE 0039			    MOV SI,RED_Y+15 
+ 0C64  E8 0467 R		    CALL FILL_RECT 
+ 0C67				DTU_LINE: 
+ 0C67  BA 003F			    MOV DX,TURN_Y 
+ 0C6A  E8 067B R		    CALL CLEAR_ROW 
+ 0C6D  80 3E 0000 E 02		    CMP GAME_STATE,ST_MATE 
+ 0C72  73 4C			    JAE DTU_OVER 
+ 0C74  BA 002A			    MOV DX,RED_Y 
+ 0C77  80 3E 0000 E 00		    CMP SIDE,0 
+ 0C7C  74 03			    JE DTU_MARK 
+ 0C7E  BA 0018			    MOV DX,BLACK_Y 
+ 0C81				DTU_MARK: 
+ 0C81  E8 0B95 R		    CALL PZ_PANEL 
+ 0C84  72 0B			    JC DTU_NO_MARK 
+ 0C86  B8 00CD			    MOV AX,205 
+ 0C89  B1 0E			    MOV CL,C_GOLD 
+ 0C8B  BE 02B0 R		    MOV SI,OFFSET TXT_ARROW 
+ 0C8E  E8 061A R		    CALL DRAW_TEXT 
+ 0C91				DTU_NO_MARK: 
+ 0C91  BA 003F			    MOV DX,TURN_Y 
+ 0C94  B1 15			    MOV CL,C_RTEXT 
+ 0C96  BE 025B R		    MOV SI,OFFSET TXT_RTURN 
+ 0C99  80 3E 0000 E 00		    CMP SIDE,0 
+ 0C9E  74 05			    JE DTU_TEXT 
+ 0CA0  B1 0B			    MOV CL,C_TEXT 
+ 0CA2  BE 0260 R		    MOV SI,OFFSET TXT_BTURN 
+ 0CA5				DTU_TEXT: 
+ 0CA5  E8 0000 E		    CALL IS_AI_TURN 
+ 0CA8  73 03			    JNC DTU_FAILED 
+ 0CAA  BE 028F R		    MOV SI,OFFSET TXT_THINK         ; in the co
 				lour of the computer's side 
- 0CCC				DTU_FAILED: 
- 0CCC  50			    PUSH AX 
- 0CCD  E8 0000 E		    CALL PZ_STATE 
- 0CD0  3C 02			    CMP AL,2 
- 0CD2  58			    POP AX 
- 0CD3  75 05			    JNE DTU_SHOW 
- 0CD5  B1 0E			    MOV CL,C_GOLD                   ; endgame f
+ 0CAD				DTU_FAILED: 
+ 0CAD  50			    PUSH AX 
+ 0CAE  E8 0000 E		    CALL PZ_STATE 
+ 0CB1  3C 02			    CMP AL,2 
+ 0CB3  58			    POP AX 
+ 0CB4  75 05			    JNE DTU_SHOW 
+ 0CB6  B1 0E			    MOV CL,C_GOLD                   ; endgame f
 				ailed: R tries again 
- 0CD7  BE 0277 R		    MOV SI,OFFSET TXT_RETRY 
- 0CDA				DTU_SHOW: 
- 0CDA  E8 066E R		    CALL CENTRE_TEXT 
- 0CDD  EB 23			    JMP SHORT DTU_DONE 
- 0CDF				DTU_OVER: 
- 0CDF  BA 003F			    MOV DX,TURN_Y                   ; the side 
+ 0CB8  BE 0272 R		    MOV SI,OFFSET TXT_RETRY 
+ 0CBB				DTU_SHOW: 
+ 0CBB  E8 0669 R		    CALL CENTRE_TEXT 
+ 0CBE  EB 23			    JMP SHORT DTU_DONE 
+ 0CC0				DTU_OVER: 
+ 0CC0  BA 003F			    MOV DX,TURN_Y                   ; the side 
 				to move has lost 
- 0CE2  B1 0E			    MOV CL,C_GOLD 
- 0CE4  BE 029D R		    MOV SI,OFFSET TXT_BWIN 
- 0CE7  80 3E 0000 E 04		    CMP GAME_STATE,ST_RED_LONG 
- 0CEC  74 11			    JE DTU_WIN 
- 0CEE  80 3E 0000 E 05		    CMP GAME_STATE,ST_BLK_LONG 
- 0CF3  74 07			    JE DTU_RED 
- 0CF5  80 3E 0000 E 00		    CMP SIDE,0 
- 0CFA  74 03			    JE DTU_WIN 
- 0CFC				DTU_RED: 
- 0CFC  BE 0299 R		    MOV SI,OFFSET TXT_RWIN 
- 0CFF				DTU_WIN: 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0CC3  B1 0E			    MOV CL,C_GOLD 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-39
 
 
- 0CFF  E8 066E R		    CALL CENTRE_TEXT 
- 0D02				DTU_DONE: 
- 0D02  07			    POP ES 
- 0D03  5E			    POP SI 
- 0D04  5A			    POP DX 
- 0D05  59			    POP CX 
- 0D06  5B			    POP BX 
- 0D07  58			    POP AX 
- 0D08  C3			    RET 
- 0D09				DRAW_TURN ENDP 
+ 0CC5  BE 0298 R		    MOV SI,OFFSET TXT_BWIN 
+ 0CC8  80 3E 0000 E 04		    CMP GAME_STATE,ST_RED_LONG 
+ 0CCD  74 11			    JE DTU_WIN 
+ 0CCF  80 3E 0000 E 05		    CMP GAME_STATE,ST_BLK_LONG 
+ 0CD4  74 07			    JE DTU_RED 
+ 0CD6  80 3E 0000 E 00		    CMP SIDE,0 
+ 0CDB  74 03			    JE DTU_WIN 
+ 0CDD				DTU_RED: 
+ 0CDD  BE 0294 R		    MOV SI,OFFSET TXT_RWIN 
+ 0CE0				DTU_WIN: 
+ 0CE0  E8 0669 R		    CALL CENTRE_TEXT 
+ 0CE3				DTU_DONE: 
+ 0CE3  07			    POP ES 
+ 0CE4  5E			    POP SI 
+ 0CE5  5A			    POP DX 
+ 0CE6  59			    POP CX 
+ 0CE7  5B			    POP BX 
+ 0CE8  58			    POP AX 
+ 0CE9  C3			    RET 
+ 0CEA				DRAW_TURN ENDP 
 				 
 				; Move number and Chinese notation of the last 
 				move. 
- 0D09				DRAW_NOTE PROC NEAR 
+ 0CEA				DRAW_NOTE PROC NEAR 
 				ENDIF 
- 0D09  50			    PUSH AX 
- 0D0A  53			    PUSH BX 
- 0D0B  51			    PUSH CX 
- 0D0C  52			    PUSH DX 
- 0D0D  56			    PUSH SI 
- 0D0E  57			    PUSH DI 
- 0D0F  06			    PUSH ES 
- 0D10  B8 A000			    MOV AX,VGA_SEG 
- 0D13  8E C0			    MOV ES,AX 
- 0D15  BA 0050			    MOV DX,NOTE_Y 
- 0D18  E8 0680 R		    CALL CLEAR_ROW 
- 0D1B  83 3E 0000 E 00		    CMP PLY,0 
- 0D20  74 32			    JE DN_DONE 
- 0D22  80 3E 0000 E 00		    CMP NOTE_TXT,0 
- 0D27  74 2B			    JE DN_DONE 
- 0D29  A1 0000 E		    MOV AX,PLY 
- 0D2C  40			    INC AX 
- 0D2D  D1 E8			    SHR AX,1                        ; move numb
+ 0CEA  50			    PUSH AX 
+ 0CEB  53			    PUSH BX 
+ 0CEC  51			    PUSH CX 
+ 0CED  52			    PUSH DX 
+ 0CEE  56			    PUSH SI 
+ 0CEF  57			    PUSH DI 
+ 0CF0  06			    PUSH ES 
+ 0CF1  B8 A000			    MOV AX,VGA_SEG 
+ 0CF4  8E C0			    MOV ES,AX 
+ 0CF6  BA 0050			    MOV DX,NOTE_Y 
+ 0CF9  E8 067B R		    CALL CLEAR_ROW 
+ 0CFC  83 3E 0000 E 00		    CMP PLY,0 
+ 0D01  74 32			    JE DN_DONE 
+ 0D03  80 3E 0000 E 00		    CMP NOTE_TXT,0 
+ 0D08  74 2B			    JE DN_DONE 
+ 0D0A  A1 0000 E		    MOV AX,PLY 
+ 0D0D  40			    INC AX 
+ 0D0E  D1 E8			    SHR AX,1                        ; move numb
 				er of the last move 
- 0D2F  BF 002B R		    MOV DI,OFFSET NUM_TXT 
- 0D32  E8 0D5C R		    CALL FORMAT_NUM 
- 0D35  B8 00D4			    MOV AX,212 
- 0D38  B1 0C			    MOV CL,C_DIM 
- 0D3A  BE 002B R		    MOV SI,OFFSET NUM_TXT 
- 0D3D  E8 061F R		    CALL DRAW_TEXT 
- 0D40  B1 15			    MOV CL,C_RTEXT                  ; colour of
+ 0D10  BF 002B R		    MOV DI,OFFSET NUM_TXT 
+ 0D13  E8 0D3D R		    CALL FORMAT_NUM 
+ 0D16  B8 00D4			    MOV AX,212 
+ 0D19  B1 0C			    MOV CL,C_DIM 
+ 0D1B  BE 002B R		    MOV SI,OFFSET NUM_TXT 
+ 0D1E  E8 061A R		    CALL DRAW_TEXT 
+ 0D21  B1 15			    MOV CL,C_RTEXT                  ; colour of
 				 the side that moved 
- 0D42  80 3E 0000 E 00		    CMP SIDE,0 
- 0D47  75 02			    JNE DN_COLOUR 
- 0D49  B1 0B			    MOV CL,C_TEXT 
- 0D4B				DN_COLOUR: 
- 0D4B  B8 00F4			    MOV AX,244 
- 0D4E  BE 0000 E		    MOV SI,OFFSET NOTE_TXT 
- 0D51  E8 061F R		    CALL DRAW_TEXT 
- 0D54				DN_DONE: 
- 0D54  07			    POP ES 
- 0D55  5F			    POP DI 
- 0D56  5E			    POP SI 
- 0D57  5A			    POP DX 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0D23  80 3E 0000 E 00		    CMP SIDE,0 
+ 0D28  75 02			    JNE DN_COLOUR 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-40
 
 
- 0D58  59			    POP CX 
- 0D59  5B			    POP BX 
- 0D5A  58			    POP AX 
- 0D5B  C3			    RET 
- 0D5C				DRAW_NOTE ENDP 
+ 0D2A  B1 0B			    MOV CL,C_TEXT 
+ 0D2C				DN_COLOUR: 
+ 0D2C  B8 00F4			    MOV AX,244 
+ 0D2F  BE 0000 E		    MOV SI,OFFSET NOTE_TXT 
+ 0D32  E8 061A R		    CALL DRAW_TEXT 
+ 0D35				DN_DONE: 
+ 0D35  07			    POP ES 
+ 0D36  5F			    POP DI 
+ 0D37  5E			    POP SI 
+ 0D38  5A			    POP DX 
+ 0D39  59			    POP CX 
+ 0D3A  5B			    POP BX 
+ 0D3B  58			    POP AX 
+ 0D3C  C3			    RET 
+ 0D3D				DRAW_NOTE ENDP 
 				 
 				; AX = number -> DI: decimal digits, '.', zero 
 				byte 
- 0D5C				FORMAT_NUM PROC NEAR 
- 0D5C  50			    PUSH AX 
- 0D5D  53			    PUSH BX 
- 0D5E  51			    PUSH CX 
- 0D5F  52			    PUSH DX 
- 0D60  57			    PUSH DI 
- 0D61  BB 000A			    MOV BX,10 
- 0D64  33 C9			    XOR CX,CX 
- 0D66				FMT_DIVIDE: 
- 0D66  33 D2			    XOR DX,DX 
- 0D68  F7 F3			    DIV BX 
- 0D6A  52			    PUSH DX 
- 0D6B  41			    INC CX 
- 0D6C  0B C0			    OR AX,AX 
- 0D6E  75 F6			    JNZ FMT_DIVIDE 
- 0D70				FMT_DIGIT: 
- 0D70  58			    POP AX 
- 0D71  04 30			    ADD AL,'0' 
- 0D73  88 05			    MOV [DI],AL 
- 0D75  47			    INC DI 
- 0D76  E2 F8			    LOOP FMT_DIGIT 
- 0D78  C6 05 2E			    MOV BYTE PTR [DI],'.' 
- 0D7B  C6 45 01 00		    MOV BYTE PTR [DI+1],0 
- 0D7F  5F			    POP DI 
- 0D80  5A			    POP DX 
- 0D81  59			    POP CX 
- 0D82  5B			    POP BX 
- 0D83  58			    POP AX 
- 0D84  C3			    RET 
- 0D85				FORMAT_NUM ENDP 
+ 0D3D				FORMAT_NUM PROC NEAR 
+ 0D3D  50			    PUSH AX 
+ 0D3E  53			    PUSH BX 
+ 0D3F  51			    PUSH CX 
+ 0D40  52			    PUSH DX 
+ 0D41  57			    PUSH DI 
+ 0D42  BB 000A			    MOV BX,10 
+ 0D45  33 C9			    XOR CX,CX 
+ 0D47				FMT_DIVIDE: 
+ 0D47  33 D2			    XOR DX,DX 
+ 0D49  F7 F3			    DIV BX 
+ 0D4B  52			    PUSH DX 
+ 0D4C  41			    INC CX 
+ 0D4D  0B C0			    OR AX,AX 
+ 0D4F  75 F6			    JNZ FMT_DIVIDE 
+ 0D51				FMT_DIGIT: 
+ 0D51  58			    POP AX 
+ 0D52  04 30			    ADD AL,'0' 
+ 0D54  88 05			    MOV [DI],AL 
+ 0D56  47			    INC DI 
+ 0D57  E2 F8			    LOOP FMT_DIGIT 
+ 0D59  C6 05 2E			    MOV BYTE PTR [DI],'.' 
+ 0D5C  C6 45 01 00		    MOV BYTE PTR [DI+1],0 
+ 0D60  5F			    POP DI 
+ 0D61  5A			    POP DX 
+ 0D62  59			    POP CX 
+ 0D63  5B			    POP BX 
+ 0D64  58			    POP AX 
+ 0D65  C3			    RET 
+ 0D66				FORMAT_NUM ENDP 
 				 
 				; Check / checkmate / stalemate, or the new-gam
 				e confirmation prompt. 
- 0D85				DRAW_STATUS PROC NEAR 
+ 0D66				DRAW_STATUS PROC NEAR 
 				ENDIF 
- 0D85  50			    PUSH AX 
- 0D86  53			    PUSH BX 
- 0D87  51			    PUSH CX 
- 0D88  52			    PUSH DX 
- 0D89  56			    PUSH SI 
- 0D8A  06			    PUSH ES 
- 0D8B  B8 A000			    MOV AX,VGA_SEG 
- 0D8E  8E C0			    MOV ES,AX 
- 0D90  BA 0061			    MOV DX,STAT_Y 
- 0D93  E8 0680 R		    CALL CLEAR_ROW 
- 0D96  80 3E 0000 E 00		    CMP CONFIRM_NEW,0 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0D66  50			    PUSH AX 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-41
 
 
- 0D9B  74 07			    JE DST_STATE 
- 0D9D  B1 0E			    MOV CL,C_GOLD 
- 0D9F  BE 02AE R		    MOV SI,OFFSET TXT_CONFIRM 
- 0DA2  EB 2D			    JMP SHORT DST_SHOW 
- 0DA4				DST_STATE: 
- 0DA4  A0 0000 E		    MOV AL,GAME_STATE 
- 0DA7  B1 0D			    MOV CL,C_CHECK 
- 0DA9  BE 02A1 R		    MOV SI,OFFSET TXT_CHECK 
- 0DAC  3C 01			    CMP AL,ST_CHECK 
- 0DAE  74 21			    JE DST_SHOW 
- 0DB0  BE 02A4 R		    MOV SI,OFFSET TXT_MATE 
- 0DB3  3C 02			    CMP AL,ST_MATE 
- 0DB5  74 1A			    JE DST_SHOW 
- 0DB7  BE 02AB R		    MOV SI,OFFSET TXT_STALE 
- 0DBA  3C 03			    CMP AL,ST_STALE 
- 0DBC  74 13			    JE DST_SHOW 
- 0DBE  BE 02A7 R		    MOV SI,OFFSET TXT_LONG 
- 0DC1  3C 04			    CMP AL,ST_RED_LONG 
- 0DC3  73 0C			    JAE DST_SHOW 
- 0DC5  80 3E 0000 E 00		    CMP SANDBOX,0 
- 0DCA  74 08			    JE DST_DONE 
- 0DCC  E8 0DDB R		    CALL TRY_TEXT                   ; sandbox, 
+ 0D67  53			    PUSH BX 
+ 0D68  51			    PUSH CX 
+ 0D69  52			    PUSH DX 
+ 0D6A  56			    PUSH SI 
+ 0D6B  06			    PUSH ES 
+ 0D6C  B8 A000			    MOV AX,VGA_SEG 
+ 0D6F  8E C0			    MOV ES,AX 
+ 0D71  BA 0061			    MOV DX,STAT_Y 
+ 0D74  E8 067B R		    CALL CLEAR_ROW 
+ 0D77  80 3E 0000 E 00		    CMP CONFIRM_NEW,0 
+ 0D7C  74 07			    JE DST_STATE 
+ 0D7E  B1 0E			    MOV CL,C_GOLD 
+ 0D80  BE 02A9 R		    MOV SI,OFFSET TXT_CONFIRM 
+ 0D83  EB 2D			    JMP SHORT DST_SHOW 
+ 0D85				DST_STATE: 
+ 0D85  A0 0000 E		    MOV AL,GAME_STATE 
+ 0D88  B1 0D			    MOV CL,C_CHECK 
+ 0D8A  BE 029C R		    MOV SI,OFFSET TXT_CHECK 
+ 0D8D  3C 01			    CMP AL,ST_CHECK 
+ 0D8F  74 21			    JE DST_SHOW 
+ 0D91  BE 029F R		    MOV SI,OFFSET TXT_MATE 
+ 0D94  3C 02			    CMP AL,ST_MATE 
+ 0D96  74 1A			    JE DST_SHOW 
+ 0D98  BE 02A6 R		    MOV SI,OFFSET TXT_STALE 
+ 0D9B  3C 03			    CMP AL,ST_STALE 
+ 0D9D  74 13			    JE DST_SHOW 
+ 0D9F  BE 02A2 R		    MOV SI,OFFSET TXT_LONG 
+ 0DA2  3C 04			    CMP AL,ST_RED_LONG 
+ 0DA4  73 0C			    JAE DST_SHOW 
+ 0DA6  80 3E 0000 E 00		    CMP SANDBOX,0 
+ 0DAB  74 08			    JE DST_DONE 
+ 0DAD  E8 0DBC R		    CALL TRY_TEXT                   ; sandbox, 
 				nothing else to say: moves tried 
- 0DCF  B1 18			    MOV CL,C_TRY 
- 0DD1				DST_SHOW: 
- 0DD1  E8 066E R		    CALL CENTRE_TEXT 
- 0DD4				DST_DONE: 
- 0DD4  07			    POP ES 
- 0DD5  5E			    POP SI 
- 0DD6  5A			    POP DX 
- 0DD7  59			    POP CX 
- 0DD8  5B			    POP BX 
- 0DD9  58			    POP AX 
- 0DDA  C3			    RET 
- 0DDB				DRAW_STATUS ENDP 
+ 0DB0  B1 18			    MOV CL,C_TRY 
+ 0DB2				DST_SHOW: 
+ 0DB2  E8 0669 R		    CALL CENTRE_TEXT 
+ 0DB5				DST_DONE: 
+ 0DB5  07			    POP ES 
+ 0DB6  5E			    POP SI 
+ 0DB7  5A			    POP DX 
+ 0DB8  59			    POP CX 
+ 0DB9  5B			    POP BX 
+ 0DBA  58			    POP AX 
+ 0DBB  C3			    RET 
+ 0DBC				DRAW_STATUS ENDP 
 				 
 				; SI -> TRY_TXT, made "<shi zou> N <bu>": the t
 				rial moves on the board. 
- 0DDB				TRY_TEXT PROC NEAR 
- 0DDB  50			    PUSH AX 
- 0DDC  57			    PUSH DI 
- 0DDD  A1 0000 E		    MOV AX,PLY 
- 0DE0  2B 06 0000 E		    SUB AX,SB_START 
- 0DE4  BF 024D R		    MOV DI,OFFSET TRY_TXT+3 
- 0DE7  E8 0D5C R		    CALL FORMAT_NUM                 ; digits, '
-				.', zero 
- 0DEA				TRT_FIND: 
- 0DEA  80 3D 2E			    CMP BYTE PTR [DI],'.' 
- 0DED  74 03			    JE TRT_END 
- 0DEF  47			    INC DI 
- 0DF0  EB F8			    JMP TRT_FIND 
- 0DF2				TRT_END: 
- 0DF2  C6 05 20			    MOV BYTE PTR [DI],' ' 
- 0DF5  C6 45 01 D6		    MOV BYTE PTR [DI+1],GLYPH_TAG+G_BU 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0DBC				TRY_TEXT PROC NEAR 
+ 0DBC  50			    PUSH AX 
+ 0DBD  57			    PUSH DI 
+ 0DBE  A1 0000 E		    MOV AX,PLY 
+ 0DC1  2B 06 0000 E		    SUB AX,SB_START 
+ 0DC5  BF 024D R		    MOV DI,OFFSET TRY_TXT+3 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-42
 
 
- 0DF9  C6 45 02 00		    MOV BYTE PTR [DI+2],0 
- 0DFD  BE 024A R		    MOV SI,OFFSET TRY_TXT 
- 0E00  5F			    POP DI 
- 0E01  58			    POP AX 
- 0E02  C3			    RET 
- 0E03				TRY_TEXT ENDP 
+ 0DC8  E8 0D3D R		    CALL FORMAT_NUM                 ; digits, '
+				.', zero 
+ 0DCB				TRT_FIND: 
+ 0DCB  80 3D 2E			    CMP BYTE PTR [DI],'.' 
+ 0DCE  74 03			    JE TRT_END 
+ 0DD0  47			    INC DI 
+ 0DD1  EB F8			    JMP TRT_FIND 
+ 0DD3				TRT_END: 
+ 0DD3  C6 05 20			    MOV BYTE PTR [DI],' ' 
+ 0DD6  C6 45 01 D6		    MOV BYTE PTR [DI+1],GLYPH_TAG+G_BU 
+ 0DDA  C6 45 02 00		    MOV BYTE PTR [DI+2],0 
+ 0DDE  BE 024A R		    MOV SI,OFFSET TRY_TXT 
+ 0DE1  5F			    POP DI 
+ 0DE2  58			    POP AX 
+ 0DE3  C3			    RET 
+ 0DE4				TRY_TEXT ENDP 
 				 
 				; AL = 0 Red, 1 Black.  Shows that clock as mm:
 				ss when its second changed. 
- 0E03				DRAW_CLOCK PROC NEAR 
+ 0DE4				DRAW_CLOCK PROC NEAR 
 				ENDIF 
- 0E03  50			    PUSH AX 
- 0E04  53			    PUSH BX 
- 0E05  51			    PUSH CX 
- 0E06  52			    PUSH DX 
- 0E07  56			    PUSH SI 
- 0E08  06			    PUSH ES 
- 0E09  B9 A000			    MOV CX,VGA_SEG 
- 0E0C  8E C1			    MOV ES,CX 
- 0E0E  32 E4			    XOR AH,AH 
- 0E10  8B D8			    MOV BX,AX 
- 0E12  D1 E3			    SHL BX,1 
- 0E14  8B 87 0000 E		    MOV AX,CLOCK[BX] 
- 0E18  B9 000A			    MOV CX,10 
- 0E1B  F7 E1			    MUL CX                          ; DX:AX = t
+ 0DE4  50			    PUSH AX 
+ 0DE5  53			    PUSH BX 
+ 0DE6  51			    PUSH CX 
+ 0DE7  52			    PUSH DX 
+ 0DE8  56			    PUSH SI 
+ 0DE9  06			    PUSH ES 
+ 0DEA  B9 A000			    MOV CX,VGA_SEG 
+ 0DED  8E C1			    MOV ES,CX 
+ 0DEF  32 E4			    XOR AH,AH 
+ 0DF1  8B D8			    MOV BX,AX 
+ 0DF3  D1 E3			    SHL BX,1 
+ 0DF5  8B 87 0000 E		    MOV AX,CLOCK[BX] 
+ 0DF9  B9 000A			    MOV CX,10 
+ 0DFC  F7 E1			    MUL CX                          ; DX:AX = t
 				icks * 10 
- 0E1D  B9 00B6			    MOV CX,182 
- 0E20  F7 F1			    DIV CX                          ; AX = seco
+ 0DFE  B9 00B6			    MOV CX,182 
+ 0E01  F7 F1			    DIV CX                          ; AX = seco
 				nds (18.2 ticks a second) 
- 0E22  3B 87 0021 R		    CMP AX,SHOWN_SEC[BX] 
- 0E26  74 57			    JE DCK_DONE 
- 0E28  89 87 0021 R		    MOV SHOWN_SEC[BX],AX 
- 0E2C  E8 0000 E		    CALL MOUSE_HIDE                 ; once a se
+ 0E03  3B 87 0021 R		    CMP AX,SHOWN_SEC[BX] 
+ 0E07  74 57			    JE DCK_DONE 
+ 0E09  89 87 0021 R		    MOV SHOWN_SEC[BX],AX 
+ 0E0D  E8 0000 E		    CALL MOUSE_HIDE                 ; once a se
 				cond, from the timer 
- 0E2F  33 D2			    XOR DX,DX 
- 0E31  B9 003C			    MOV CX,60 
- 0E34  F7 F1			    DIV CX                          ; AX = minu
+ 0E10  33 D2			    XOR DX,DX 
+ 0E12  B9 003C			    MOV CX,60 
+ 0E15  F7 F1			    DIV CX                          ; AX = minu
 				tes, DX = seconds 
- 0E36  3D 0063			    CMP AX,99 
- 0E39  76 03			    JBE DCK_MINUTES 
- 0E3B  B8 0063			    MOV AX,99 
- 0E3E				DCK_MINUTES: 
- 0E3E  B1 0A			    MOV CL,10 
- 0E40  F6 F1			    DIV CL 
- 0E42  05 3030			    ADD AX,3030H 
- 0E45  A2 0025 R		    MOV CLOCK_TXT,AL 
- 0E48  88 26 0026 R		    MOV CLOCK_TXT+1,AH 
- 0E4C  8B C2			    MOV AX,DX 
- 0E4E  F6 F1			    DIV CL 
- 0E50  05 3030			    ADD AX,3030H 
- 0E53  A2 0028 R		    MOV CLOCK_TXT+3,AL 
- 0E56  88 26 0029 R		    MOV CLOCK_TXT+4,AH 
- 0E5A  BA 002A			    MOV DX,RED_Y 
- 0E5D  0B DB			    OR BX,BX 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+ 0E17  3D 0063			    CMP AX,99 
+ 0E1A  76 03			    JBE DCK_MINUTES 
+ 0E1C  B8 0063			    MOV AX,99 
+ 0E1F				DCK_MINUTES: 
+ 0E1F  B1 0A			    MOV CL,10 
+ 0E21  F6 F1			    DIV CL 
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Page     1-43
 
 
- 0E5F  74 03			    JZ DCK_ROW 
- 0E61  BA 0018			    MOV DX,BLACK_Y 
- 0E64				DCK_ROW: 
- 0E64  B8 0100			    MOV AX,CLOCK_X 
- 0E67  BB 0127			    MOV BX,CLOCK_X+39 
- 0E6A  8B F2			    MOV SI,DX 
- 0E6C  83 C6 0F			    ADD SI,15 
- 0E6F  B1 0A			    MOV CL,C_PANEL 
- 0E71  E8 046C R		    CALL FILL_RECT 
- 0E74  B1 0B			    MOV CL,C_TEXT 
- 0E76  BE 0025 R		    MOV SI,OFFSET CLOCK_TXT 
- 0E79  E8 061F R		    CALL DRAW_TEXT 
- 0E7C  E8 0000 E		    CALL MOUSE_SHOW 
- 0E7F				DCK_DONE: 
- 0E7F  07			    POP ES 
- 0E80  5E			    POP SI 
- 0E81  5A			    POP DX 
- 0E82  59			    POP CX 
- 0E83  5B			    POP BX 
- 0E84  58			    POP AX 
- 0E85  C3			    RET 
- 0E86				DRAW_CLOCK ENDP 
+ 0E23  05 3030			    ADD AX,3030H 
+ 0E26  A2 0025 R		    MOV CLOCK_TXT,AL 
+ 0E29  88 26 0026 R		    MOV CLOCK_TXT+1,AH 
+ 0E2D  8B C2			    MOV AX,DX 
+ 0E2F  F6 F1			    DIV CL 
+ 0E31  05 3030			    ADD AX,3030H 
+ 0E34  A2 0028 R		    MOV CLOCK_TXT+3,AL 
+ 0E37  88 26 0029 R		    MOV CLOCK_TXT+4,AH 
+ 0E3B  BA 002A			    MOV DX,RED_Y 
+ 0E3E  0B DB			    OR BX,BX 
+ 0E40  74 03			    JZ DCK_ROW 
+ 0E42  BA 0018			    MOV DX,BLACK_Y 
+ 0E45				DCK_ROW: 
+ 0E45  B8 0100			    MOV AX,CLOCK_X 
+ 0E48  BB 0127			    MOV BX,CLOCK_X+39 
+ 0E4B  8B F2			    MOV SI,DX 
+ 0E4D  83 C6 0F			    ADD SI,15 
+ 0E50  B1 0A			    MOV CL,C_PANEL 
+ 0E52  E8 0467 R		    CALL FILL_RECT 
+ 0E55  B1 0B			    MOV CL,C_TEXT 
+ 0E57  BE 0025 R		    MOV SI,OFFSET CLOCK_TXT 
+ 0E5A  E8 061A R		    CALL DRAW_TEXT 
+ 0E5D  E8 0000 E		    CALL MOUSE_SHOW 
+ 0E60				DCK_DONE: 
+ 0E60  07			    POP ES 
+ 0E61  5E			    POP SI 
+ 0E62  5A			    POP DX 
+ 0E63  59			    POP CX 
+ 0E64  5B			    POP BX 
+ 0E65  58			    POP AX 
+ 0E66  C3			    RET 
+ 0E67				DRAW_CLOCK ENDP 
 				 
- 0E86				DRAW_CLOCKS PROC NEAR 
+ 0E67				DRAW_CLOCKS PROC NEAR 
 				ENDIF 
- 0E86  50			    PUSH AX 
- 0E87  C7 06 0021 R FFFF	    MOV SHOWN_SEC,0FFFFH 
- 0E8D  C7 06 0023 R FFFF	    MOV SHOWN_SEC+2,0FFFFH 
- 0E93  B0 00			    MOV AL,0 
- 0E95  E8 0E03 R		    CALL DRAW_CLOCK 
- 0E98  B0 01			    MOV AL,1 
- 0E9A  E8 0E03 R		    CALL DRAW_CLOCK 
- 0E9D  58			    POP AX 
- 0E9E  C3			    RET 
- 0E9F				DRAW_CLOCKS ENDP 
+ 0E67  50			    PUSH AX 
+ 0E68  C7 06 0021 R FFFF	    MOV SHOWN_SEC,0FFFFH 
+ 0E6E  C7 06 0023 R FFFF	    MOV SHOWN_SEC+2,0FFFFH 
+ 0E74  B0 00			    MOV AL,0 
+ 0E76  E8 0DE4 R		    CALL DRAW_CLOCK 
+ 0E79  B0 01			    MOV AL,1 
+ 0E7B  E8 0DE4 R		    CALL DRAW_CLOCK 
+ 0E7E  58			    POP AX 
+ 0E7F  C3			    RET 
+ 0E80				DRAW_CLOCKS ENDP 
 				 
- 0E9F				RESSEG ENDS 
+ 0E80				RESSEG ENDS 
 				    END 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Symbols-1
 
 
@@ -2484,7 +2494,7 @@ Segments and Groups:
 
                 N a m e         	Length	 Align	Combine Class
 
-RESSEG . . . . . . . . . . . . .  	0E9F	PARA	PUBLIC	'RES'
+RESSEG . . . . . . . . . . . . .  	0E80	PARA	PUBLIC	'RES'
 
 Symbols:            
 
@@ -2492,13 +2502,13 @@ Symbols:
 
 APPEND_NUM . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
 
-BGL_DOT  . . . . . . . . . . . .  	L NEAR	05B3	RESSEG
-BGL_ROW  . . . . . . . . . . . .  	L NEAR	05A5	RESSEG
-BGL_SKIP . . . . . . . . . . . .  	L NEAR	05C7	RESSEG
+BGL_DOT  . . . . . . . . . . . .  	L NEAR	05AE	RESSEG
+BGL_ROW  . . . . . . . . . . . .  	L NEAR	05A0	RESSEG
+BGL_SKIP . . . . . . . . . . . .  	L NEAR	05C2	RESSEG
 BG_BITS  . . . . . . . . . . . .  	L WORD	0019	RESSEG
 BG_SCALE . . . . . . . . . . . .  	L WORD	001D	RESSEG
 BG_X . . . . . . . . . . . . . .  	L WORD	001B	RESSEG
-BIG_GLYPH  . . . . . . . . . . .  	N PROC	0584	RESSEG	Global	Length = 005C
+BIG_GLYPH  . . . . . . . . . . .  	N PROC	057F	RESSEG	Global	Length = 005C
 BLACK  . . . . . . . . . . . . .  	NUMBER	0008	
 BLACK_Y  . . . . . . . . . . . .  	NUMBER	0018	
 BOARD  . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
@@ -2506,17 +2516,17 @@ BOARD_BYTES  . . . . . . . . . .  	NUMBER	00E0
 BOOK_BYTES . . . . . . . . . . .  	NUMBER	0966	
 BTN_COUNT  . . . . . . . . . . .  	NUMBER	0005	
 BTN_SANDBOX  . . . . . . . . . .  	NUMBER	0003	
-BUTTONS  . . . . . . . . . . . .  	L WORD	035C	RESSEG	Global
+BUTTONS  . . . . . . . . . . . .  	L WORD	0357	RESSEG	Global
 
-CENTRE_TEXT  . . . . . . . . . .  	N PROC	066E	RESSEG	Length = 0012
-CHAR16 . . . . . . . . . . . . .  	N PROC	05E0	RESSEG	Length = 003F
-CHAR_BIT . . . . . . . . . . . .  	L NEAR	0608	RESSEG
-CHAR_ROW . . . . . . . . . . . .  	L NEAR	05F7	RESSEG
-CHAR_SKIP  . . . . . . . . . . .  	L NEAR	060F	RESSEG
-CHD_DONE . . . . . . . . . . . .  	L NEAR	0A11	RESSEG
+CENTRE_TEXT  . . . . . . . . . .  	N PROC	0669	RESSEG	Length = 0012
+CHAR16 . . . . . . . . . . . . .  	N PROC	05DB	RESSEG	Length = 003F
+CHAR_BIT . . . . . . . . . . . .  	L NEAR	0603	RESSEG
+CHAR_ROW . . . . . . . . . . . .  	L NEAR	05F2	RESSEG
+CHAR_SKIP  . . . . . . . . . . .  	L NEAR	060A	RESSEG
+CHD_DONE . . . . . . . . . . . .  	L NEAR	0A0C	RESSEG
 CHECK_SQ . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-CLEAR_ROW  . . . . . . . . . . .  	N PROC	0680	RESSEG	Length = 0019
-CLIP_FULL  . . . . . . . . . . .  	N PROC	03AC	RESSEG	Global	Length = 0019
+CLEAR_ROW  . . . . . . . . . . .  	N PROC	067B	RESSEG	Length = 0019
+CLIP_FULL  . . . . . . . . . . .  	N PROC	03A7	RESSEG	Global	Length = 0019
 CLIP_X0  . . . . . . . . . . . .  	L WORD	0004	RESSEG
 CLIP_X1  . . . . . . . . . . . .  	L WORD	0008	RESSEG
 CLIP_Y0  . . . . . . . . . . . .  	L WORD	0006	RESSEG
@@ -2526,19 +2536,19 @@ CLOCK_TXT  . . . . . . . . . . .  	L BYTE	0025	RESSEG
 CLOCK_X  . . . . . . . . . . . .  	NUMBER	0100	
 CONFIRM_NEW  . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 CORNERS  . . . . . . . . . . . .  	L WORD	01FB	RESSEG
-CSH_DONE . . . . . . . . . . . .  	L NEAR	0A01	RESSEG
-CURSOR_HIDE  . . . . . . . . . .  	N PROC	0A02	RESSEG	Global	Length = 0010
-CURSOR_SHOW  . . . . . . . . . .  	N PROC	09E4	RESSEG	Global	Length = 001E
-CURSOR_XOR . . . . . . . . . . .  	N PROC	098F	RESSEG	Length = 0055
+CSH_DONE . . . . . . . . . . . .  	L NEAR	09FC	RESSEG
+CURSOR_HIDE  . . . . . . . . . .  	N PROC	09FD	RESSEG	Global	Length = 0010
+CURSOR_SHOW  . . . . . . . . . .  	N PROC	09DF	RESSEG	Global	Length = 001E
+CURSOR_XOR . . . . . . . . . . .  	N PROC	098A	RESSEG	Length = 0055
 CUR_CX . . . . . . . . . . . . .  	L WORD	0014	RESSEG
 CUR_CY . . . . . . . . . . . . .  	L WORD	0016	RESSEG
 CUR_ON . . . . . . . . . . . . .  	L BYTE	0018	RESSEG	Global
 CUR_SQ . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Symbols-2
 
 
-CX_RECT  . . . . . . . . . . . .  	L NEAR	09AE	RESSEG
+CX_RECT  . . . . . . . . . . . .  	L NEAR	09A9	RESSEG
 C_BTN  . . . . . . . . . . . . .  	NUMBER	0013	
 C_BTN_HOT  . . . . . . . . . . .  	NUMBER	0014	
 C_CHECK  . . . . . . . . . . . .  	NUMBER	000D	
@@ -2564,119 +2574,118 @@ C_TEXT . . . . . . . . . . . . .  	NUMBER	000B
 C_TRY  . . . . . . . . . . . . .  	NUMBER	0018	
 C_WOOD . . . . . . . . . . . . .  	NUMBER	0001	
 
-DBT_FACE . . . . . . . . . . . .  	L NEAR	0B1B	RESSEG
-DBT_LABEL  . . . . . . . . . . .  	L NEAR	0B83	RESSEG
-DBT_NORMAL . . . . . . . . . . .  	L NEAR	0B37	RESSEG
-DBT_TABLE  . . . . . . . . . . .  	L NEAR	0B3A	RESSEG
-DB_NEXT  . . . . . . . . . . . .  	L NEAR	0924	RESSEG
-DB_SQUARE  . . . . . . . . . . .  	L NEAR	091A	RESSEG
-DCK_DONE . . . . . . . . . . . .  	L NEAR	0E7F	RESSEG
-DCK_MINUTES  . . . . . . . . . .  	L NEAR	0E3E	RESSEG
-DCK_ROW  . . . . . . . . . . . .  	L NEAR	0E64	RESSEG
-DC_DONE  . . . . . . . . . . . .  	L NEAR	089A	RESSEG
-DC_EMPTY . . . . . . . . . . . .  	L NEAR	0875	RESSEG
+DBT_FACE . . . . . . . . . . . .  	L NEAR	0B22	RESSEG
+DBT_LABEL  . . . . . . . . . . .  	L NEAR	0B8A	RESSEG
+DBT_NORMAL . . . . . . . . . . .  	L NEAR	0B3E	RESSEG
+DBT_TABLE  . . . . . . . . . . .  	L NEAR	0B41	RESSEG
+DB_NEXT  . . . . . . . . . . . .  	L NEAR	091F	RESSEG
+DB_SQUARE  . . . . . . . . . . .  	L NEAR	0915	RESSEG
+DCK_DONE . . . . . . . . . . . .  	L NEAR	0E60	RESSEG
+DCK_MINUTES  . . . . . . . . . .  	L NEAR	0E1F	RESSEG
+DCK_ROW  . . . . . . . . . . . .  	L NEAR	0E45	RESSEG
+DC_DONE  . . . . . . . . . . . .  	L NEAR	0895	RESSEG
+DC_EMPTY . . . . . . . . . . . .  	L NEAR	0870	RESSEG
 DC_FACE  . . . . . . . . . . . .  	L BYTE	0020	RESSEG
-DC_INK . . . . . . . . . . . . .  	L NEAR	0866	RESSEG
-DC_NO_HINT . . . . . . . . . . .  	L NEAR	0884	RESSEG
-DC_PAINT . . . . . . . . . . . .  	L NEAR	0845	RESSEG
-DC_PIECE . . . . . . . . . . . .  	L NEAR	0801	RESSEG
+DC_INK . . . . . . . . . . . . .  	L NEAR	0861	RESSEG
+DC_NO_HINT . . . . . . . . . . .  	L NEAR	087F	RESSEG
+DC_PAINT . . . . . . . . . . . .  	L NEAR	0840	RESSEG
+DC_PIECE . . . . . . . . . . . .  	L NEAR	07FC	RESSEG
 DC_RIM . . . . . . . . . . . . .  	L BYTE	001F	RESSEG
-DC_TEST_CHECK  . . . . . . . . .  	L NEAR	0825	RESSEG
-DC_TEST_HINT . . . . . . . . . .  	L NEAR	0816	RESSEG
-DC_TEST_SEL  . . . . . . . . . .  	L NEAR	0835	RESSEG
-DIAG . . . . . . . . . . . . . .  	N PROC	0504	RESSEG	Length = 0024
+DC_TEST_CHECK  . . . . . . . . .  	L NEAR	0820	RESSEG
+DC_TEST_HINT . . . . . . . . . .  	L NEAR	0811	RESSEG
+DC_TEST_SEL  . . . . . . . . . .  	L NEAR	0830	RESSEG
+DIAG . . . . . . . . . . . . . .  	N PROC	04FF	RESSEG	Length = 0024
 DIAGS  . . . . . . . . . . . . .  	L WORD	01AF	RESSEG
-DIAG_OUT . . . . . . . . . . . .  	L NEAR	0524	RESSEG
-DIAG_PIXEL . . . . . . . . . . .  	L NEAR	051B	RESSEG
-DISC . . . . . . . . . . . . . .  	N PROC	04D8	RESSEG	Global	Length = 002C
+DIAG_OUT . . . . . . . . . . . .  	L NEAR	051F	RESSEG
+DIAG_PIXEL . . . . . . . . . . .  	L NEAR	0516	RESSEG
+DISC . . . . . . . . . . . . . .  	N PROC	04D3	RESSEG	Global	Length = 002C
 DISC_DOT . . . . . . . . . . . .  	L BYTE	00AA	RESSEG	Length = 0006
 DISC_FACE  . . . . . . . . . . .  	L BYTE	0097	RESSEG	Global
 DISC_HOLE  . . . . . . . . . . .  	L BYTE	00D0	RESSEG	Length = 0007
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Symbols-3
 
 
-DISC_NEXT  . . . . . . . . . . .  	L NEAR	04F8	RESSEG
+DISC_NEXT  . . . . . . . . . . .  	L NEAR	04F3	RESSEG
 DISC_RIM . . . . . . . . . . . .  	L BYTE	0084	RESSEG	Global
 DISC_RING  . . . . . . . . . . .  	L BYTE	00BD	RESSEG	Length = 0005
-DISC_ROW . . . . . . . . . . . .  	L NEAR	04E6	RESSEG
-DN_COLOUR  . . . . . . . . . . .  	L NEAR	0D4B	RESSEG
-DN_DONE  . . . . . . . . . . . .  	L NEAR	0D54	RESSEG
-DPZ_COUNT  . . . . . . . . . . .  	L NEAR	0BE6	RESSEG
-DPZ_SHOW . . . . . . . . . . . .  	L NEAR	0C51	RESSEG
-DP_BTNS  . . . . . . . . . . . .  	L NEAR	0ADC	RESSEG
-DP_BUTTON  . . . . . . . . . . .  	L NEAR	0ADE	RESSEG
-DP_END . . . . . . . . . . . . .  	L NEAR	0AFF	RESSEG
-DP_KIND  . . . . . . . . . . . .  	L NEAR	0A43	RESSEG
-DP_LIVE  . . . . . . . . . . . .  	L NEAR	0AC0	RESSEG
-DP_MODE  . . . . . . . . . . . .  	L NEAR	0AB9	RESSEG
-DP_NOT_PZ  . . . . . . . . . . .  	L NEAR	0A71	RESSEG
-DP_PZ_TITLE  . . . . . . . . . .  	L NEAR	0A39	RESSEG
-DP_TITLE . . . . . . . . . . . .  	L NEAR	0A4F	RESSEG
-DRAW_ALL . . . . . . . . . . . .  	N PROC	0974	RESSEG	Global	Length = 001B
-DRAW_BOARD . . . . . . . . . . .  	N PROC	08FD	RESSEG	Length = 0034
-DRAW_BUTTON  . . . . . . . . . .  	N PROC	0B05	RESSEG	Global	Length = 0089
-DRAW_CLOCK . . . . . . . . . . .  	N PROC	0E03	RESSEG	Global	Length = 0083
-DRAW_CLOCKS  . . . . . . . . . .  	N PROC	0E86	RESSEG	Global	Length = 0019
-DRAW_CONTENT . . . . . . . . . .  	N PROC	07EC	RESSEG	Length = 00B4
-DRAW_NOTE  . . . . . . . . . . .  	N PROC	0D09	RESSEG	Global	Length = 0053
-DRAW_PANEL . . . . . . . . . . .  	N PROC	0A12	RESSEG	Length = 00F3
-DRAW_PZ_ROWS . . . . . . . . . .  	N PROC	0BA0	RESSEG	Global	Length = 00BC
-DRAW_STATIC  . . . . . . . . . .  	N PROC	06B9	RESSEG	Length = 007A
-DRAW_STATUS  . . . . . . . . . .  	N PROC	0D85	RESSEG	Global	Length = 0056
-DRAW_TEXT  . . . . . . . . . . .  	N PROC	061F	RESSEG	Global	Length = 002E
-DRAW_TURN  . . . . . . . . . . .  	N PROC	0C5C	RESSEG	Global	Length = 00AD
-DST_DONE . . . . . . . . . . . .  	L NEAR	0DD4	RESSEG
-DST_SHOW . . . . . . . . . . . .  	L NEAR	0DD1	RESSEG
-DST_STATE  . . . . . . . . . . .  	L NEAR	0DA4	RESSEG
-DS_DIAG  . . . . . . . . . . . .  	L NEAR	06F5	RESSEG
-DS_HLINE . . . . . . . . . . . .  	L NEAR	06C7	RESSEG
-DS_MARK  . . . . . . . . . . . .  	L NEAR	0723	RESSEG
-DS_RIVER . . . . . . . . . . . .  	L NEAR	070C	RESSEG
-DS_VLINE . . . . . . . . . . . .  	L NEAR	06DE	RESSEG
-DTU_DONE . . . . . . . . . . . .  	L NEAR	0D02	RESSEG
-DTU_FAILED . . . . . . . . . . .  	L NEAR	0CCC	RESSEG
-DTU_LINE . . . . . . . . . . . .  	L NEAR	0C86	RESSEG
-DTU_MARK . . . . . . . . . . . .  	L NEAR	0CA0	RESSEG
-DTU_NO_MARK  . . . . . . . . . .  	L NEAR	0CB0	RESSEG
-DTU_OVER . . . . . . . . . . . .  	L NEAR	0CDF	RESSEG
-DTU_RED  . . . . . . . . . . . .  	L NEAR	0CFC	RESSEG
-DTU_SHOW . . . . . . . . . . . .  	L NEAR	0CDA	RESSEG
-DTU_TEXT . . . . . . . . . . . .  	L NEAR	0CC4	RESSEG
-DTU_WIN  . . . . . . . . . . . .  	L NEAR	0CFF	RESSEG
-DT_ASCII . . . . . . . . . . . .  	L NEAR	0642	RESSEG
-DT_DONE  . . . . . . . . . . . .  	L NEAR	064A	RESSEG
-DT_GLYPH . . . . . . . . . . . .  	L NEAR	063A	RESSEG
-DT_NEXT  . . . . . . . . . . . .  	L NEAR	0621	RESSEG
-DT_TAG . . . . . . . . . . . . .  	L NEAR	0632	RESSEG
+DISC_ROW . . . . . . . . . . . .  	L NEAR	04E1	RESSEG
+DN_COLOUR  . . . . . . . . . . .  	L NEAR	0D2C	RESSEG
+DN_DONE  . . . . . . . . . . . .  	L NEAR	0D35	RESSEG
+DPZ_SHOW . . . . . . . . . . . .  	L NEAR	0C32	RESSEG
+DP_BTNS  . . . . . . . . . . . .  	L NEAR	0AE3	RESSEG
+DP_BUTTON  . . . . . . . . . . .  	L NEAR	0AE5	RESSEG
+DP_END . . . . . . . . . . . . .  	L NEAR	0B06	RESSEG
+DP_KIND  . . . . . . . . . . . .  	L NEAR	0A4A	RESSEG
+DP_LIVE  . . . . . . . . . . . .  	L NEAR	0AC7	RESSEG
+DP_MODE  . . . . . . . . . . . .  	L NEAR	0AC0	RESSEG
+DP_NOT_PZ  . . . . . . . . . . .  	L NEAR	0A78	RESSEG
+DP_PZ_TITLE  . . . . . . . . . .  	L NEAR	0A34	RESSEG
+DP_TITLE . . . . . . . . . . . .  	L NEAR	0A56	RESSEG
+DRAW_ALL . . . . . . . . . . . .  	N PROC	096F	RESSEG	Global	Length = 001B
+DRAW_BOARD . . . . . . . . . . .  	N PROC	08F8	RESSEG	Length = 0034
+DRAW_BUTTON  . . . . . . . . . .  	N PROC	0B0C	RESSEG	Global	Length = 0089
+DRAW_CLOCK . . . . . . . . . . .  	N PROC	0DE4	RESSEG	Global	Length = 0083
+DRAW_CLOCKS  . . . . . . . . . .  	N PROC	0E67	RESSEG	Global	Length = 0019
+DRAW_CONTENT . . . . . . . . . .  	N PROC	07E7	RESSEG	Length = 00B4
+DRAW_NOTE  . . . . . . . . . . .  	N PROC	0CEA	RESSEG	Global	Length = 0053
+DRAW_PANEL . . . . . . . . . . .  	N PROC	0A0D	RESSEG	Length = 00FF
+DRAW_PZ_ROWS . . . . . . . . . .  	N PROC	0BA7	RESSEG	Global	Length = 0096
+DRAW_STATIC  . . . . . . . . . .  	N PROC	06B4	RESSEG	Length = 007A
+DRAW_STATUS  . . . . . . . . . .  	N PROC	0D66	RESSEG	Global	Length = 0056
+DRAW_TEXT  . . . . . . . . . . .  	N PROC	061A	RESSEG	Global	Length = 002E
+DRAW_TURN  . . . . . . . . . . .  	N PROC	0C3D	RESSEG	Global	Length = 00AD
+DST_DONE . . . . . . . . . . . .  	L NEAR	0DB5	RESSEG
+DST_SHOW . . . . . . . . . . . .  	L NEAR	0DB2	RESSEG
+DST_STATE  . . . . . . . . . . .  	L NEAR	0D85	RESSEG
+DS_DIAG  . . . . . . . . . . . .  	L NEAR	06F0	RESSEG
+DS_HLINE . . . . . . . . . . . .  	L NEAR	06C2	RESSEG
+DS_MARK  . . . . . . . . . . . .  	L NEAR	071E	RESSEG
+DS_RIVER . . . . . . . . . . . .  	L NEAR	0707	RESSEG
+DS_VLINE . . . . . . . . . . . .  	L NEAR	06D9	RESSEG
+DTU_DONE . . . . . . . . . . . .  	L NEAR	0CE3	RESSEG
+DTU_FAILED . . . . . . . . . . .  	L NEAR	0CAD	RESSEG
+DTU_LINE . . . . . . . . . . . .  	L NEAR	0C67	RESSEG
+DTU_MARK . . . . . . . . . . . .  	L NEAR	0C81	RESSEG
+DTU_NO_MARK  . . . . . . . . . .  	L NEAR	0C91	RESSEG
+DTU_OVER . . . . . . . . . . . .  	L NEAR	0CC0	RESSEG
+DTU_RED  . . . . . . . . . . . .  	L NEAR	0CDD	RESSEG
+DTU_SHOW . . . . . . . . . . . .  	L NEAR	0CBB	RESSEG
+DTU_TEXT . . . . . . . . . . . .  	L NEAR	0CA5	RESSEG
+DTU_WIN  . . . . . . . . . . . .  	L NEAR	0CE0	RESSEG
+DT_ASCII . . . . . . . . . . . .  	L NEAR	063D	RESSEG
+DT_DONE  . . . . . . . . . . . .  	L NEAR	0645	RESSEG
+DT_GLYPH . . . . . . . . . . . .  	L NEAR	0635	RESSEG
+DT_NEXT  . . . . . . . . . . . .  	L NEAR	061C	RESSEG
+DT_TAG . . . . . . . . . . . . .  	L NEAR	062D	RESSEG
 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+END_SQ . . . . . . . . . . . . .  	NUMBER	00BB	
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Symbols-4
 
 
-END_SQ . . . . . . . . . . . . .  	NUMBER	00BB	
 EV_LEFT  . . . . . . . . . . . .  	NUMBER	0002	
 EV_MOVE  . . . . . . . . . . . .  	NUMBER	0001	
 EV_RIGHT . . . . . . . . . . . .  	NUMBER	0008	
 
-FILL_RECT  . . . . . . . . . . .  	N PROC	046C	RESSEG	Global	Length = 000D
+FILL_RECT  . . . . . . . . . . .  	N PROC	0467	RESSEG	Global	Length = 000D
 FIRST_SQ . . . . . . . . . . . .  	NUMBER	0022	
-FMT_DIGIT  . . . . . . . . . . .  	L NEAR	0D70	RESSEG
-FMT_DIVIDE . . . . . . . . . . .  	L NEAR	0D66	RESSEG
+FMT_DIGIT  . . . . . . . . . . .  	L NEAR	0D51	RESSEG
+FMT_DIVIDE . . . . . . . . . . .  	L NEAR	0D47	RESSEG
 FONT16 . . . . . . . . . . . . .  	L DWORD	0000	RESSEG	Global
-FORMAT_NUM . . . . . . . . . . .  	N PROC	0D5C	RESSEG	Length = 0029
-FR_DONE  . . . . . . . . . . . .  	L NEAR	0477	RESSEG
-FR_ROW . . . . . . . . . . . . .  	L NEAR	046D	RESSEG
+FORMAT_NUM . . . . . . . . . . .  	N PROC	0D3D	RESSEG	Length = 0029
+FR_DONE  . . . . . . . . . . . .  	L NEAR	0472	RESSEG
+FR_ROW . . . . . . . . . . . . .  	L NEAR	0468	RESSEG
 
 GAME_MODE  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 GAME_STATE . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-GLYPH  . . . . . . . . . . . . .  	N PROC	0528	RESSEG	Global	Length = 005C
+GLYPH  . . . . . . . . . . . . .  	N PROC	0523	RESSEG	Global	Length = 005C
 GLYPHS . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-GLYPH_BIT  . . . . . . . . . . .  	L NEAR	056D	RESSEG
-GLYPH_COUNT  . . . . . . . . . .  	NUMBER	0085	
-GLYPH_OUT  . . . . . . . . . . .  	L NEAR	057D	RESSEG
-GLYPH_ROW  . . . . . . . . . . .  	L NEAR	0563	RESSEG
-GLYPH_SKIP . . . . . . . . . . .  	L NEAR	0574	RESSEG
+GLYPH_BIT  . . . . . . . . . . .  	L NEAR	0568	RESSEG
+GLYPH_COUNT  . . . . . . . . . .  	NUMBER	0098	
+GLYPH_OUT  . . . . . . . . . . .  	L NEAR	0578	RESSEG
+GLYPH_ROW  . . . . . . . . . . .  	L NEAR	055E	RESSEG
+GLYPH_SKIP . . . . . . . . . . .  	L NEAR	056F	RESSEG
 GLYPH_TAG  . . . . . . . . . . .  	NUMBER	0080	
 GLYPH_X  . . . . . . . . . . . .  	NUMBER	007F	
 G_AN . . . . . . . . . . . . . .  	NUMBER	0032	
@@ -2708,11 +2717,11 @@ G_DIAN . . . . . . . . . . . . .  	NUMBER	0069
 G_DIAN_D . . . . . . . . . . . .  	NUMBER	006E	
 G_DING . . . . . . . . . . . . .  	NUMBER	0065	
 G_DONG . . . . . . . . . . . . .  	NUMBER	005B	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+G_DU . . . . . . . . . . . . . .  	NUMBER	0074	
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Symbols-5
 
 
-G_DU . . . . . . . . . . . . . .  	NUMBER	0074	
 G_DUI  . . . . . . . . . . . . .  	NUMBER	003B	
 G_FAN  . . . . . . . . . . . . .  	NUMBER	0050	
 G_FANG . . . . . . . . . . . . .  	NUMBER	0014	
@@ -2721,14 +2730,17 @@ G_FU . . . . . . . . . . . . . .  	NUMBER	0048
 G_FU_L . . . . . . . . . . . . .  	NUMBER	0077	
 G_GAO  . . . . . . . . . . . . .  	NUMBER	0072	
 G_GONG . . . . . . . . . . . . .  	NUMBER	0080	
+G_GU . . . . . . . . . . . . . .  	NUMBER	0085	
 G_GUAN . . . . . . . . . . . . .  	NUMBER	004C	
 G_GUANG  . . . . . . . . . . . .  	NUMBER	005C	
+G_GUAN_C . . . . . . . . . . . .  	NUMBER	0096	
 G_GUO  . . . . . . . . . . . . .  	NUMBER	0038	
 G_GUO_P  . . . . . . . . . . . .  	NUMBER	0084	
 G_HAN  . . . . . . . . . . . . .  	NUMBER	000D	
 G_HE . . . . . . . . . . . . . .  	NUMBER	000C	
 G_HEI  . . . . . . . . . . . . .  	NUMBER	0013	
 G_HONG . . . . . . . . . . . . .  	NUMBER	0012	
+G_HONG_R . . . . . . . . . . . .  	NUMBER	0095	
 G_HOU  . . . . . . . . . . . . .  	NUMBER	0029	
 G_HUI  . . . . . . . . . . . . .  	NUMBER	002B	
 G_HUI_B  . . . . . . . . . . . .  	NUMBER	0051	
@@ -2737,16 +2749,21 @@ G_JIANG  . . . . . . . . . . . .  	NUMBER	0001
 G_JIAN_K . . . . . . . . . . . .  	NUMBER	0059	
 G_JIE  . . . . . . . . . . . . .  	NUMBER	000E	
 G_JIN  . . . . . . . . . . . . .  	NUMBER	0025	
+G_JING . . . . . . . . . . . . .  	NUMBER	008C	
 G_JI_C . . . . . . . . . . . . .  	NUMBER	0039	
 G_JI_J . . . . . . . . . . . . .  	NUMBER	006B	
 G_JI_M . . . . . . . . . . . . .  	NUMBER	0046	
 G_JU . . . . . . . . . . . . . .  	NUMBER	002D	
 G_JUE  . . . . . . . . . . . . .  	NUMBER	0017	
 G_JUN  . . . . . . . . . . . . .  	NUMBER	0016	
+G_JUN_K  . . . . . . . . . . . .  	NUMBER	008F	
 G_KAI  . . . . . . . . . . . . .  	NUMBER	0053	
 G_KAO  . . . . . . . . . . . . .  	NUMBER	0071	
 G_KONG . . . . . . . . . . . . .  	NUMBER	007D	
+G_KOU  . . . . . . . . . . . . .  	NUMBER	0086	
 G_KUN  . . . . . . . . . . . . .  	NUMBER	0019	
+G_LEI  . . . . . . . . . . . . .  	NUMBER	008D	
+G_LI . . . . . . . . . . . . . .  	NUMBER	008B	
 G_LIANG  . . . . . . . . . . . .  	NUMBER	0060	
 G_LIU  . . . . . . . . . . . . .  	NUMBER	0036	
 G_LUO  . . . . . . . . . . . . .  	NUMBER	005F	
@@ -2759,6 +2776,10 @@ G_N3 . . . . . . . . . . . . . .  	NUMBER	001E
 G_N4 . . . . . . . . . . . . . .  	NUMBER	001F	
 G_N5 . . . . . . . . . . . . . .  	NUMBER	0020	
 G_N6 . . . . . . . . . . . . . .  	NUMBER	0021	
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Symbols-6
+
+
 G_N7 . . . . . . . . . . . . . .  	NUMBER	0022	
 G_N8 . . . . . . . . . . . . . .  	NUMBER	0023	
 G_N9 . . . . . . . . . . . . . .  	NUMBER	0024	
@@ -2766,18 +2787,19 @@ G_NAN  . . . . . . . . . . . . .  	NUMBER	0073
 G_NAO  . . . . . . . . . . . . .  	NUMBER	006F	
 G_PAN  . . . . . . . . . . . . .  	NUMBER	0049	
 G_PAO  . . . . . . . . . . . . .  	NUMBER	0008	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Symbols-6
-
-
 G_PING . . . . . . . . . . . . .  	NUMBER	0027	
 G_PU . . . . . . . . . . . . . .  	NUMBER	0047	
 G_QI . . . . . . . . . . . . . .  	NUMBER	0011	
 G_QI2  . . . . . . . . . . . . .  	NUMBER	002F	
 G_QIAN . . . . . . . . . . . . .  	NUMBER	0028	
+G_QIAN_T . . . . . . . . . . . .  	NUMBER	008A	
+G_QING . . . . . . . . . . . . .  	NUMBER	008E	
 G_QU . . . . . . . . . . . . . .  	NUMBER	0030	
 G_QUE  . . . . . . . . . . . . .  	NUMBER	0064	
+G_QUE_G  . . . . . . . . . . . .  	NUMBER	0087	
 G_REN  . . . . . . . . . . . . .  	NUMBER	0045	
+G_RI . . . . . . . . . . . . . .  	NUMBER	0097	
+G_RU . . . . . . . . . . . . . .  	NUMBER	0090	
 G_SHA  . . . . . . . . . . . . .  	NUMBER	0018	
 G_SHAN_D . . . . . . . . . . . .  	NUMBER	007A	
 G_SHA_S  . . . . . . . . . . . .  	NUMBER	004F	
@@ -2792,22 +2814,32 @@ G_SHOU . . . . . . . . . . . . .  	NUMBER	002E
 G_SHU  . . . . . . . . . . . . .  	NUMBER	0061	
 G_SHUAI  . . . . . . . . . . . .  	NUMBER	0000	
 G_SHUANG . . . . . . . . . . . .  	NUMBER	0044	
+G_SHUI . . . . . . . . . . . . .  	NUMBER	0093	
 G_SHUO . . . . . . . . . . . . .  	NUMBER	003F	
 G_SI . . . . . . . . . . . . . .  	NUMBER	0070	
+G_TIAN . . . . . . . . . . . . .  	NUMBER	0088	
 G_TONG . . . . . . . . . . . . .  	NUMBER	0083	
 G_TUI  . . . . . . . . . . . . .  	NUMBER	0026	
 G_TUI_P  . . . . . . . . . . . .  	NUMBER	004D	
+G_WENG . . . . . . . . . . . . .  	NUMBER	0091	
 G_XIAN . . . . . . . . . . . . .  	NUMBER	006D	
 G_XIANG_B  . . . . . . . . . . .  	NUMBER	0005	
 G_XIANG_R  . . . . . . . . . . .  	NUMBER	0004	
 G_XIAO . . . . . . . . . . . . .  	NUMBER	0031	
+G_XIAO_X . . . . . . . . . . . .  	NUMBER	0094	
 G_XIN  . . . . . . . . . . . . .  	NUMBER	002C	
+G_XING . . . . . . . . . . . . .  	NUMBER	0089	
 G_XU . . . . . . . . . . . . . .  	NUMBER	003A	
 G_XUAN . . . . . . . . . . . . .  	NUMBER	0041	
 G_YAN  . . . . . . . . . . . . .  	NUMBER	004E	
 G_YI . . . . . . . . . . . . . .  	NUMBER	000F	
 G_YI_D . . . . . . . . . . . . .  	NUMBER	0055	
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Symbols-7
+
+
 G_YI_M . . . . . . . . . . . . .  	NUMBER	005A	
+G_YI_Y . . . . . . . . . . . . .  	NUMBER	0092	
 G_YOU  . . . . . . . . . . . . .  	NUMBER	0062	
 G_ZAI  . . . . . . . . . . . . .  	NUMBER	0033	
 G_ZE . . . . . . . . . . . . . .  	NUMBER	0042	
@@ -2823,25 +2855,21 @@ G_ZUO_W  . . . . . . . . . . . .  	NUMBER	003E
 
 HINTS  . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 HINT_N . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-HLINE  . . . . . . . . . . . . .  	N PROC	03F9	RESSEG	Global	Length = 0038
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Symbols-7
-
-
-HL_LEFT_OK . . . . . . . . . . .  	L NEAR	0412	RESSEG
-HL_OUT . . . . . . . . . . . . .  	L NEAR	042C	RESSEG
-HL_RIGHT_OK  . . . . . . . . . .  	L NEAR	041C	RESSEG
+HLINE  . . . . . . . . . . . . .  	N PROC	03F4	RESSEG	Global	Length = 0038
+HL_LEFT_OK . . . . . . . . . . .  	L NEAR	040D	RESSEG
+HL_OUT . . . . . . . . . . . . .  	L NEAR	0427	RESSEG
+HL_RIGHT_OK  . . . . . . . . . .  	L NEAR	0417	RESSEG
 HOTKEY . . . . . . . . . . . . .  	NUMBER	0058	
 HOVER_BTN  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 H_COUNT  . . . . . . . . . . . .  	NUMBER	000E	
 H_LINES  . . . . . . . . . . . .  	L WORD	00E3	RESSEG
 
-IH_DONE  . . . . . . . . . . . .  	L NEAR	07E9	RESSEG
-IH_NO  . . . . . . . . . . . . .  	L NEAR	07E5	RESSEG
-IH_SCAN  . . . . . . . . . . . .  	L NEAR	07DE	RESSEG
-IH_YES . . . . . . . . . . . . .  	L NEAR	07E8	RESSEG
+IH_DONE  . . . . . . . . . . . .  	L NEAR	07E4	RESSEG
+IH_NO  . . . . . . . . . . . . .  	L NEAR	07E0	RESSEG
+IH_SCAN  . . . . . . . . . . . .  	L NEAR	07D9	RESSEG
+IH_YES . . . . . . . . . . . . .  	L NEAR	07E3	RESSEG
 IS_AI_TURN . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
-IS_HINT  . . . . . . . . . . . .  	N PROC	07D1	RESSEG	Global	Length = 001B
+IS_HINT  . . . . . . . . . . . .  	N PROC	07CC	RESSEG	Global	Length = 001B
 
 K_BACKSPACE  . . . . . . . . . .  	NUMBER	000E	
 K_D  . . . . . . . . . . . . . .  	NUMBER	0020	
@@ -2864,12 +2892,16 @@ LAST_TO  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 LINE1_Y  . . . . . . . . . . . .  	NUMBER	0015	
 LINE2_Y  . . . . . . . . . . . .  	NUMBER	003C	
 
-MARK . . . . . . . . . . . . . .  	N PROC	0733	RESSEG	Length = 009E
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Symbols-8
+
+
+MARK . . . . . . . . . . . . . .  	N PROC	072E	RESSEG	Length = 009E
 MARKS  . . . . . . . . . . . . .  	L BYTE	01DF	RESSEG
 MARK_COUNT . . . . . . . . . . .  	NUMBER	000E	
 MAX_PLY  . . . . . . . . . . . .  	NUMBER	0190	
-MK_DONE  . . . . . . . . . . . .  	L NEAR	07CB	RESSEG
-MK_RIGHT . . . . . . . . . . . .  	L NEAR	078D	RESSEG
+MK_DONE  . . . . . . . . . . . .  	L NEAR	07C6	RESSEG
+MK_RIGHT . . . . . . . . . . . .  	L NEAR	0788	RESSEG
 MODE_AI  . . . . . . . . . . . .  	NUMBER	0001	
 MODE_COUNT . . . . . . . . . . .  	NUMBER	0004	
 MODE_PUZZLE  . . . . . . . . . .  	NUMBER	0003	
@@ -2882,26 +2914,23 @@ NOTE_TXT . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 NOTE_Y . . . . . . . . . . . . .  	NUMBER	0050	
 NO_SQ  . . . . . . . . . . . . .  	NUMBER	0000	
 NUM_TXT  . . . . . . . . . . . .  	L BYTE	002B	RESSEG	Length = 0008
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Symbols-8
-
-
 
 OFFBOARD . . . . . . . . . . . .  	NUMBER	00FF	
 
 PALETTE  . . . . . . . . . . . .  	L BYTE	0033	RESSEG
 PAL_COUNT  . . . . . . . . . . .  	NUMBER	0019	
 PIECE_GLYPH  . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-PIX_ADDR . . . . . . . . . . . .  	N PROC	03C5	RESSEG	Length = 0013
+PIX_ADDR . . . . . . . . . . . .  	N PROC	03C0	RESSEG	Length = 0013
 PLY  . . . . . . . . . . . . . .  	V WORD	0000	RESSEG	External
-PSET . . . . . . . . . . . . . .  	N PROC	03D8	RESSEG	Length = 0021
-PSET_OUT . . . . . . . . . . . .  	L NEAR	03F8	RESSEG
-PZP_NO . . . . . . . . . . . . .  	L NEAR	0B9E	RESSEG
+PSET . . . . . . . . . . . . . .  	N PROC	03D3	RESSEG	Length = 0021
+PSET_OUT . . . . . . . . . . . .  	L NEAR	03F3	RESSEG
+PZP_NO . . . . . . . . . . . . .  	L NEAR	0BA5	RESSEG
 PZ_LEVEL . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 PZ_LIMITS  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 PZ_MOVES . . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
-PZ_PANEL . . . . . . . . . . . .  	N PROC	0B8E	RESSEG	Length = 0012
-PZ_ROW_TXT . . . . . . . . . . .  	L BYTE	027C	RESSEG	Length = 0018
+PZ_NAMES . . . . . . . . . . . .  	V WORD	0000	RESSEG	External
+PZ_PANEL . . . . . . . . . . . .  	N PROC	0B95	RESSEG	Length = 0012
+PZ_ROW_TXT . . . . . . . . . . .  	L BYTE	0277	RESSEG	Length = 0018
 PZ_STATE . . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
 P_ADVISOR  . . . . . . . . . . .  	NUMBER	0002	
 P_CANNON . . . . . . . . . . . .  	NUMBER	0006	
@@ -2912,15 +2941,19 @@ P_PAWN . . . . . . . . . . . . .  	NUMBER	0007
 P_ROOK . . . . . . . . . . . . .  	NUMBER	0005	
 
 RECORD_BYTES . . . . . . . . . .  	NUMBER	0968	
-REDRAW_SQ  . . . . . . . . . . .  	N PROC	08A0	RESSEG	Global	Length = 005D
+REDRAW_SQ  . . . . . . . . . . .  	N PROC	089B	RESSEG	Global	Length = 005D
 RED_Y  . . . . . . . . . . . . .  	NUMBER	002A	
 RIVER  . . . . . . . . . . . . .  	L WORD	01C7	RESSEG
 RP_AUTO  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-RP_BUTTONS . . . . . . . . . . .  	L WORD	030C	RESSEG
+RP_BUTTONS . . . . . . . . . . .  	L WORD	0307	RESSEG
 RP_ERROR . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 RP_TOTAL . . . . . . . . . . . .  	V WORD	0000	RESSEG	External
-RS_BOTTOM  . . . . . . . . . . .  	L NEAR	08D3	RESSEG
+RS_BOTTOM  . . . . . . . . . . .  	L NEAR	08CE	RESSEG
 R_X0 . . . . . . . . . . . . . .  	L WORD	000C	RESSEG
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Symbols-9
+
+
 R_X1 . . . . . . . . . . . . . .  	L WORD	0010	RESSEG
 R_Y0 . . . . . . . . . . . . . .  	L WORD	000E	RESSEG
 R_Y1 . . . . . . . . . . . . . .  	L WORD	0012	RESSEG
@@ -2938,18 +2971,14 @@ SCR_MODES  . . . . . . . . . . .  	NUMBER	0002
 SCR_PUZZLE . . . . . . . . . . .  	NUMBER	0007	
 SCR_SLOT . . . . . . . . . . . .  	NUMBER	0006	
 SEL_SQ . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-SET_PALETTE  . . . . . . . . . .  	N PROC	0931	RESSEG	Global	Length = 0043
+SET_PALETTE  . . . . . . . . . .  	N PROC	092C	RESSEG	Global	Length = 0043
 SHOWN_SEC  . . . . . . . . . . .  	L WORD	0021	RESSEG
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
-                                                             Symbols-9
-
-
 SIDE . . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 SLOT_BYTES . . . . . . . . . . .  	NUMBER	0322	
-SPAL_CURSOR  . . . . . . . . . .  	L NEAR	0964	RESSEG
-SPAL_RGB . . . . . . . . . . . .  	L NEAR	0942	RESSEG
-SPAL_SAND  . . . . . . . . . . .  	L NEAR	0958	RESSEG
-SPAL_XOR . . . . . . . . . . . .  	L NEAR	095C	RESSEG
+SPAL_CURSOR  . . . . . . . . . .  	L NEAR	095F	RESSEG
+SPAL_RGB . . . . . . . . . . . .  	L NEAR	093D	RESSEG
+SPAL_SAND  . . . . . . . . . . .  	L NEAR	0953	RESSEG
+SPAL_XOR . . . . . . . . . . . .  	L NEAR	0957	RESSEG
 SQFLAGS  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 SQ_BHALF . . . . . . . . . . . .  	NUMBER	0010	
 SQ_BPALACE . . . . . . . . . . .  	NUMBER	0004	
@@ -2957,7 +2986,7 @@ SQ_ON  . . . . . . . . . . . . .  	NUMBER	0001
 SQ_RHALF . . . . . . . . . . . .  	NUMBER	0008	
 SQ_RPALACE . . . . . . . . . . .  	NUMBER	0002	
 SQ_SPLIT . . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
-SQ_XY  . . . . . . . . . . . . .  	N PROC	0699	RESSEG	Length = 0020
+SQ_XY  . . . . . . . . . . . . .  	N PROC	0694	RESSEG	Length = 0020
 STAT_Y . . . . . . . . . . . . .  	NUMBER	0061	
 ST_BLK_LONG  . . . . . . . . . .  	NUMBER	0005	
 ST_CHECK . . . . . . . . . . . .  	NUMBER	0001	
@@ -2966,88 +2995,91 @@ ST_PLAY  . . . . . . . . . . . .  	NUMBER	0000
 ST_RED_LONG  . . . . . . . . . .  	NUMBER	0004	
 ST_STALE . . . . . . . . . . . .  	NUMBER	0003	
 
-TEXT_WIDTH . . . . . . . . . . .  	N PROC	064D	RESSEG	Global	Length = 0021
+TEXT_WIDTH . . . . . . . . . . .  	N PROC	0648	RESSEG	Global	Length = 0021
 TITLE_Y  . . . . . . . . . . . .  	NUMBER	0003	
-TRT_END  . . . . . . . . . . . .  	L NEAR	0DF2	RESSEG
-TRT_FIND . . . . . . . . . . . .  	L NEAR	0DEA	RESSEG
-TRY_TEXT . . . . . . . . . . . .  	N PROC	0DDB	RESSEG	Length = 0028
+TRT_END  . . . . . . . . . . . .  	L NEAR	0DD3	RESSEG
+TRT_FIND . . . . . . . . . . . .  	L NEAR	0DCB	RESSEG
+TRY_TEXT . . . . . . . . . . . .  	N PROC	0DBC	RESSEG	Length = 0028
 TRY_TXT  . . . . . . . . . . . .  	L BYTE	024A	RESSEG
 TURN_Y . . . . . . . . . . . . .  	NUMBER	003F	
-TW_DONE  . . . . . . . . . . . .  	L NEAR	066B	RESSEG
-TW_NEXT  . . . . . . . . . . . .  	L NEAR	0651	RESSEG
-TW_TAG . . . . . . . . . . . . .  	L NEAR	0662	RESSEG
-TW_WIDE  . . . . . . . . . . . .  	L NEAR	0666	RESSEG
-TXT_ARROW  . . . . . . . . . . .  	L BYTE	02B5	RESSEG
-TXT_ARROWL . . . . . . . . . . .  	L BYTE	02E8	RESSEG
-TXT_ARROWR . . . . . . . . . . .  	L BYTE	02EA	RESSEG
-TXT_AUTO . . . . . . . . . . . .  	L BYTE	02DC	RESSEG
-TXT_BACK . . . . . . . . . . . .  	L BYTE	02DF	RESSEG
-TXT_BADREC . . . . . . . . . . .  	L BYTE	02EC	RESSEG
-TXT_BLACK  . . . . . . . . . . .  	L BYTE	0255	RESSEG
-TXT_BTURN  . . . . . . . . . . .  	L BYTE	0260	RESSEG
-TXT_BWIN . . . . . . . . . . . .  	L BYTE	029D	RESSEG
-TXT_CANCEL . . . . . . . . . . .  	L BYTE	02CB	RESSEG
-TXT_CHECK  . . . . . . . . . . .  	L BYTE	02A1	RESSEG
-TXT_CONFIRM  . . . . . . . . . .  	L BYTE	02AE	RESSEG
-TXT_HIDE . . . . . . . . . . . .  	L BYTE	02CE	RESSEG
-TXT_K_ESC  . . . . . . . . . . .  	L BYTE	02BD	RESSEG
-TXT_K_F12  . . . . . . . . . . .  	L BYTE	02C1	RESSEG
-TXT_K_M  . . . . . . . . . . . .  	L BYTE	02B9	RESSEG
-TXT_K_T  . . . . . . . . . . . .  	L BYTE	02BB	RESSEG
-TXT_K_U  . . . . . . . . . . . .  	L BYTE	02B7	RESSEG
-TXT_LEAVE  . . . . . . . . . . .  	L BYTE	0245	RESSEG
-TXT_LONG . . . . . . . . . . . .  	L BYTE	02A7	RESSEG
-TXT_MATE . . . . . . . . . . . .  	L BYTE	02A4	RESSEG
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:36:00
+TW_DONE  . . . . . . . . . . . .  	L NEAR	0666	RESSEG
+TW_NEXT  . . . . . . . . . . . .  	L NEAR	064C	RESSEG
+TW_TAG . . . . . . . . . . . . .  	L NEAR	065D	RESSEG
+TW_WIDE  . . . . . . . . . . . .  	L NEAR	0661	RESSEG
+TXT_ARROW  . . . . . . . . . . .  	L BYTE	02B0	RESSEG
+TXT_ARROWL . . . . . . . . . . .  	L BYTE	02E3	RESSEG
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
                                                              Symbols-10
 
 
-TXT_MENU . . . . . . . . . . . .  	L BYTE	02C8	RESSEG
-TXT_NEXT . . . . . . . . . . . .  	L BYTE	02D9	RESSEG
-TXT_PREV . . . . . . . . . . . .  	L BYTE	02D6	RESSEG
-TXT_PROGRESS . . . . . . . . . .  	L BYTE	02FC	RESSEG	Length = 0010
-TXT_PUZZLE . . . . . . . . . . .  	L BYTE	0265	RESSEG
-TXT_PZ_FAIL  . . . . . . . . . .  	L BYTE	0270	RESSEG
-TXT_PZ_WON . . . . . . . . . . .  	L BYTE	026A	RESSEG
+TXT_ARROWR . . . . . . . . . . .  	L BYTE	02E5	RESSEG
+TXT_AUTO . . . . . . . . . . . .  	L BYTE	02D7	RESSEG
+TXT_BACK . . . . . . . . . . . .  	L BYTE	02DA	RESSEG
+TXT_BADREC . . . . . . . . . . .  	L BYTE	02E7	RESSEG
+TXT_BLACK  . . . . . . . . . . .  	L BYTE	0255	RESSEG
+TXT_BTURN  . . . . . . . . . . .  	L BYTE	0260	RESSEG
+TXT_BWIN . . . . . . . . . . . .  	L BYTE	0298	RESSEG
+TXT_CANCEL . . . . . . . . . . .  	L BYTE	02C6	RESSEG
+TXT_CHECK  . . . . . . . . . . .  	L BYTE	029C	RESSEG
+TXT_CONFIRM  . . . . . . . . . .  	L BYTE	02A9	RESSEG
+TXT_HIDE . . . . . . . . . . . .  	L BYTE	02C9	RESSEG
+TXT_K_ESC  . . . . . . . . . . .  	L BYTE	02B8	RESSEG
+TXT_K_F12  . . . . . . . . . . .  	L BYTE	02BC	RESSEG
+TXT_K_M  . . . . . . . . . . . .  	L BYTE	02B4	RESSEG
+TXT_K_T  . . . . . . . . . . . .  	L BYTE	02B6	RESSEG
+TXT_K_U  . . . . . . . . . . . .  	L BYTE	02B2	RESSEG
+TXT_LEAVE  . . . . . . . . . . .  	L BYTE	0245	RESSEG
+TXT_LONG . . . . . . . . . . . .  	L BYTE	02A2	RESSEG
+TXT_MATE . . . . . . . . . . . .  	L BYTE	029F	RESSEG
+TXT_MENU . . . . . . . . . . . .  	L BYTE	02C3	RESSEG
+TXT_NEXT . . . . . . . . . . . .  	L BYTE	02D4	RESSEG
+TXT_PREV . . . . . . . . . . . .  	L BYTE	02D1	RESSEG
+TXT_PROGRESS . . . . . . . . . .  	L BYTE	02F7	RESSEG	Length = 0010
+TXT_PZ_FAIL  . . . . . . . . . .  	L BYTE	026B	RESSEG
+TXT_PZ_WON . . . . . . . . . . .  	L BYTE	0265	RESSEG
 TXT_RED  . . . . . . . . . . . .  	L BYTE	0258	RESSEG
-TXT_REPLAY . . . . . . . . . . .  	L BYTE	02D1	RESSEG
-TXT_RETRY  . . . . . . . . . . .  	L BYTE	0277	RESSEG
+TXT_REPLAY . . . . . . . . . . .  	L BYTE	02CC	RESSEG
+TXT_RETRY  . . . . . . . . . . .  	L BYTE	0272	RESSEG
 TXT_RTURN  . . . . . . . . . . .  	L BYTE	025B	RESSEG
-TXT_RWIN . . . . . . . . . . . .  	L BYTE	0299	RESSEG
+TXT_RWIN . . . . . . . . . . . .  	L BYTE	0294	RESSEG
 TXT_SANDBOX  . . . . . . . . . .  	L BYTE	0240	RESSEG
-TXT_SPACE  . . . . . . . . . . .  	L BYTE	02E2	RESSEG
-TXT_STALE  . . . . . . . . . . .  	L BYTE	02AB	RESSEG
-TXT_STEP . . . . . . . . . . . .  	L BYTE	02F9	RESSEG
-TXT_THINK  . . . . . . . . . . .  	L BYTE	0294	RESSEG
+TXT_SPACE  . . . . . . . . . . .  	L BYTE	02DD	RESSEG
+TXT_STALE  . . . . . . . . . . .  	L BYTE	02A6	RESSEG
+TXT_STEP . . . . . . . . . . . .  	L BYTE	02F4	RESSEG
+TXT_THINK  . . . . . . . . . . .  	L BYTE	028F	RESSEG
 TXT_TITLE  . . . . . . . . . . .  	L BYTE	023B	RESSEG
-TXT_UNDO . . . . . . . . . . . .  	L BYTE	02C5	RESSEG
+TXT_UNDO . . . . . . . . . . . .  	L BYTE	02C0	RESSEG
 
 VGA_SEG  . . . . . . . . . . . .  	NUMBER	A000	
 VISIBLE  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-VLINE  . . . . . . . . . . . . .  	N PROC	0431	RESSEG	Length = 003B
-VL_BOTTOM_OK . . . . . . . . . .  	L NEAR	0454	RESSEG
-VL_OUT . . . . . . . . . . . . .  	L NEAR	0468	RESSEG
-VL_PIXEL . . . . . . . . . . . .  	L NEAR	045E	RESSEG
-VL_TOP_OK  . . . . . . . . . . .  	L NEAR	044A	RESSEG
+VLINE  . . . . . . . . . . . . .  	N PROC	042C	RESSEG	Length = 003B
+VL_BOTTOM_OK . . . . . . . . . .  	L NEAR	044F	RESSEG
+VL_OUT . . . . . . . . . . . . .  	L NEAR	0463	RESSEG
+VL_PIXEL . . . . . . . . . . . .  	L NEAR	0459	RESSEG
+VL_TOP_OK  . . . . . . . . . . .  	L NEAR	0445	RESSEG
 V_COUNT  . . . . . . . . . . . .  	NUMBER	0014	
 V_LINES  . . . . . . . . . . . .  	L WORD	0137	RESSEG
 
 XOR_MASK . . . . . . . . . . . .  	NUMBER	0020	
-XOR_RECT . . . . . . . . . . . .  	N PROC	0479	RESSEG	Length = 005F
-XR_A . . . . . . . . . . . . . .  	L NEAR	0497	RESSEG
-XR_B . . . . . . . . . . . . . .  	L NEAR	04A1	RESSEG
-XR_C . . . . . . . . . . . . . .  	L NEAR	04AB	RESSEG
-XR_D . . . . . . . . . . . . . .  	L NEAR	04B5	RESSEG
-XR_OUT . . . . . . . . . . . . .  	L NEAR	04D1	RESSEG
-XR_PIXEL . . . . . . . . . . . .  	L NEAR	04C5	RESSEG
-XR_ROW . . . . . . . . . . . . .  	L NEAR	04C0	RESSEG
+XOR_RECT . . . . . . . . . . . .  	N PROC	0474	RESSEG	Length = 005F
+XR_A . . . . . . . . . . . . . .  	L NEAR	0492	RESSEG
+XR_B . . . . . . . . . . . . . .  	L NEAR	049C	RESSEG
+XR_C . . . . . . . . . . . . . .  	L NEAR	04A6	RESSEG
+XR_D . . . . . . . . . . . . . .  	L NEAR	04B0	RESSEG
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:05
+                                                             Symbols-11
+
+
+XR_OUT . . . . . . . . . . . . .  	L NEAR	04CC	RESSEG
+XR_PIXEL . . . . . . . . . . . .  	L NEAR	04C0	RESSEG
+XR_ROW . . . . . . . . . . . . .  	L NEAR	04BB	RESSEG
 
 @FILENAME  . . . . . . . . . . .  	TEXT  YJDRAW		
 
 
-   2007 Source  Lines
-   2009 Total   Lines
-    500 Symbols
+   2018 Source  Lines
+   2020 Total   Lines
+    518 Symbols
 
   50922 + 373414 Bytes symbol space free
 

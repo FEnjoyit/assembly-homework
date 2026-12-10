@@ -1604,6 +1604,7 @@
  "endgames": [
   {
    "level": 1,
+   "name": "孤车叩阙",
    "fen": "2bak4/4a4/3Rb4/1r4n1p/p4N3/9/P7P/4Cp3/4A4/2BK1AB2 w",
    "red_moves": 1,
    "solution": "d7d9",
@@ -1611,10 +1612,12 @@
     "d7d9"
    ],
    "game": "CHEN De - HO Wing Kit, Hong Kong Individual Championship 1996",
+   "why_the_name": "车六进二直入九宫吃底士；黑将被自家士象堵在中路，帅在六路对面守着，一车叩开宫门",
    "problem": ""
   },
   {
    "level": 2,
+   "name": "天马行空",
    "fen": "3k5/4P2N1/3Nb1c1b/8p/9/2B6/P7P/4B4/4A4/3AK4 w",
    "red_moves": 1,
    "solution": "d7b8",
@@ -1622,10 +1625,12 @@
     "d7b8"
    ],
    "game": "QUYANG Peng - WU ShiGen, Hong Kong Individual Championship 1996",
+   "why_the_name": "高兵早已占住将门，马六进八腾空一跃，从侧翼将死",
    "problem": ""
   },
   {
    "level": 3,
+   "name": "千里惊雷",
    "fen": "5ab2/3k1C3/2N2R3/p7p/9/5n3/P7P/Bc1rC3B/4K4/5A3 w",
    "red_moves": 1,
    "solution": "e2e8",
@@ -1633,10 +1638,12 @@
     "e2e8"
    ],
    "game": "LIU Hong Shiou - GAO YiPing, World Xiangqi Championships 1997",
+   "why_the_name": "炮从自家河界后一路飞过六步，落在将旁，与侧翼的炮叠成重炮",
    "problem": ""
   },
   {
    "level": 4,
+   "name": "请君入瓮",
    "fen": "5aC2/3k5/3a1P3/4c4/2b1N1n1p/9/P8/B8/4A4/3A1K3 w",
    "red_moves": 2,
    "solution": "e5c6",
@@ -1644,10 +1651,12 @@
     "e5c6"
    ],
    "game": "LIU DaHua - LIU YiCi, Chinese National Championship 1956",
+   "why_the_name": "马五进七将军，将只能平到中路，正好走进兵四进一布下的口袋",
    "problem": ""
   },
   {
    "level": 5,
+   "name": "易水萧萧",
    "fen": "3ak1b2/3Pa2N1/4b4/p4R2p/4p4/6B2/2n2c2P/4B4/4A1n2/3K1A3 w",
    "red_moves": 2,
    "solution": "f6f9",
@@ -1655,10 +1664,12 @@
     "f6f9"
    ],
    "game": "YU AiQin - HUANG BingWei, Hong Kong Individual Championship 1996",
+   "why_the_name": "车四进三冲到底线将军，士吃车，车一去不复返；马二退四回身将死，守门的士已被引开",
    "problem": ""
   },
   {
    "level": 6,
+   "name": "长虹贯日",
    "fen": "3k1a3/2Pna4/3Nb4/p7p/3r2b2/4C4/2c1P2cP/7CB/4A4/2BAKR3 w",
    "red_moves": 2,
    "solution": "f0f9",
@@ -1666,6 +1677,7 @@
     "f0f9"
    ],
    "game": "WONG Chi Keung - LU BaoCheng, Hong Kong Individual Championship 1996",
+   "why_the_name": "车四进九从自家底线贯穿到对方底线，弃车破士，让开中路的炮线；兵七进一底线绝杀",
    "problem": ""
   }
  ]

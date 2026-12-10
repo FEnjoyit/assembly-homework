@@ -9,7 +9,7 @@
 ; state is worked out from the game itself (moves made, game status), so
 ; undo needs no extra bookkeeping.  Passed levels are bits in PZ_DONE,
 ; which is saved on disk with the records.
-    PUBLIC PZ_LEVEL,PZ_LIMITS,PZ_STATE,PZ_MOVES,PZ_TOTAL
+    PUBLIC PZ_LEVEL,PZ_LIMITS,PZ_NAMES,PZ_STATE,PZ_MOVES,PZ_TOTAL
     INCLUDE YJPUZZLE.INC
 PZ_LEVEL    DB 1                    ; level on the board, 1..PZ_COUNT
 PZ_TOTAL    DB PZ_COUNT             ; for YJMENU and YJDRAW

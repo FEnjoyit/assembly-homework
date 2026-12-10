@@ -29,12 +29,12 @@ r cx
 g=100
 g=3A0
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r cx
 0116
 g=100
@@ -42,12 +42,12 @@ r cx
 0196
 g=100
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r cx
 0114
 g=100
@@ -55,12 +55,12 @@ r cx
 0194
 g=100
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r cx
 0158
 g=100

@@ -1,10 +1,10 @@
 {
  "passed": 1127,
  "total": 1127,
- "yijian_exe_sha256": "8c836b553ec3645934f80c60cbb9487775d7da535a0b2da3c41e77bfb4181daa",
- "yijian_exe_bytes": 42827,
+ "yijian_exe_sha256": "74bbfe30f4d4c2d48c962fb996cdbf1d4d9cca122d75408045365294bccf48de",
+ "yijian_exe_bytes": 43563,
  "dosbox_attempts": {
-  "T1": 1,
+  "T1": 2,
   "T2": 1,
   "T3": 1,
   "T4": 1,
@@ -15,7 +15,23 @@
  },
  "keyboard_rounds": [
   [
-   "five_keyboard_toggles"
+   "clock_paused_while_hidden",
+   "f12_hides_board",
+   "five_keyboard_toggles",
+   "game_kept_over_5_toggles",
+   "keyboard_move_ma_8_jin_7",
+   "keyboard_move_pao_er_ping_wu",
+   "keys_reach_dos_again",
+   "text_mode_and_cursor_after_5_toggles",
+   "text_mode_and_cursor_after_hide",
+   "text_screen_restored_after_5_toggles",
+   "text_screen_restored_after_hide"
+  ],
+  [
+   "five_keyboard_toggles",
+   "game_kept_over_5_toggles",
+   "text_mode_and_cursor_after_5_toggles",
+   "text_screen_restored_after_5_toggles"
   ],
   []
  ],

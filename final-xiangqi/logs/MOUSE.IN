@@ -23,7 +23,7 @@ mov ax,[0026]
 push cs
 pop ds
 push ax
-mov ax,33DC
+mov ax,341C
 push ax
 mov bp,sp
 mov ax,bx
@@ -129,12 +129,12 @@ r cx
 01D8
 g=100
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 g=3C0
 r bx
 0001
@@ -144,12 +144,12 @@ r dx
 008C
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0001
 r cx
@@ -158,12 +158,12 @@ r dx
 0014
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -172,12 +172,12 @@ r dx
 008C
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -186,12 +186,12 @@ r dx
 0028
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -200,12 +200,12 @@ r dx
 0076
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -214,12 +214,12 @@ r dx
 0052
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0001
 r cx
@@ -228,12 +228,12 @@ r dx
 0061
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0008
 r cx
@@ -242,12 +242,12 @@ r dx
 007E
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -256,12 +256,12 @@ r dx
 0068
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0008
 r cx
@@ -277,12 +277,12 @@ r dx
 007E
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0008
 r cx
@@ -298,12 +298,12 @@ r dx
 007E
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -319,12 +319,12 @@ r dx
 003C
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0001
 r cx
@@ -333,12 +333,12 @@ r dx
 00BE
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -347,12 +347,12 @@ r dx
 0096
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r cx
 014A
 r dx
@@ -372,12 +372,12 @@ r dx
 0096
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -393,12 +393,12 @@ r dx
 0032
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0001
 r cx
@@ -407,12 +407,12 @@ r dx
 007D
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 n d:\tests\yj\MINC.BIN
 r bx
 0
@@ -436,12 +436,12 @@ r dx
 007D
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -450,12 +450,12 @@ r dx
 007D
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -471,12 +471,12 @@ r dx
 003C
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -485,12 +485,12 @@ r dx
 003C
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -499,12 +499,12 @@ r dx
 0091
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -520,12 +520,12 @@ r dx
 0096
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -534,12 +534,12 @@ r dx
 0091
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -555,12 +555,12 @@ r dx
 00A5
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -576,12 +576,12 @@ r dx
 0096
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -590,12 +590,12 @@ r dx
 005A
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0001
 r cx
@@ -604,12 +604,12 @@ r dx
 0000
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0001
 r cx
@@ -618,12 +618,12 @@ r dx
 00C7
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -632,12 +632,12 @@ r dx
 0064
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 e es:11 1
 r bx
 0002
@@ -648,12 +648,12 @@ r dx
 g=180
 e es:11 0
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 r bx
 0002
 r cx
@@ -662,12 +662,12 @@ r dx
 00B9
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 n d:\tests\yj\TXTM1.BIN
 r bx
 0
@@ -687,11 +687,11 @@ r dx
 0096
 g=180
 d es:10 l 86
-d es:45E0 l E0
-d es:47A0 l 5
+d es:4680 l E0
+d es:4840 l 5
 d 40:49 l 1
-d es:3140 l 4
-d es:3690 l 8
-d es:55B0 l 3
+d es:3180 l 4
+d es:36D0 l 8
+d es:5650 l 3
 g=380
 q

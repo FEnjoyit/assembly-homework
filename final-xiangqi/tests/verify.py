@@ -53,22 +53,22 @@ class Dos:
 
     def run(self, tag, lines, timeout=120, fast=False):
         """Run DOS batch `lines` in DOSBox-X; return True when it reached the end.
-        The tests install YIJIAN in d:\\work, where the launcher installs it too, and
-        an installation reads and writes saved games (YIJIAN0.YJR, YIJIAN1.YJR)
-        there.  So every run starts without them, and afterwards the files the run
-        wrote are removed and the player's own files are put back."""
-        kept = {f.name: f.read_bytes() for f in self.work.glob('YIJIAN?.YJR')}
-        for f in self.work.glob('YIJIAN?.YJR'):
-            f.unlink()
-        try:
-            return self._run(tag, lines, timeout, fast)
-        finally:
-            for f in self.work.glob('YIJIAN?.YJR'):
+        Only the build runs in d:\\work.  Everything else runs in d:\\tests\\yj\\run,
+        with fresh copies of the programs and no saved games: an installation of
+        YIJIAN reads and writes YIJIAN0.YJR and YIJIAN1.YJR in its directory, and
+        d:\\work is where the launcher installs it for the player, whose saved games
+        the tests must never read nor touch."""
+        if tag != 'BUILD':
+            run = self.scratch / 'RUN'
+            run.mkdir(exist_ok=True)
+            for f in run.glob('YIJIAN?.YJR'):
                 f.unlink()
-            for name, data in kept.items():
-                (self.work / name).write_bytes(data)
+            for name in ('YIJIAN.EXE', 'TWAIT.EXE', 'HOOK1C.EXE', 'YJPERFT.EXE'):
+                if (self.work / name).exists():
+                    shutil.copyfile(self.work / name, run / name)
+        return self._run(tag, lines, timeout, fast, '\\work' if tag == 'BUILD' else '\\tests\\yj\\run')
 
-    def _run(self, tag, lines, timeout, fast):
+    def _run(self, tag, lines, timeout, fast, cwd):
         """Each line is followed by a step number in <tag>.TRC, to locate a hang."""
         marker = self.scratch / (tag + '.OK')
         marker.unlink(missing_ok=True)
@@ -81,7 +81,7 @@ class Dos:
                 traced.append('echo %d >> %s' % (i, trace))
         script = 'YJ' + tag + '.BAT'
         dos_text(self.scratch / script, '\n'.join(
-            ['@echo off', 'cd \\work', *traced,
+            ['@echo off', 'cd ' + cwd, *traced,
              'echo PASS > d:\\tests\\yj\\' + marker.name, 'goto end', ':fail', ':end']) + '\n')
         conf = (self.course / 'dosbox-course.conf').read_bytes()
         if fast:
@@ -523,12 +523,12 @@ def endgame_proofs(checks):
     with the stored solution among the winning first moves; the menu has one
     line per level and src/YJPUZZLE.INC is what tests/xqpuzzle.py writes."""
     rows = []
-    for i, (fen, n, sol, game) in enumerate(xqpuzzle.LEVELS, 1):
+    for i, (fen, n, sol, game, title, note) in enumerate(xqpuzzle.LEVELS, 1):
         ok, why, first = xqpuzzle.check_level(fen, n)
         names = sorted(xqref.iccs(m) for m in first)
         checks['endgame.level%d.proven' % i] = ok and sol in names
-        rows.append({'level': i, 'fen': fen, 'red_moves': n, 'solution': sol, 'winning_first_moves': names,
-                     'game': game, 'problem': why})
+        rows.append({'level': i, 'name': title, 'fen': fen, 'red_moves': n, 'solution': sol,
+                     'winning_first_moves': names, 'game': game, 'why_the_name': note, 'problem': why})
     lines = re.search(r'^PZ_LINES\s+EQU\s+(\d+)', (HERE / 'src/YJPZLIST.INC').read_text(encoding='ascii'), re.M)
     checks['endgame.menu_lines_match'] = lines is not None and int(lines.group(1)) == len(xqpuzzle.LEVELS)
     inc = HERE / 'src/YJPUZZLE.INC'
@@ -1023,10 +1023,11 @@ def tsr(dos, logs, images):
                    for i in range(3)]
         sizes = [int(m.group(1).replace(',', '')) if m else None for m in largest]
         checks['memory_released'] = sizes[0] is not None and sizes[0] == sizes[2]
-        # about 26.2 KiB with three computer levels:
-        # 118 glyphs, the menu screens, 4000 bytes of saved text screen,
-        # 640 of mouse state, 1120 of piece values, 1536 of search move lists
-        checks['resident_size_reasonable'] = sizes[0] is not None and 0 < sizes[0] - sizes[1] < 35 * 1024
+        # about 35 KiB with saved games and endgames: 152 glyphs (4864 bytes,
+        # the level names included), the menu screens, 4000 bytes of saved
+        # text screen, 2406 of saved games and 1429 to keep the live game
+        # during a replay, 2304 of search move lists, 640 of mouse state
+        checks['resident_size_reasonable'] = sizes[0] is not None and 0 < sizes[0] - sizes[1] < 40 * 1024
         checks['refuses_remove_when_1c_hooked'] = 'Cannot remove' in stat('UN2.OUT')
         checks['still_installed_after_refusal'] = 'installed at segment' in stat('STAT7.OUT')
         return checks

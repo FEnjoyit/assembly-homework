@@ -1,4 +1,4 @@
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-1
 
 
@@ -56,7 +56,7 @@
  = 0005                      C	P_ROOK      EQU 5 
  = 0006                      C	P_CANNON    EQU 6 
  = 0007                      C	P_PAWN      EQU 7 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-2
 
 
@@ -114,7 +114,7 @@
 			     C	; Clickable buttons in the side panel: 1 undo, 
 				2 menu, 3 sandbox (enter 
 			     C	; or leave), 4 cancel, 5 hide 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-3
 
 
@@ -172,7 +172,7 @@
  = 000C                      C	C_DIM       EQU 12 
  = 000D                      C	C_CHECK     EQU 13 
  = 000E                      C	C_GOLD      EQU 14 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-4
 
 
@@ -230,7 +230,7 @@
 				osition in pixels 
  0006  0000			POINT_Y     DW 0 
  0008  0000			OLD_MASK    DW 0                    ; the foreg
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-5
 
 
@@ -288,7 +288,7 @@
  02CC  5D			    POP BP 
  02CD  5F			    POP DI 
  02CE  5E			    POP SI 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-6
 
 
@@ -346,7 +346,7 @@
  0335  80 FB 00			    CMP BL,NO_SQ 
  0338  74 07			    JE MD_BUTTON 
  033A  B0 1C			    MOV AL,K_ENTER                  ; click on 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-7
 
 
@@ -404,7 +404,7 @@
  0387  3D 00C8			    CMP AX,200 
  038A  73 3A			    JAE PT_PANEL 
  038C  2D 000A			    SUB AX,10 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-8
 
 
@@ -462,7 +462,7 @@
  03F1  5E			    POP SI 
  03F2  5A			    POP DX 
  03F3  59			    POP CX 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-9
 
 
@@ -520,7 +520,7 @@
  042F  74 0E			    JE MF_NONE                      ; vector po
 				ints at a bare IRET 
  0431  B8 0024			    MOV AX,0024H 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-10
 
 
@@ -578,7 +578,7 @@
  0485  5A			    POP DX 
  0486  59			    POP CX 
  0487  5B			    POP BX 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-11
 
 
@@ -636,7 +636,7 @@
  04D3				MOUSE_DETACH PROC NEAR 
  04D3  80 3E 0001 R 00		    CMP MOUSE_ON,0 
  04D8  74 21			    JE MDT_DONE 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-12
 
 
@@ -694,7 +694,7 @@
  0523  52			    PUSH DX 
  0524  B8 0002			    MOV AX,0002H 
  0527  CD 33			    INT 33H 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Page     1-13
 
 
@@ -725,7 +725,7 @@
 				 
  0543				RESSEG ENDS 
 				    END 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Symbols-1
 
 
@@ -783,7 +783,7 @@ END_SQ . . . . . . . . . . . . .  	NUMBER	00BB
 EV_LEFT  . . . . . . . . . . . .  	NUMBER	0002	
 EV_MASK  . . . . . . . . . . . .  	NUMBER	000B	
 EV_MOVE  . . . . . . . . . . . .  	NUMBER	0001	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Symbols-2
 
 
@@ -841,7 +841,7 @@ MODE_TWO . . . . . . . . . . . .  	NUMBER	0000
 MOUSE_ATTACH . . . . . . . . . .  	N PROC	048A	RESSEG	Global	Length = 0049
 MOUSE_DETACH . . . . . . . . . .  	N PROC	04D3	RESSEG	Global	Length = 0029
 MOUSE_DO . . . . . . . . . . . .  	N PROC	02E5	RESSEG	Length = 009A
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Symbols-3
 
 
@@ -899,7 +899,7 @@ SCR_GAME . . . . . . . . . . . .  	NUMBER	0000
 SCR_HELP . . . . . . . . . . . .  	NUMBER	0003	
 SCR_MENU . . . . . . . . . . . .  	NUMBER	0001	
 SCR_MODES  . . . . . . . . . . .  	NUMBER	0002	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:56
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:17:01
                                                              Symbols-4
 
 

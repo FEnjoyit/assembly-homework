@@ -1,4 +1,4 @@
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-1
 
 
@@ -56,7 +56,7 @@
  = 0008                      C	SQ_RHALF    EQU 08H             ; ranks 0-4, Re
 				d's side of the river 
  = 0010                      C	SQ_BHALF    EQU 10H             ; ranks 5-9 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-2
 
 
@@ -114,7 +114,7 @@
 				oved 
  = 0002                      C	EV_LEFT     EQU 02H                 ; left butt
 				on pressed 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-3
 
 
@@ -172,7 +172,7 @@
  = 0014                      C	C_BTN_HOT   EQU 20 
  = 0015                      C	C_RTEXT     EQU 21 
  = 0016                      C	C_SOON      EQU 22                  ; tag of a 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-4
 
 
@@ -230,7 +230,7 @@
 				    ASSUME CS:CODESEG,DS:CODESEG,SS:STACKSEG 
 				 
  0000  0000			PSP_SEG     DW 0 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-5
 
 
@@ -288,7 +288,7 @@
  0116  54 68 65 20 6D 61 69	            DB 'The main menu comes first: New 
 				game, then Two players or Computer.',13,10 
        6E 20 6D 65 6E 75 20	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-6
 
 
@@ -346,7 +346,7 @@
        73 20 20 20 20 20 52	
        20 20 20 20 20 20 20	
        20 20 20 20 20 62 61	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-7
 
 
@@ -404,7 +404,7 @@
        73 74 61 6C 6C 3B 20	
        74 68 65 6E 20 46 31	
        32 20 73 68 6F 77 73	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-8
 
 
@@ -462,7 +462,7 @@
        74 61 6C 6C 65 64 2E	
        20 50 72 65 73 73 20	
        46 31 32 20 74 6F 20	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-9
 
 
@@ -520,7 +520,7 @@
        0A 24			
  0608  59 49 4A 49 41 4E 20	MSG_AT      DB 'YIJIAN is installed at segment 
 				$' 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-10
 
 
@@ -578,7 +578,7 @@
        79 62 6F 61 72 64 0D	
        0A 24			
  0720  61 67 61 69 6E 73 74	MSG_MD_AI   DB 'against the computer$'         
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-11
 
 
@@ -636,7 +636,7 @@
        0D 0A 24			
  0840  63 68 65 63 6B 0D 0A	MSG_S_CHECK DB 'check',13,10,'$' 
        24			
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-12
 
 
@@ -694,7 +694,7 @@
  095C  8C 06 0000 R		    MOV PSP_SEG,ES 
  0960  FC			    CLD 
  0961  E8 0D69 R		    CALL READ_OPTION 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-13
 
 
@@ -752,7 +752,7 @@
  09C9  CD 10			    INT 10H 
  09CB  8C C1			    MOV CX,ES 
  09CD  B8 ---- R		    MOV AX,RESSEG 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-14
 
 
@@ -810,7 +810,7 @@
  0A57  07			    POP ES 
  0A58  26: C7 06 002C 0000	    MOV WORD PTR ES:[2CH],0 
  0A5F				INS_NO_ENV: 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-15
 
 
@@ -868,7 +868,7 @@
  0ACE  8E C0			    MOV ES,AX 
  0AD0  B4 49			    MOV AH,49H 
  0AD2  CD 21			    INT 21H 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-16
 
 
@@ -926,7 +926,7 @@
  0B63  A2 0017 R		    MOV ST_FROM,AL 
  0B66  26: A0 0000 E		    MOV AL,ES:LAST_TO 
  0B6A  A2 0018 R		    MOV ST_TO,AL 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-17
 
 
@@ -984,7 +984,7 @@
  0BFC  BA 0740 R		    MOV DX,OFFSET MSG_LV_INT 
  0BFF  80 3E 000E R 01		    CMP ST_LEVEL,1 
  0C04  74 03			    JE ST_P1L 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-18
 
 
@@ -1042,7 +1042,7 @@
  0C8C  BA 0836 R		    MOV DX,OFFSET MSG_S_PLAY 
  0C8F  3C 01			    CMP AL,ST_CHECK 
  0C91  75 03			    JNE ST_P3 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-19
 
 
@@ -1100,7 +1100,7 @@
  0D0D  EB 1B			    JMP SHORT ST_PZ_END 
  0D0F				ST_PZ_LIST: 
  0D0F  8B 1E 0011 R		    MOV BX,ST_PZDONE 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-20
 
 
@@ -1158,7 +1158,7 @@
 				 
 				; AL = 0 (no option), 'U', 'S', '?' or 'X' (unk
 				nown) 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-21
 
 
@@ -1216,7 +1216,7 @@
  0DC6  32 C0			    XOR AL,AL 
  0DC8				RO_DONE: 
  0DC8  07			    POP ES 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-22
 
 
@@ -1274,7 +1274,7 @@
  0E0F  06			    PUSH ES 
  0E10  B8 3533			    MOV AX,3533H 
  0E13  CD 21			    INT 21H                         ; ES:BX = I
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-23
 
 
@@ -1332,7 +1332,7 @@
  0E4B  52			    PUSH DX 
  0E4C  BB 000A			    MOV BX,10 
  0E4F  33 C9			    XOR CX,CX 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-24
 
 
@@ -1390,7 +1390,7 @@
  0E8F  B3 10			    MOV BL,16 
  0E91  F6 F3			    DIV BL                          ; AL = rank
 				 + 2, AH = file + 2 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-25
 
 
@@ -1448,7 +1448,7 @@
 			     C	; one write leaves the previously selected gene
 				ration intact. 
 			     C	; File: 'YJR2', generation, checksum, then RECO
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-26
 
 
@@ -1506,7 +1506,7 @@
  1927  80 3D 00              C	    CMP BYTE PTR [DI],0 
  192A  75 FA                 C	    JNE BR_END 
  192C  C6 05 5C              C	    MOV BYTE PTR [DI],5CH 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-27
 
 
@@ -1564,7 +1564,7 @@
  1984  B4 3F                 C	    MOV AH,3FH 
  1986  BA 0EE5 R             C	    MOV DX,OFFSET BOOK_HDR 
  1989  B9 0971               C	    MOV CX,FILE_SIZE+1 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-28
 
 
@@ -1622,7 +1622,7 @@
  1A04  F8                    C	    CLC 
  1A05  C3                    C	    RET 
  1A06                        C	BF_COPY: 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-29
 
 
@@ -1680,7 +1680,7 @@
  1A7A                        C	BF_CLOSE: 
  1A7A  9D                    C	    POPF 
  1A7B                        C	BF_ERROR: 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-30
 
 
@@ -1738,13 +1738,13 @@
  1AF6  B0 02                 C	    MOV AL,2 
  1AF8  E9 0D65 R             C	    JMP EXIT_CODE 
 				 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Page     1-31
 
 
  1AFB				CODESEG ENDS 
 				    END START 
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Symbols-1
 
 
@@ -1802,7 +1802,7 @@ C_CHECK  . . . . . . . . . . . .  	NUMBER	000D
 C_DIM  . . . . . . . . . . . . .  	NUMBER	000C	
 C_EDGE . . . . . . . . . . . . .  	NUMBER	0006	
 C_FACE . . . . . . . . . . . . .  	NUMBER	0003	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Symbols-2
 
 
@@ -1860,7 +1860,7 @@ FS_SET . . . . . . . . . . . . .  	L NEAR	1960	CODESEG
 
 GAME_MODE  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 GAME_ON  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Symbols-3
 
 
@@ -1918,7 +1918,7 @@ MSG_CLOCKS . . . . . . . . . . .  	L BYTE	08C5	CODESEG
 MSG_CRLF . . . . . . . . . . . .  	L BYTE	0954	CODESEG
 MSG_FEN  . . . . . . . . . . . .  	L BYTE	0946	CODESEG
 MSG_HELP . . . . . . . . . . . .  	L BYTE	0343	CODESEG
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Symbols-4
 
 
@@ -1976,7 +1976,7 @@ NO_SQ  . . . . . . . . . . . . .  	NUMBER	0000
 OFFBOARD . . . . . . . . . . . .  	NUMBER	00FF	
 OLD_INT1C  . . . . . . . . . . .  	V DWORD	0000	RESSEG	External
 OLD_INT9 . . . . . . . . . . . .  	V DWORD	0000	RESSEG	External
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Symbols-5
 
 
@@ -2034,7 +2034,7 @@ SIGNATURE  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 SLOT_BYTES . . . . . . . . . . .  	NUMBER	0322	
 SQ_BHALF . . . . . . . . . . . .  	NUMBER	0010	
 SQ_BPALACE . . . . . . . . . . .  	NUMBER	0004	
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Symbols-6
 
 
@@ -2092,7 +2092,7 @@ ST_VISIBLE . . . . . . . . . . .  	L BYTE	0009	CODESEG
 UNINSTALL  . . . . . . . . . . .  	L NEAR	0A6B	CODESEG
 UN_BLOCKED . . . . . . . . . . .  	L NEAR	0A93	CODESEG
 UN_FOUND . . . . . . . . . . . .  	L NEAR	0A80	CODESEG
-Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:54
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 02:16:59
                                                              Symbols-7
 
 

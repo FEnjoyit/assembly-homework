@@ -1,24 +1,20 @@
 ; YJPZLIST.INC - the list of endgame challenges, included in YJMENU.ASM.
-; One line per level: "<di> n <guan>", on the right its length ("<yi bu
-; sha>", "<liang bu sha>") and "<tong guo>" once it has been passed.  The
-; first level not yet passed is selected when the list opens.
-    EXTRN PZ_LEVEL:BYTE,PZ_LIMITS:BYTE,PZ_DONE:WORD
+; One line per level: "<di> n <guan>" and the level's name, on the right
+; "<tong guo>" once it has been passed.  The first level not yet passed is
+; selected when the list opens.  The move limit shows on the board
+; ("<yi zou> 0/2 <bu>").
+    EXTRN PZ_LEVEL:BYTE,PZ_DONE:WORD,PZ_NAMES:WORD
 PZ_LINES    EQU 6                   ; = PZ_COUNT in YJPUZZLE.INC (tests check it)
-T_PZ1       DB GLYPH_TAG+G_DI,'1',GLYPH_TAG+G_GUAN,0
-T_PZ2       DB GLYPH_TAG+G_DI,'2',GLYPH_TAG+G_GUAN,0
-T_PZ3       DB GLYPH_TAG+G_DI,'3',GLYPH_TAG+G_GUAN,0
-T_PZ4       DB GLYPH_TAG+G_DI,'4',GLYPH_TAG+G_GUAN,0
-T_PZ5       DB GLYPH_TAG+G_DI,'5',GLYPH_TAG+G_GUAN,0
-T_PZ6       DB GLYPH_TAG+G_DI,'6',GLYPH_TAG+G_GUAN,0
-T_PASSED    DB ' ',GLYPH_X,G_TONG,GLYPH_X,G_GUO_P,0
-PZ_LABELS   DB PZ_LINES*12 DUP(0)
-PZ_ITEMS    DW 70,36,249,53,    T_PZ1,PZ_LABELS,START_PUZZLE,0
-            DW 70,55,249,72,    T_PZ2,PZ_LABELS+12,START_PUZZLE,0
-            DW 70,74,249,91,    T_PZ3,PZ_LABELS+24,START_PUZZLE,0
-            DW 70,93,249,110,   T_PZ4,PZ_LABELS+36,START_PUZZLE,0
-            DW 70,112,249,129,  T_PZ5,PZ_LABELS+48,START_PUZZLE,0
-            DW 70,131,249,148,  T_PZ6,PZ_LABELS+60,START_PUZZLE,0
-            DW 70,152,249,169,  T_BACK,T_ESC,ACT_PZ_BACK,0
+T_PASSED    DB GLYPH_X,G_TONG,GLYPH_X,G_GUO_P,0
+PZ_TITLES   DB PZ_LINES*16 DUP(0)   ; "<di> n <guan> <name>", put together
+PZ_LABELS   DB PZ_LINES*12 DUP(0)   ; by DRAW_PZ_BG
+PZ_ITEMS    DW 20,36,299,53,    PZ_TITLES,PZ_LABELS,START_PUZZLE,0
+            DW 20,55,299,72,    PZ_TITLES+16,PZ_LABELS+12,START_PUZZLE,0
+            DW 20,74,299,91,    PZ_TITLES+32,PZ_LABELS+24,START_PUZZLE,0
+            DW 20,93,299,110,   PZ_TITLES+48,PZ_LABELS+36,START_PUZZLE,0
+            DW 20,112,299,129,  PZ_TITLES+64,PZ_LABELS+48,START_PUZZLE,0
+            DW 20,131,299,148,  PZ_TITLES+80,PZ_LABELS+60,START_PUZZLE,0
+            DW 20,152,299,169,  T_BACK,T_ESC,ACT_PZ_BACK,0
 
 ; Mode list, Endgames: the list, the first level not yet passed selected.
 OPEN_PUZZLES PROC NEAR
@@ -57,7 +53,7 @@ SPZ_RET:
     RET
 START_PUZZLE ENDP
 
-; Title, and the text on the right of every level.
+; Title, and the texts on the left and on the right of every level.
 DRAW_PZ_BG PROC NEAR
     PUSH AX
     PUSH BX
@@ -70,18 +66,25 @@ DRAW_PZ_BG PROC NEAR
     XOR BX,BX
 DPB_NEXT:
     PUSH DI
-    MOV AL,PZ_LIMITS[BX]
-    MOV AH,GLYPH_TAG+G_LIANG        ; "two" of "mate in two"
-    CMP AL,2
-    JE DPB_COUNT
-    MOV AH,AL
-    ADD AH,GLYPH_TAG+G_N1-1
-DPB_COUNT:
-    MOV [DI],AH
-    MOV BYTE PTR [DI+1],GLYPH_TAG+G_BU
-    MOV BYTE PTR [DI+2],GLYPH_TAG+G_SHA
-    MOV BYTE PTR [DI+3],0
-    ADD DI,3
+    MOV DI,BX                       ; left: "<di> n <guan> <name>"
+    MOV CL,4
+    SHL DI,CL
+    ADD DI,OFFSET PZ_TITLES
+    MOV BYTE PTR [DI],GLYPH_TAG+G_DI
+    MOV AL,BL
+    ADD AL,'1'
+    MOV [DI+1],AL
+    MOV BYTE PTR [DI+2],GLYPH_TAG+G_GUAN
+    MOV BYTE PTR [DI+3],' '
+    ADD DI,4
+    PUSH BX
+    SHL BX,1
+    MOV SI,PZ_NAMES[BX]
+    POP BX
+    CALL APPEND
+    POP DI
+    PUSH DI                         ; right: "passed", or nothing
+    MOV BYTE PTR [DI],0
     MOV CL,BL
     MOV AX,1
     SHL AX,CL

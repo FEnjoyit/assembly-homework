@@ -51,6 +51,11 @@ GLYPHS = [
     # endgame challenges (残局闯关).  Glyphs from 128 on are written GLYPH_X, n.
     ('G_DI', '第'), ('G_CHENG', '成'), ('G_GONG', '功'), ('G_SHI_L', '失'),
     ('G_BAI', '败'), ('G_TONG', '通'), ('G_GUO_P', '过'),
+    # names of the endgame levels (tests/xqpuzzle.py)
+    ('G_GU', '孤'), ('G_KOU', '叩'), ('G_QUE_G', '阙'), ('G_TIAN', '天'), ('G_XING', '行'),
+    ('G_QIAN_T', '千'), ('G_LI', '里'), ('G_JING', '惊'), ('G_LEI', '雷'), ('G_QING', '请'),
+    ('G_JUN_K', '君'), ('G_RU', '入'), ('G_WENG', '瓮'), ('G_YI_Y', '易'), ('G_SHUI', '水'),
+    ('G_XIAO_X', '萧'), ('G_HONG_R', '虹'), ('G_GUAN_C', '贯'), ('G_RI', '日'),
 ]
 
 
