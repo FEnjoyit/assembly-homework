@@ -11,7 +11,7 @@ RESSEG SEGMENT PARA PUBLIC 'RES'
     PUBLIC BOARD,SQFLAGS,SIDE,KING_SQ,PLY,HIST,PIECE_GLYPH
     PUBLIC RULE_INIT,NEW_GAME,LOAD_FEN,WRITE_FEN,SQ_INDEX,SQ_SPLIT
     PUBLIC GEN_PSEUDO,GEN_LEGAL,MAKE_MOVE,UNMAKE_MOVE
-    PUBLIC IS_ATTACKED,IN_CHECK,GAME_STATUS,IS_LEGAL,MOVE_NOTE
+    PUBLIC LONG_CHECK,IS_ATTACKED,IN_CHECK,GAME_STATUS,IS_LEGAL,MOVE_NOTE
 
 BOARD       DB BOARD_BYTES DUP(OFFBOARD)
 SQFLAGS     DB BOARD_BYTES DUP(0)
@@ -888,7 +888,103 @@ IN_CHECK PROC NEAR
     RET
 IN_CHECK ENDP
 
-; AL = ST_PLAY, ST_CHECK, ST_MATE or ST_STALE for the side to move.
+; AL = 0 or the side losing by unilateral perpetual check.
+; Compare three cycles of even length, from 4 plies up to PLY/3.
+; The first non-capturing move may enter from a different square.
+; Only on a match, undo and replay the moves to verify every check.
+; UNMAKE_MOVE leaves HIST intact. No board copies or hashes are needed.
+LONG_CHECK PROC NEAR
+    XOR AX,AX
+    CMP PLY,12
+    JAE LC_BEGIN
+    RET
+LC_BEGIN:
+    PUSH BX
+    PUSH CX
+    PUSH DX
+    PUSH SI
+    PUSH DI
+    PUSH BP
+    PUSH ES
+    PUSH DS
+    POP ES
+    CLD
+    MOV DX,PLY
+    MOV BX,DX
+    SHL DX,1
+    ADD DX,BX
+    ADD DX,OFFSET HIST              ; end of played history
+    MOV BP,12                       ; cycle length in bytes
+LC_TRY:
+    MOV BX,DX
+    SUB BX,BP
+    SUB BX,BP
+    SUB BX,BP
+    CMP BX,OFFSET HIST
+    JB LC_NONE
+    MOV SI,BX
+    INC SI                          ; skip only the first source square
+    MOV DI,SI
+    ADD DI,BP
+    MOV CX,BP
+    SHL CX,1
+    DEC CX
+    REPE CMPSB
+    JNE LC_NEXT
+    MOV SI,BX
+LC_QUIET:
+    CMP BYTE PTR [SI+2],0
+    JNE LC_NONE                     ; no cycle can include a capture
+    ADD SI,3
+    CMP SI,DX
+    JB LC_QUIET
+    MOV DI,DX
+    MOV SI,DI
+LC_BACK:
+    CALL UNMAKE_MOVE
+    SUB SI,3
+    CMP SI,BX
+    JA LC_BACK
+    MOV CX,0101H                    ; CH = Red always checks, CL = Black
+LC_PLAY:
+    MOV AX,[SI]
+    CALL MAKE_MOVE
+    MOV DL,SIDE
+    CALL IN_CHECK
+    JC LC_STEP
+    CMP SIDE,BLACK
+    JE LC_RED
+    XOR CL,CL
+    JMP SHORT LC_STEP
+LC_RED:
+    XOR CH,CH
+LC_STEP:
+    ADD SI,3
+    CMP SI,DI
+    JB LC_PLAY
+    CMP CH,CL
+    JE LC_NONE                      ; neither or both: no unilateral loss
+    MOV AL,ST_RED_LONG
+    JA LC_DONE
+    MOV AL,ST_BLK_LONG
+    JMP SHORT LC_DONE
+LC_NEXT:
+    ADD BP,6
+    JMP LC_TRY
+LC_NONE:
+    XOR AL,AL
+LC_DONE:
+    POP ES
+    POP BP
+    POP DI
+    POP SI
+    POP DX
+    POP CX
+    POP BX
+    RET
+LONG_CHECK ENDP
+
+; Mate and stalemate take precedence over a repetition claim.
 GAME_STATUS PROC NEAR
     PUSH BX
     PUSH CX
@@ -911,6 +1007,14 @@ GS_FREE:
     JNZ GS_DONE
     MOV AL,ST_STALE
 GS_DONE:
+    CMP AL,ST_MATE
+    JAE GS_OUT
+    MOV BL,AL
+    CALL LONG_CHECK
+    OR AL,AL
+    JNZ GS_OUT
+    MOV AL,BL
+GS_OUT:
     POP DI
     POP DX
     POP CX

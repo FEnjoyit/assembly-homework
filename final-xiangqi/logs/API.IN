@@ -7,7 +7,7 @@ mov ax,[0026]
 push cs
 pop ds
 push ax
-mov ax,1ABD
+mov ax,1C8F
 push ax
 mov bp,sp
 mov ax,cx
@@ -47,11 +47,12 @@ r cx
 g=100
 g=3A0
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\MENU.BIN
 r bx
 0
@@ -71,11 +72,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0148
 g=100
@@ -83,11 +85,12 @@ r cx
 01C8
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0150
 g=100
@@ -101,11 +104,12 @@ r cx
 01D0
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\MNINC.BIN
 r bx
 0
@@ -128,11 +132,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0150
 g=100
@@ -140,23 +145,12 @@ r cx
 01D0
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
-r cx
-011C
-g=100
-r cx
-019C
-g=100
-d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
-d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\MODES.BIN
 r bx
 0
@@ -164,17 +158,62 @@ r cx
 FA00
 w a000:0
 r cx
-0150
+011C
 g=100
 r cx
-01D0
+019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+n d:\tests\yj\AILIST.BIN
+r bx
+0
+r cx
+FA00
+w a000:0
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+0101
+g=100
+r cx
+0181
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
 r cx
 011C
 g=100
@@ -182,35 +221,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
-r cx
-0150
-g=100
-r cx
-01D0
-g=100
-d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
-d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
-r cx
-011C
-g=100
-r cx
-019C
-g=100
-d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
-d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0150
 g=100
@@ -224,11 +240,63 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+0101
+g=100
+r cx
+0181
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 011C
 g=100
@@ -242,11 +310,12 @@ r cx
 0181
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0150
 g=100
@@ -260,11 +329,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\HELP.BIN
 r bx
 0
@@ -278,11 +348,12 @@ r cx
 01CB
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0148
 g=100
@@ -302,11 +373,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\OPEN.BIN
 r bx
 0
@@ -320,11 +392,12 @@ r cx
 0300
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014B
 g=100
@@ -398,11 +471,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\SELECT.BIN
 r bx
 0
@@ -416,11 +490,12 @@ r cx
 0181
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 011C
 g=100
@@ -446,11 +521,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\MATE.BIN
 r bx
 0
@@ -476,11 +552,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0116
 g=100
@@ -488,11 +565,12 @@ r cx
 0196
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014B
 g=100
@@ -536,11 +614,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 e 200 "3k5/9/9/9/9/9/9/9/9/r3K4 w" 0
 r di
 0200
@@ -548,11 +627,12 @@ r cx
 0300
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\CHECK.BIN
 r bx
 0
@@ -620,11 +700,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 e 200 "3k5/R8/9/9/9/9/9/9/9/4K4 b" 0
 r di
 0200
@@ -632,17 +713,1915 @@ r cx
 0300
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\STALE.BIN
 r bx
 0
 r cx
 FA00
 w a000:0
+e 200 "3k5/9/4R4/9/9/9/9/9/9/5K3 w" 0
+r di
+0200
+r cx
+0300
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+n d:\tests\yj\LONG.BIN
+r bx
+0
+r cx
+FA00
+w a000:0
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+0116
+g=100
+r cx
+0196
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+0114
+g=100
+r cx
+0194
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+0114
+g=100
+r cx
+0194
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+e 200 "5k3/9/9/9/9/9/9/3r5/9/3K5 w" 0
+r di
+0200
+r cx
+0300
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+e 200 "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w" 0
+r di
+0200
+r cx
+0300
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:4210 l E0
+d es:43D0 l 5
+d 40:49 l 1
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
+e 200 "3k5/R8/9/9/9/9/9/9/9/4K4 b" 0
+r di
+0200
+r cx
+0300
+g=100
 r cx
 0131
 g=100
@@ -650,11 +2629,12 @@ r cx
 01B1
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0131
 g=100
@@ -662,11 +2642,12 @@ r cx
 01B1
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 011C
 g=100
@@ -698,11 +2679,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014D
 g=100
@@ -794,11 +2776,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014D
 g=100
@@ -878,11 +2861,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014D
 g=100
@@ -956,11 +2940,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014D
 g=100
@@ -1040,11 +3025,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014B
 g=100
@@ -1166,11 +3152,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0150
 g=100
@@ -1214,11 +3201,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0148
 g=100
@@ -1250,11 +3238,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\OPENING.BIN
 r bx
 0
@@ -1274,11 +3263,12 @@ r cx
 018E
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\INC.BIN
 r bx
 0
@@ -1301,11 +3291,12 @@ r cx
 0194
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014D
 g=100
@@ -1361,18 +3352,20 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 g=3E0
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014D
 g=100
@@ -1422,11 +3415,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\SANDBOX.BIN
 r bx
 0
@@ -1455,11 +3449,12 @@ r cx
 01B1
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0116
 g=100
@@ -1467,11 +3462,12 @@ r cx
 0196
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0116
 g=100
@@ -1485,11 +3481,12 @@ r cx
 0196
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 011C
 g=100
@@ -1533,11 +3530,12 @@ r cx
 0193
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 014D
 g=100
@@ -1599,11 +3597,12 @@ r cx
 01B2
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0101
 g=100
@@ -1611,11 +3610,12 @@ r cx
 0181
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0114
 g=100
@@ -1623,11 +3623,12 @@ r cx
 0194
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\SBLEFT.BIN
 r bx
 0
@@ -1641,11 +3642,12 @@ r cx
 01D8
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\TXTB.BIN
 r bx
 0
@@ -1660,11 +3662,12 @@ r cx
 g=100
 g=3A0
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\REOPEN.BIN
 r bx
 0
@@ -1798,11 +3801,12 @@ r cx
 01D8
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\TXTC.BIN
 r bx
 0
@@ -1816,11 +3820,12 @@ r cx
 01D8
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0132
 g=100
@@ -1828,11 +3833,12 @@ r cx
 01B2
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\MENUG.BIN
 r bx
 0
@@ -1841,11 +3847,12 @@ FA00
 w a000:0
 g=3E0
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0101
 g=100
@@ -1853,18 +3860,20 @@ r cx
 0181
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 g=3E0
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0132
 g=100
@@ -1890,11 +3899,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 011C
 g=100
@@ -1902,11 +3912,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 r cx
 0132
 g=100
@@ -1926,11 +3937,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:2950 l E0
-d es:2B10 l 5
+d es:4210 l E0
+d es:43D0 l 5
 d 40:49 l 1
-d es:1BB0 l 4
-d es:20E0 l 8
+d es:2F00 l 4
+d es:3450 l 8
+d es:51E0 l 3
 n d:\tests\yj\TXTD.BIN
 r bx
 0

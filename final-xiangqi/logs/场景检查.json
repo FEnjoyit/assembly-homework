@@ -41,35 +41,47 @@
   }
  },
  {
-  "step": "reserved_ai_selected",
+  "step": "computer_selected",
   "checks": {
    "list_sel": true,
    "menu_msg": true
   }
  },
  {
-  "step": "reserved_ai_says_coming",
+  "step": "computer_list",
   "checks": {
    "screen": true,
    "list_sel": true,
-   "menu_msg": true,
    "game_on": true
   }
  },
  {
-  "step": "reserved_replay_selected",
+  "step": "computer_list_wraps",
   "checks": {
-   "list_sel": true,
-   "menu_msg": true
+   "screen": true,
+   "list_sel": true
   }
  },
  {
-  "step": "reserved_replay_says_coming",
+  "step": "computer_list_esc",
   "checks": {
    "screen": true,
    "list_sel": true,
-   "menu_msg": true,
    "game_on": true
+  }
+ },
+ {
+  "step": "computer_list_back",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "record_list",
+  "checks": {
+   "screen": true,
+   "list_sel": true
   }
  },
  {
@@ -204,6 +216,110 @@
   "checks": {
    "state": true,
    "check": true
+  }
+ },
+ {
+  "step": "cycle_red_8",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "cycle_red_11",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "cycle_red_12",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "perpetual_stops_play",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "sel": true
+  }
+ },
+ {
+  "step": "undo_perpetual",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "trial_perpetual",
+  "checks": {
+   "sandbox": true,
+   "state": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "leave_trial_perpetual",
+  "checks": {
+   "sandbox": true,
+   "state": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "cycle_black_8",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "cycle_black_11",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "cycle_black_12",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "cycle_quiet_8",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "cycle_quiet_11",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "cycle_quiet_12",
+  "checks": {
+   "state": true,
+   "ply": true,
+   "fen": true
   }
  },
  {
@@ -553,11 +669,32 @@
   }
  },
  {
-  "step": "mode_click_reserved",
+  "step": "mode_click_computer",
   "checks": {
    "screen": true,
    "list_sel": true,
-   "menu_msg": true,
+   "game_on": true
+  }
+ },
+ {
+  "step": "computer_pointer_selects",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "computer_right_button_back",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "mouse_record_list",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
    "game_on": true
   }
  },
@@ -829,6 +966,161 @@
    "ply": true,
    "fen": true,
    "last": true
+  }
+ },
+ {
+  "step": "computer_game_started",
+  "checks": {
+   "screen": true,
+   "game_on": true,
+   "game_mode": true,
+   "ai_level": true,
+   "ai_side": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "player_moved",
+  "checks": {
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "computer_answered",
+  "checks": {
+   "ply": true,
+   "fen_in": true,
+   "state": true
+  }
+ },
+ {
+  "step": "undo_takes_back_both",
+  "checks": {
+   "ply": true,
+   "fen": true,
+   "last": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "computer_turn_refuses_input",
+  "checks": {
+   "ply": true,
+   "sel": true,
+   "sandbox": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "undo_on_computer_turn",
+  "checks": {
+   "ply": true,
+   "fen": true,
+   "cursor": true
+  }
+ },
+ {
+  "step": "computer_waits_behind_menu",
+  "checks": {
+   "screen": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "computer_moves_after_menu",
+  "checks": {
+   "screen": true,
+   "ply": true,
+   "fen_in": true
+  }
+ },
+ {
+  "step": "hidden_on_computer_turn",
+  "checks": {
+   "visible": true,
+   "ply": true,
+   "game_mode": true,
+   "ai_level": true,
+   "ai_side": true
+  }
+ },
+ {
+  "step": "computer_waits_while_hidden",
+  "checks": {
+   "visible": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "computer_mates",
+  "checks": {
+   "visible": true,
+   "ply": true,
+   "fen_in": true,
+   "state": true
+  }
+ },
+ {
+  "step": "player_takes_black",
+  "checks": {
+   "screen": true,
+   "game_mode": true,
+   "ai_level": true,
+   "ai_side": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "computer_opens_as_red",
+  "checks": {
+   "ply": true,
+   "fen_in": true
+  }
+ },
+ {
+  "step": "settings_leave_game_intact",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "ai_level": true,
+   "ai_side": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "advanced_confirm",
+  "checks": {
+   "screen": true,
+   "menu_confirm": true
+  }
+ },
+ {
+  "step": "advanced_player_red",
+  "checks": {
+   "screen": true,
+   "ai_level": true,
+   "ai_side": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "advanced_player_black",
+  "checks": {
+   "screen": true,
+   "ai_level": true,
+   "ai_side": true,
+   "ply": true
+  }
+ },
+ {
+  "step": "advanced_opening",
+  "checks": {
+   "ply": true,
+   "state": true
   }
  }
 ]

@@ -1,4 +1,4 @@
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-1
 
 
@@ -56,7 +56,7 @@
        1C 84			
  0090  1A 84 29 FC 28 84 48	    DB 01AH,084H,029H,0FCH,028H,084H,048H,084H,
 				008H,084H,008H,0FCH,008H,084H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-2
 
 
@@ -114,7 +114,7 @@
        23 18			
  0150  41 00 01 00 7F FC 01	    DB 041H,000H,001H,000H,07FH,0FCH,001H,000H,
 				001H,000H,001H,000H,001H,000H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-3
 
 
@@ -172,7 +172,7 @@
        24 48			
  0210  27 C8 24 48 24 48 27	    DB 027H,0C8H,024H,048H,024H,048H,027H,0C8H,
 				020H,008H,020H,028H,020H,010H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-4
 
 
@@ -230,7 +230,7 @@
        1F F0			
  02D0  01 00 01 00 7F FC 01	    DB 001H,000H,001H,000H,07FH,0FCH,001H,000H,
 				001H,000H,001H,000H,000H,000H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-5
 
 
@@ -288,7 +288,7 @@
        7F FC			
  0390  00 00 00 00 00 00 00	    DB 000H,000H,000H,000H,000H,000H,000H,000H,
 				000H,000H,000H,000H,000H,000H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-6
 
 
@@ -346,7 +346,7 @@
        7E 00			
  0450  02 00 02 00 02 00 02	    DB 002H,000H,002H,000H,002H,000H,002H,004H,
 				002H,004H,002H,004H,001H,0FCH,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-7
 
 
@@ -404,7 +404,7 @@
        11 48			
  0510  1F 48 11 48 11 48 1F	    DB 01FH,048H,011H,048H,011H,048H,01FH,048H,
 				011H,008H,011H,028H,013H,010H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-8
 
 
@@ -462,7 +462,7 @@
        48 88			
  05D0  48 90 58 50 68 50 48	    DB 048H,090H,058H,050H,068H,050H,048H,020H,
 				008H,050H,008H,088H,00BH,006H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-9
 
 
@@ -520,7 +520,7 @@
        14 40			
  0690  10 40 60 40 20 A0 20	    DB 010H,040H,060H,040H,020H,0A0H,020H,0A0H,
 				021H,010H,022H,008H,004H,004H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-10
 
 
@@ -578,7 +578,7 @@
        08 68			
  0750  11 20 20 A4 79 FE 00	    DB 011H,020H,020H,0A4H,079H,0FEH,000H,020H,
 				00CH,050H,070H,088H,003H,006H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-11
 
 
@@ -636,7 +636,7 @@
        44 84			
  0810  44 84 44 FC 7C 84 00	    DB 044H,084H,044H,0FCH,07CH,084H,000H,084H,
 				001H,004H,002H,014H,004H,008H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-12
 
 
@@ -694,7 +694,7 @@
        1C 90			
  08D0  1A 90 2A 90 28 90 48	    DB 01AH,090H,02AH,090H,028H,090H,048H,092H,
 				008H,092H,009H,012H,00AH,00EH,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-13
 
 
@@ -752,7 +752,7 @@
        01 00			
  0990  7F FC 01 00 02 80 04	    DB 07FH,0FCH,001H,000H,002H,080H,004H,040H,
 				008H,020H,010H,010H,060H,00CH,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-14
 
 
@@ -810,7 +810,7 @@
        10 08			
  0A50  30 08 53 FE 11 08 10	    DB 030H,008H,053H,0FEH,011H,008H,010H,088H,
 				010H,088H,010H,028H,010H,010H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-15
 
 
@@ -868,7 +868,7 @@
        11 10			
  0B10  11 10 1F F0 01 00 7F	    DB 011H,010H,01FH,0F0H,001H,000H,07FH,0FCH,
 				001H,000H,001H,000H,001H,000H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-16
 
 
@@ -926,7 +926,7 @@
        00 80			
  0BD0  00 80 00 80 00 80 00	    DB 000H,080H,000H,080H,000H,080H,000H,080H,
 				002H,080H,001H,000H,000H,000H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-17
 
 
@@ -984,7 +984,7 @@
        32 FE			
  0C90  52 92 12 92 12 FE 12	    DB 052H,092H,012H,092H,012H,0FEH,012H,092H,
 				01EH,092H,011H,012H,002H,016H,000H,000H 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Page     1-18
 
 
@@ -1035,9 +1035,205 @@
 				014H,048H,012H,024H,022H,024H,000H,000H 
        00 14 48 12 24 22 24	
        00 00			
- 0D40				RESSEG ENDS 
+				; 106 G_CHU_B U+521D 
+ 0D40  00 00 10 00 08 08 09	    DB 000H,000H,010H,000H,008H,008H,009H,0FCH,
+				07CH,048H,008H,048H,012H,048H,014H,048H 
+       FC 7C 48 08 48 12 48	
+       14 48			
+ 0D50  38 48 54 48 12 88 10	    DB 038H,048H,054H,048H,012H,088H,010H,088H,
+				011H,008H,012H,028H,014H,010H,000H,000H 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
+                                                             Page     1-19
+
+
+       88 11 08 12 28 14 10	
+       00 00			
+				; 107 G_JI_J U+7EA7 
+ 0D60  00 00 08 00 0B F8 10	    DB 000H,000H,008H,000H,00BH,0F8H,010H,088H,
+				010H,088H,024H,090H,078H,09CH,008H,084H 
+       88 10 88 24 90 78 9C	
+       08 84			
+ 0D70  10 C4 24 A8 78 A8 01	    DB 010H,0C4H,024H,0A8H,078H,0A8H,001H,010H,
+				00DH,030H,072H,048H,004H,086H,000H,000H 
+       10 0D 30 72 48 04 86	
+       00 00			
+				; 108 G_ZHI U+6267 
+ 0D80  00 00 08 40 08 40 08	    DB 000H,000H,008H,040H,008H,040H,008H,040H,
+				07EH,0F8H,008H,048H,008H,048H,00AH,048H 
+       40 7E F8 08 48 08 48	
+       0A 48			
+ 0D90  0C C8 18 48 68 48 08	    DB 00CH,0C8H,018H,048H,068H,048H,008H,0AAH,
+				008H,08AH,029H,006H,012H,002H,000H,000H 
+       AA 08 8A 29 06 12 02	
+       00 00			
+				; 109 G_XIAN U+5148 
+ 0DA0  00 00 01 00 11 00 11	    DB 000H,000H,001H,000H,011H,000H,011H,000H,
+				01FH,0F8H,021H,000H,041H,000H,001H,000H 
+       00 1F F8 21 00 41 00	
+       01 00			
+ 0DB0  7F FC 04 80 04 80 04	    DB 07FH,0FCH,004H,080H,004H,080H,004H,080H,
+				008H,084H,010H,084H,060H,07CH,000H,000H 
+       80 08 84 10 84 60 7C	
+       00 00			
+				; 110 G_DIAN_D U+7535 
+ 0DC0  00 00 02 00 02 00 02	    DB 000H,000H,002H,000H,002H,000H,002H,000H,
+				07FH,0F0H,042H,010H,042H,010H,07FH,0F0H 
+       00 7F F0 42 10 42 10	
+       7F F0			
+ 0DD0  42 10 42 10 7F F0 42	    DB 042H,010H,042H,010H,07FH,0F0H,042H,014H,
+				002H,004H,002H,004H,001H,0FCH,000H,000H 
+       14 02 04 02 04 01 FC	
+       00 00			
+				; 111 G_NAO U+8111 
+ 0DE0  00 00 00 40 3C 30 24	    DB 000H,000H,000H,040H,03CH,030H,024H,010H,
+				025H,0FEH,03CH,000H,024H,048H,025H,02AH 
+       10 25 FE 3C 00 24 48	
+       25 2A			
+ 0DF0  3D 12 25 12 25 2A 25	    DB 03DH,012H,025H,012H,025H,02AH,025H,04AH,
+				025H,002H,055H,0FEH,049H,002H,000H,000H 
+       4A 25 02 55 FE 49 02	
+       00 00			
+				; 112 G_SI U+601D 
+ 0E00  00 00 1F F0 11 10 11	    DB 000H,000H,01FH,0F0H,011H,010H,011H,010H,
+				01FH,0F0H,011H,010H,011H,010H,01FH,0F0H 
+       10 1F F0 11 10 11 10	
+       1F F0			
+ 0E10  00 00 09 08 28 84 28	    DB 000H,000H,009H,008H,028H,084H,028H,096H,
+				028H,014H,047H,0F0H,000H,000H,000H,000H 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
+                                                             Page     1-20
+
+
+       96 28 14 47 F0 00 00	
+       00 00			
+				; 113 G_KAO U+8003 
+ 0E20  00 00 02 00 02 08 3F	    DB 000H,000H,002H,000H,002H,008H,03FH,0D0H,
+				002H,020H,002H,040H,07FH,0FCH,001H,000H 
+       D0 02 20 02 40 7F FC	
+       01 00			
+ 0E30  07 F8 1A 00 67 F0 00	    DB 007H,0F8H,01AH,000H,067H,0F0H,000H,010H,
+				000H,010H,001H,020H,000H,0C0H,000H,000H 
+       10 00 10 01 20 00 C0	
+       00 00			
+				; 114 G_GAO U+9AD8 
+ 0E40  00 00 01 00 7F FC 00	    DB 000H,000H,001H,000H,07FH,0FCH,000H,000H,
+				00FH,0E0H,008H,020H,00FH,0E0H,000H,000H 
+       00 0F E0 08 20 0F E0	
+       00 00			
+ 0E50  3F F8 20 08 27 C8 24	    DB 03FH,0F8H,020H,008H,027H,0C8H,024H,048H,
+				027H,0C8H,020H,008H,020H,038H,000H,000H 
+       48 27 C8 20 08 20 38	
+       00 00			
+				; 115 G_NAN U+96BE 
+ 0E60  00 00 00 A0 00 90 79	    DB 000H,000H,000H,0A0H,000H,090H,079H,000H,
+				009H,0FEH,00BH,010H,04DH,010H,029H,0FCH 
+       00 09 FE 0B 10 4D 10	
+       29 FC			
+ 0E70  11 10 11 10 19 FC 25	    DB 011H,010H,011H,010H,019H,0FCH,025H,010H,
+				041H,010H,001H,0FEH,001H,000H,000H,000H 
+       10 41 10 01 FE 01 00	
+       00 00			
+				; 116 G_DU U+5EA6 
+ 0E80  00 00 00 80 00 40 1F	    DB 000H,000H,000H,080H,000H,040H,01FH,0FEH,
+				011H,010H,01FH,0FEH,011H,010H,011H,0F0H 
+       FE 11 10 1F FE 11 10	
+       11 F0			
+ 0E90  10 00 17 F8 11 10 10	    DB 010H,000H,017H,0F8H,011H,010H,010H,0A0H,
+				020H,040H,021H,0B0H,046H,00CH,000H,000H 
+       A0 20 40 21 B0 46 0C	
+       00 00			
+				; 117 G_SHI_K U+59CB 
+ 0EA0  00 00 10 20 10 20 10	    DB 000H,000H,010H,020H,010H,020H,010H,040H,
+				07EH,048H,012H,084H,013H,0FEH,022H,002H 
+       40 7E 48 12 84 13 FE	
+       22 02			
+ 0EB0  24 00 14 FC 08 84 16	    DB 024H,000H,014H,0FCH,008H,084H,016H,084H,
+				012H,084H,020H,0FCH,040H,084H,000H,000H 
+       84 12 84 20 FC 40 84	
+       00 00			
+				; 118 G_CHANG U+957F 
+ 0EC0  00 00 08 20 08 40 08	    DB 000H,000H,008H,020H,008H,040H,008H,080H,
+				009H,000H,00AH,000H,008H,000H,07FH,0FCH 
+       80 09 00 0A 00 08 00	
+       7F FC			
+ 0ED0  09 00 08 80 08 40 08	    DB 009H,000H,008H,080H,008H,040H,008H,020H,
+				009H,010H,00AH,00CH,00CH,000H,000H,000H 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
+                                                             Page     1-21
+
+
+       20 09 10 0A 0C 0C 00	
+       00 00			
+				; 119 G_FU_L U+8D1F 
+ 0EE0  00 00 04 00 04 00 0F	    DB 000H,000H,004H,000H,004H,000H,00FH,0E0H,
+				008H,040H,010H,080H,02FH,0F0H,008H,010H 
+       E0 08 40 10 80 2F F0	
+       08 10			
+ 0EF0  09 10 09 10 09 10 09	    DB 009H,010H,009H,010H,009H,010H,009H,010H,
+				002H,080H,004H,060H,038H,018H,000H,000H 
+       10 02 80 04 60 38 18	
+       00 00			
+				; 120 G_BAO U+4FDD 
+ 0F00  00 00 08 00 09 FC 09	    DB 000H,000H,008H,000H,009H,0FCH,009H,004H,
+				011H,004H,011H,004H,031H,0FCH,050H,020H 
+       04 11 04 11 04 31 FC	
+       50 20			
+ 0F10  13 FE 10 20 10 70 10	    DB 013H,0FEH,010H,020H,010H,070H,010H,0A8H,
+				011H,024H,012H,022H,010H,020H,000H,000H 
+       A8 11 24 12 22 10 20	
+       00 00			
+				; 121 G_CUN U+5B58 
+ 0F20  00 00 02 00 02 00 7F	    DB 000H,000H,002H,000H,002H,000H,07FH,0FCH,
+				004H,000H,005H,0F8H,008H,010H,008H,020H 
+       FC 04 00 05 F8 08 10	
+       08 20			
+ 0F30  18 20 2F FC 48 20 08	    DB 018H,020H,02FH,0FCH,048H,020H,008H,020H,
+				008H,020H,008H,0A0H,008H,040H,000H,000H 
+       20 08 20 08 A0 08 40	
+       00 00			
+				; 122 G_SHAN_D U+5220 
+ 0F40  00 00 00 02 1D C2 15	    DB 000H,000H,000H,002H,01DH,0C2H,015H,052H,
+				015H,052H,015H,052H,015H,052H,07FH,0F2H 
+       52 15 52 15 52 15 52	
+       7F F2			
+ 0F50  15 52 15 52 15 52 15	    DB 015H,052H,015H,052H,015H,052H,015H,052H,
+				025H,042H,026H,04AH,04CH,0C4H,000H,000H 
+       52 25 42 26 4A 4C C4	
+       00 00			
+				; 123 G_CHU_D U+9664 
+ 0F60  00 00 00 20 7C 20 44	    DB 000H,000H,000H,020H,07CH,020H,044H,050H,
+				048H,088H,04BH,006H,050H,0F8H,048H,020H 
+       50 48 88 4B 06 50 F8	
+       48 20			
+ 0F70  44 20 47 FE 64 20 59	    DB 044H,020H,047H,0FEH,064H,020H,059H,028H,
+				042H,024H,044H,0A2H,040H,040H,000H,000H 
+       28 42 24 44 A2 40 40	
+       00 00			
+				; 124 G_ZI_D U+81EA 
+ 0F80  00 00 02 00 02 00 04	    DB 000H,000H,002H,000H,002H,000H,004H,000H,
+				01FH,0F0H,010H,010H,010H,010H,01FH,0F0H 
+       00 1F F0 10 10 10 10	
+       1F F0			
+ 0F90  10 10 10 10 1F F0 10	    DB 010H,010H,010H,010H,01FH,0F0H,010H,010H,
+				010H,010H,01FH,0F0H,010H,010H,000H,000H 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
+                                                             Page     1-22
+
+
+       10 10 10 1F F0 10 10	
+       00 00			
+				; 125 G_KONG U+7A7A 
+ 0FA0  00 00 02 00 01 00 3F	    DB 000H,000H,002H,000H,001H,000H,03FH,0FCH,
+				020H,008H,044H,040H,008H,020H,010H,010H 
+       FC 20 08 44 40 08 20	
+       10 10			
+ 0FB0  20 08 1F F0 01 00 01	    DB 020H,008H,01FH,0F0H,001H,000H,001H,000H,
+				001H,000H,001H,000H,07FH,0FCH,000H,000H 
+       00 01 00 01 00 7F FC	
+       00 00			
+ 0FC0				RESSEG ENDS 
 				    END 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:43
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:04
                                                              Symbols-1
 
 
@@ -1045,7 +1241,7 @@ Segments and Groups:
 
                 N a m e         	Length	 Align	Combine Class
 
-RESSEG . . . . . . . . . . . . .  	0D40	PARA	PUBLIC	'RES'
+RESSEG . . . . . . . . . . . . .  	0FC0	PARA	PUBLIC	'RES'
 
 Symbols:            
 
@@ -1056,11 +1252,11 @@ GLYPHS . . . . . . . . . . . . .  	L BYTE	0000	RESSEG	Global
 @FILENAME  . . . . . . . . . . .  	TEXT  YJFONT		
 
 
-    327 Source  Lines
-    327 Total   Lines
+    387 Source  Lines
+    387 Total   Lines
       5 Symbols
 
-  51190 + 422314 Bytes symbol space free
+  51190 + 389546 Bytes symbol space free
 
       0 Warning Errors
       0 Severe  Errors

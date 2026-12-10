@@ -1,11 +1,19 @@
-; YJPERFT.ASM - test driver for YJRULE.ASM.  Reads commands from standard
-; input (one per line) and prints the results to standard output:
+; YJPERFT.ASM - test driver for YJRULE.ASM and YJAI.ASM.  Reads commands
+; from standard input (one per line) and prints the results to standard
+; output:
 ;   P <depth> <fen>   PERFT <depth> <leaf nodes>
 ;   L <fen>           FEN <fen as written back>
 ;                     STATUS <0 play, 1 check, 2 mate, 3 stalemate>
 ;                     MOVES <n>
 ;                     <from><to> <notation bytes in hex>   (n lines)
 ;                     END
+;   A <level> <seed> <fen>
+;                     AI <from><to> <score> <nodes> <timer ticks used>
+;                     (AI NONE without a legal move)
+;   G <red level> <black level> <seed> <max plies> <fen>
+;                     the computer plays both sides from <fen>:
+;                     GM <from><to> <score> <nodes>   (one line per ply)
+;                     GEND <plies> <status of the side to move>
 ; A FEN that does not load prints ERROR.
     INCLUDE YJDEFS.INC
 
@@ -13,8 +21,18 @@ RESSEG SEGMENT PARA PUBLIC 'RES'
     ASSUME CS:RESSEG,DS:RESSEG,ES:RESSEG
     EXTRN RULE_INIT:NEAR,LOAD_FEN:NEAR,WRITE_FEN:NEAR,GEN_LEGAL:NEAR
     EXTRN MAKE_MOVE:NEAR,UNMAKE_MOVE:NEAR,GAME_STATUS:NEAR,MOVE_NOTE:NEAR
+    EXTRN SIDE:BYTE
+    EXTRN AI_CHOOSE:NEAR,AI_LEVEL:BYTE,AI_SEED:WORD,AI_SCORE:WORD,AI_NODES:WORD
 
 IN_LEN      DW 0
+G_LEVELS    DB 0,0                  ; G: level of Red, of Black
+G_MAX       DW 0
+G_PLIES     DW 0
+T_START     DW 0
+TXT_AI      DB 'AI ',0
+TXT_NONE    DB 'NONE',0
+TXT_GM      DB 'GM ',0
+TXT_GEND    DB 'GEND ',0
 LINE        DB 128 DUP(0)
 FEN_TEXT    DB 128 DUP(0)
 NOTE_BUF    DB 16 DUP(0)
@@ -51,6 +69,14 @@ NEXT_LINE:
     MOV AL,LINE
     CMP AL,'P'
     JE DO_PERFT
+    CMP AL,'A'
+    JNE NOT_AI
+    JMP DO_AI
+NOT_AI:
+    CMP AL,'G'
+    JNE NOT_GAME
+    JMP DO_GAME
+NOT_GAME:
     CMP AL,'L'
     JNE NEXT_LINE
     JMP DO_LIST
@@ -159,6 +185,167 @@ PRINT_ERROR:
     CALL NEWLINE
     POP SI
     JMP NEXT_LINE
+
+; A <level> <seed> <fen>: the computer's choice in that position.
+DO_AI:
+    MOV DI,OFFSET LINE+1
+    CALL GET_NUM
+    MOV AI_LEVEL,AL
+    CALL GET_NUM
+    MOV AI_SEED,AX
+    CALL SKIP_SPACES
+    PUSH SI
+    MOV SI,DI
+    CALL LOAD_FEN
+    POP SI
+    JNC DA_RUN
+    JMP PRINT_ERROR
+DA_RUN:
+    PUSH SI
+    MOV SI,OFFSET TXT_AI
+    CALL PUT_STR
+    CALL GET_TICKS
+    MOV T_START,AX
+    CALL AI_CHOOSE
+    JC DA_NONE
+    CALL PUT_MOVE_SCORE
+    MOV AL,' '
+    CALL PUT_CHAR
+    CALL GET_TICKS
+    SUB AX,T_START
+    XOR DX,DX
+    CALL PUT_DEC32
+    JMP SHORT DA_END
+DA_NONE:
+    MOV SI,OFFSET TXT_NONE
+    CALL PUT_STR
+DA_END:
+    CALL NEWLINE
+    POP SI
+    JMP NEXT_LINE
+
+; G <red level> <black level> <seed> <max plies> <fen>: a whole game of the
+; computer against itself.
+DO_GAME:
+    MOV DI,OFFSET LINE+1
+    CALL GET_NUM
+    MOV G_LEVELS,AL
+    CALL GET_NUM
+    MOV G_LEVELS+1,AL
+    CALL GET_NUM
+    MOV AI_SEED,AX
+    CALL GET_NUM
+    MOV G_MAX,AX
+    CALL SKIP_SPACES
+    PUSH SI
+    MOV SI,DI
+    CALL LOAD_FEN
+    POP SI
+    JNC DG_RUN
+    JMP PRINT_ERROR
+DG_RUN:
+    PUSH SI
+    MOV G_PLIES,0
+DG_PLY:
+    CALL GAME_STATUS
+    CMP AL,ST_MATE
+    JAE DG_END
+    MOV AX,G_PLIES
+    CMP AX,G_MAX
+    JAE DG_END
+    MOV AL,G_LEVELS                 ; the level of the side to move
+    CMP SIDE,0
+    JE DG_LEVEL
+    MOV AL,G_LEVELS+1
+DG_LEVEL:
+    MOV AI_LEVEL,AL
+    CALL AI_CHOOSE
+    JC DG_END
+    MOV SI,OFFSET TXT_GM
+    CALL PUT_STR
+    CALL PUT_MOVE_SCORE
+    CALL NEWLINE
+    CALL MAKE_MOVE
+    INC G_PLIES
+    JMP DG_PLY
+DG_END:
+    MOV SI,OFFSET TXT_GEND
+    CALL PUT_STR
+    MOV AX,G_PLIES
+    XOR DX,DX
+    CALL PUT_DEC32
+    MOV AL,' '
+    CALL PUT_CHAR
+    CALL GAME_STATUS
+    ADD AL,'0'
+    CALL PUT_CHAR
+    CALL NEWLINE
+    POP SI
+    JMP NEXT_LINE
+
+; AL = from, AH = to: "<from><to> <score> <nodes>".  AX is kept.
+PUT_MOVE_SCORE PROC NEAR
+    PUSH AX
+    PUSH DX
+    CALL PUT_SQUARE
+    MOV AL,AH
+    CALL PUT_SQUARE
+    MOV AL,' '
+    CALL PUT_CHAR
+    MOV AX,AI_SCORE
+    OR AX,AX
+    JNS PMS_POSITIVE
+    PUSH AX
+    MOV AL,'-'
+    CALL PUT_CHAR
+    POP AX
+    NEG AX
+PMS_POSITIVE:
+    XOR DX,DX
+    CALL PUT_DEC32
+    MOV AL,' '
+    CALL PUT_CHAR
+    MOV AX,AI_NODES
+    XOR DX,DX
+    CALL PUT_DEC32
+    POP DX
+    POP AX
+    RET
+PUT_MOVE_SCORE ENDP
+
+; DI -> text: skips spaces and reads an unsigned decimal number into AX;
+; DI is left after it.
+GET_NUM PROC NEAR
+    PUSH BX
+    PUSH DX
+    CALL SKIP_SPACES
+    XOR AX,AX
+GN_DIGIT:
+    MOV BL,[DI]
+    SUB BL,'0'
+    CMP BL,9
+    JA GN_DONE
+    MOV DX,10
+    MUL DX
+    XOR BH,BH
+    ADD AX,BX
+    INC DI
+    JMP GN_DIGIT
+GN_DONE:
+    POP DX
+    POP BX
+    RET
+GET_NUM ENDP
+
+; AX = low word of the BIOS timer tick count.
+GET_TICKS PROC NEAR
+    PUSH ES
+    MOV AX,40H
+    MOV ES,AX
+    MOV AX,ES:[6CH]
+    POP ES
+    RET
+GET_TICKS ENDP
 
 ; CX = depth (1 or more) -> DX:AX = leaf nodes of the side to move.
 PERFT PROC NEAR

@@ -17,11 +17,18 @@
 ; the clock of the side to move in the game keeps running.  Trial moves
 ; simply go on the move history after the game's own moves, so leaving is
 ; taking them all back.
+;
+; Against the computer (YJAI.ASM) the timer handler makes the computer's
+; move about half a second after its turn has come, so the player sees
+; their own move first.  It waits while the board is hidden or a menu is
+; up.  Undo takes back the computer's reply and the player's move
+; together; the sandbox opens only on the player's turn.
     INCLUDE YJDEFS.INC
     INCLUDE YJGLYPH.INC
 
 START_CURSOR EQU 49H                ; h2, Red's right-hand cannon
 GUARD_TICKS EQU 18                  ; about 1 s, longer than the typematic delay
+AI_DELAY    EQU 9                   ; ticks before the computer moves, 0.5 s
 
 RESSEG SEGMENT PARA PUBLIC 'RES'
     ASSUME CS:RESSEG,DS:RESSEG
@@ -36,14 +43,15 @@ RESSEG SEGMENT PARA PUBLIC 'RES'
     EXTRN MOUSE_RESTORE:NEAR,MOUSE_HIDE:NEAR,MOUSE_SHOW:NEAR
     EXTRN SCREEN:BYTE,GAME_ON:BYTE,GAME_MODE:BYTE
     EXTRN POPUP_SCREEN:NEAR,OPEN_MENU:NEAR,MENU_KEY:NEAR,REDRAW_SCREEN:NEAR
+    EXTRN AI_CHOOSE:NEAR,AI_LEVEL:BYTE,AI_SIDE:BYTE,AI_WAIT:BYTE,AI_SEED:WORD
     PUBLIC SIGNATURE,OLD_INT9,OLD_INT1C,NEW_INT9,NEW_INT1C,RES_API
     PUBLIC VISIBLE,CUR_SQ,SEL_SQ,HINT_N,HINTS,LAST_FROM,LAST_TO,CHECK_SQ
     PUBLIC GAME_STATE,CONFIRM_NEW,NOTE_TXT,CLOCK,SND_PTR,POP_TICKS
     PUBLIC SANDBOX,SB_START
-    PUBLIC BUSY,STACK_TOP,KEY_ACTION,BOARD_HIDE,RESET_GAME
+    PUBLIC BUSY,STACK_TOP,KEY_ACTION,BOARD_HIDE,RESET_GAME,IS_AI_TURN
     PUBLIC SOUND_START,SND_MOVE,SND_BAD,SND_POP
 
-SIGNATURE   DB 'YIJIAN10'           ; found again through the INT 09H vector
+SIGNATURE   DB 'YIJIAN11'           ; found again through the INT 09H vector
 OLD_INT9    DD 0
 OLD_INT1C   DD 0
 VISIBLE     DB 0                    ; 1 = board on screen
@@ -120,7 +128,7 @@ SND_POP     DB 1
 TEXT_SAVE   DB 4000 DUP(0)          ; 80x25 text page under the board
 ; Work stack of the keyboard, timer and mouse handlers.  BUSY keeps them
 ; from ever running at the same time, so they can share it.
-WORK_STACK  DB 512 DUP(0)
+WORK_STACK  DB 768 DUP(0)
 STACK_TOP   LABEL WORD
 
 ; ------------------------------------------------------------------
@@ -273,6 +281,16 @@ KEY_ACTION PROC NEAR
     JE KA_GAME
     JMP MENU_KEY
 KA_GAME:
+    CMP SANDBOX,0
+    JNE KA_NORMAL
+    CMP GAME_MODE,MODE_REPLAY
+    JNE KA_LIVE
+    JMP REPLAY_KEY
+KA_LIVE:
+    CMP AL,K_S
+    JNE KA_NORMAL
+    JMP OPEN_BOOK
+KA_NORMAL:
     CMP AL,K_N
     JNE KA_NOT_N
     JMP NEW_GAME_KEY
@@ -312,6 +330,10 @@ KA_DISPATCH:
     JE KA_RESTART
     RET
 KA_MENU:
+    CMP GAME_MODE,MODE_REPLAY
+    JNE KA_MENU_OK
+    RET
+KA_MENU_OK:
     JMP OPEN_MENU                   ; the game waits, its clock too
 KA_SANDBOX:
     JMP SANDBOX_KEY
@@ -338,6 +360,8 @@ KEY_ACTION ENDP
 BOARD_ACTION PROC NEAR
     CMP GAME_STATE,ST_MATE
     JAE BA_BAD                      ; game over: only undo or a new game
+    CALL IS_AI_TURN
+    JC BA_BAD                       ; the computer's pieces are not ours
     MOV BL,CUR_SQ
     XOR BH,BH
     MOV AL,BOARD[BX]
@@ -441,14 +465,26 @@ PM_SOUND:
 PLAY_MOVE ENDP
 
 ; U / Backspace: take back the last move; in the sandbox only trial moves.
+; Against the computer: back to the player's turn, that is the computer's
+; reply and the player's move (or only the player's move while the
+; computer has not answered yet).
 DO_UNDO PROC NEAR
+    MOV CX,1                        ; CX = moves to take back
     MOV AX,PLY
     CMP SANDBOX,0
-    JE DU_FLOOR
+    JE DU_GAME
     SUB AX,SB_START                 ; trial moves on the board
+    JMP SHORT DU_FLOOR
+DU_GAME:
+    CMP GAME_MODE,MODE_AI
+    JNE DU_FLOOR
+    MOV DL,SIDE
+    CMP DL,AI_SIDE
+    JE DU_FLOOR                     ; the computer to move: one is enough
+    INC CX
 DU_FLOOR:
-    OR AX,AX
-    JNZ DU_GO
+    CMP AX,CX
+    JAE DU_GO
     MOV SI,OFFSET SND_BAD
     JMP SOUND_START
 DU_GO:
@@ -459,12 +495,15 @@ DU_GO:
     CALL ADD_DIRTY
     MOV BL,LAST_TO
     CALL ADD_DIRTY
+DU_TAKE:
     CALL UNMAKE_MOVE                ; AL = from, AH = to
     MOV BL,AL
     CALL ADD_DIRTY
     MOV BL,AH
     CALL ADD_DIRTY
+    LOOP DU_TAKE
     MOV CUR_SQ,AL                   ; cursor back on the piece
+    MOV AI_WAIT,AI_DELAY
     CALL REFRESH_LAST
     CALL UPDATE_STATE
     CALL FLUSH_DIRTY
@@ -528,14 +567,76 @@ RESET_GAME PROC NEAR
     MOV CLOCK+2,0
     MOV SANDBOX,0
     MOV CUR_SQ,START_CURSOR
+    MOV AI_WAIT,AI_DELAY
     CALL RESET_MARKS
     RET
 RESET_GAME ENDP
+
+; CF = 1 when the computer is to move in the game on the board: a game
+; against it, not over, not in the sandbox, and its side to move.
+IS_AI_TURN PROC NEAR
+    PUSH AX
+    CMP GAME_MODE,MODE_AI
+    JNE IAT_NO
+    CMP SANDBOX,0
+    JNE IAT_NO
+    CMP GAME_STATE,ST_MATE
+    JAE IAT_NO
+    MOV AL,SIDE
+    CMP AL,AI_SIDE
+    JNE IAT_NO
+    POP AX
+    STC
+    RET
+IAT_NO:
+    POP AX
+    CLC
+    RET
+IS_AI_TURN ENDP
+
+; From the timer: the computer's move, AI_DELAY ticks after its turn came
+; with the board and the game on the screen.  The search takes a fraction
+; of a second; the keyboard waits meanwhile (see the report).
+AI_TICK PROC NEAR
+    CMP VISIBLE,0
+    JE AIT_RET
+    CMP SCREEN,SCR_GAME
+    JNE AIT_RESET
+    CALL IS_AI_TURN
+    JNC AIT_RESET
+    CMP AI_WAIT,0
+    JE AIT_MOVE
+    DEC AI_WAIT
+AIT_RET:
+    RET
+AIT_RESET:
+    MOV AI_WAIT,AI_DELAY
+    RET
+AIT_MOVE:
+    MOV AI_WAIT,AI_DELAY
+    CALL AI_CHOOSE                  ; AL = from, AH = to
+    JC AIT_RET
+    CALL MOUSE_HIDE
+    CALL CURSOR_HIDE
+    CALL DIRTY_SELECTION            ; (nothing is selected on its turn)
+    MOV HINT_N,0
+    MOV SEL_SQ,AL
+    MOV BL,AH
+    CALL PLAY_MOVE                  ; as if the player had moved it
+    CALL CURSOR_SHOW
+    CALL MOUSE_SHOW
+    RET
+AI_TICK ENDP
 
 ; T: into the sandbox from the position on the board, or out of it again.
 SANDBOX_KEY PROC NEAR
     CMP SANDBOX,0
     JNE SBK_LEAVE
+    CALL IS_AI_TURN                 ; thinking is for the player's turn
+    JNC SBK_ENTER
+    MOV SI,OFFSET SND_BAD
+    JMP SOUND_START
+SBK_ENTER:
     MOV SANDBOX,1
     MOV AX,PLY
     MOV SB_START,AX
@@ -937,9 +1038,9 @@ T_CHAIN:
     JMP DWORD PTR CS:OLD_INT1C
 NEW_INT1C ENDP
 
-; The pop-up asked for by YIJIAN /P, sound timing, and the clock of the
-; side to move while the board is up and the game is not over.  Hidden
-; board or a menu on the screen = paused clock.
+; The pop-up asked for by YIJIAN /P, sound timing, the computer's move,
+; and the clock of the side to move while the board is up and the game is
+; not over.  Hidden board or a menu on the screen = paused clock.
 TIMER_TICK PROC NEAR
     CMP POP_TICKS,0
     JE TT_SOUND
@@ -950,10 +1051,17 @@ TIMER_TICK PROC NEAR
     JMP BOARD_SHOW                  ; as if F12 had been pressed
 TT_SOUND:
     CMP SND_PTR,0
-    JE TT_CLOCK
+    JE TT_AI
     DEC SND_LEFT
-    JNZ TT_CLOCK
+    JNZ TT_AI
     CALL SOUND_STEP
+TT_AI:
+    CMP GAME_MODE,MODE_REPLAY
+    JNE TT_NORMAL
+    CALL REPLAY_TICK
+    RET
+TT_NORMAL:
+    CALL AI_TICK                    ; the computer's move when it is due
 TT_CLOCK:
 IFDEF NOCLOCK
     RET
@@ -997,6 +1105,8 @@ TIMER_TICK ENDP
 ; AH = 3  load the FEN at ES:DI and play it on the board (tests);
 ;         CF = 1 if it is not valid
 ; AH = 4  redraw the screen that is shown, all of it (tests)
+; AH = 5  play the position on the board against the computer (tests):
+;         AL = level, BL = the computer's side (0 or BLACK), DX = seed
 ; AH = 7  initialise rules and game (installer, before going resident)
 RES_API PROC FAR
     PUSHF
@@ -1010,8 +1120,8 @@ RES_API PROC FAR
     PUSH BP
     PUSH DS
     PUSH ES
-    MOV BX,CS
-    MOV DS,BX
+    PUSH CS                         ; not through BX: AH = 5 takes BL
+    POP DS
     CLD
     MOV API_FAIL,0
     MOV BUSY,1
@@ -1048,10 +1158,34 @@ API_DISPATCH PROC NEAR
     JE API_FEN_IN
     CMP AH,4
     JE API_REDRAW
+    CMP AH,5
+    JE API_AI
     CMP AH,7
     JE API_INIT
     STC
     RET
+API_AI:
+    CMP AL,2
+    JBE API_LEVEL_OK
+    STC
+    RET
+API_LEVEL_OK:
+    MOV AI_LEVEL,AL
+    MOV AI_SIDE,BL
+    MOV AI_SEED,DX
+    MOV AI_WAIT,AI_DELAY
+    MOV GAME_MODE,MODE_AI
+    MOV GAME_ON,1
+    CMP VISIBLE,0
+    JE API_DONE
+    CMP SCREEN,SCR_GAME
+    JNE API_DONE
+    CALL MOUSE_HIDE
+    CALL CURSOR_HIDE
+    CALL DRAW_TURN                  ; "computer thinking" when it is its turn
+    CALL CURSOR_SHOW
+    CALL MOUSE_SHOW
+    JMP SHORT API_DONE
 API_HIDE:
     CALL SOUND_STOP
     CMP VISIBLE,0
@@ -1080,6 +1214,12 @@ API_REDRAW:
 API_INIT:
     CALL RULE_INIT
     CALL RESET_GAME
+    PUSH ES
+    MOV AX,40H
+    MOV ES,AX
+    MOV AX,ES:[6CH]                 ; BIOS tick count: a different game
+    POP ES                          ; after every installation
+    MOV AI_SEED,AX
 API_DONE:
     CLC
     RET
@@ -1123,5 +1263,6 @@ LP_DONE:
     RET
 LOAD_POSITION ENDP
 
+    INCLUDE YJBOOK.INC
 RESSEG ENDS
     END

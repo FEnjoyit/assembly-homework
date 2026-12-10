@@ -1,0 +1,1604 @@
+{
+ "positions": [
+  {
+   "name": "opening",
+   "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+   "level": 0,
+   "move": "b0c2",
+   "score": 7,
+   "nodes": 57,
+   "ticks": 0,
+   "best_score": 7,
+   "best_moves": [
+    "b0c2",
+    "h0g2"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "opening",
+   "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+   "level": 1,
+   "move": "b0c2",
+   "score": 0,
+   "nodes": 1634,
+   "ticks": 10,
+   "best_score": 0,
+   "best_moves": [
+    "b0c2",
+    "h0g2"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "free_horse",
+   "fen": "3k5/9/9/9/2n6/9/9/2R6/9/5K3 w",
+   "level": 0,
+   "move": "c2c5",
+   "score": 98,
+   "nodes": 22,
+   "ticks": 0,
+   "best_score": 98,
+   "best_moves": [
+    "c2c5"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "free_horse",
+   "fen": "3k5/9/9/9/2n6/9/9/2R6/9/5K3 w",
+   "level": 1,
+   "move": "c2c5",
+   "score": 98,
+   "nodes": 37,
+   "ticks": 0,
+   "best_score": 98,
+   "best_moves": [
+    "c2c5"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "mate_or_horse",
+   "fen": "3k5/9/9/9/2n6/9/9/2R6/9/4K4 w",
+   "level": 0,
+   "move": "c2d2",
+   "score": 4997,
+   "nodes": 20,
+   "ticks": 0,
+   "best_score": 4997,
+   "best_moves": [
+    "c2d2"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "mate_or_horse",
+   "fen": "3k5/9/9/9/2n6/9/9/2R6/9/4K4 w",
+   "level": 1,
+   "move": "c2d2",
+   "score": 4997,
+   "nodes": 34,
+   "ticks": 0,
+   "best_score": 4997,
+   "best_moves": [
+    "c2d2"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "defended_cannon",
+   "fen": "2r1k4/9/9/2c6/9/9/9/2R6/9/3K5 w",
+   "level": 0,
+   "move": "c2c5",
+   "score": -41,
+   "nodes": 21,
+   "ticks": 0,
+   "best_score": -41,
+   "best_moves": [
+    "c2c5"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "defended_cannon",
+   "fen": "2r1k4/9/9/2c6/9/9/9/2R6/9/3K5 w",
+   "level": 1,
+   "move": "c2e2",
+   "score": -44,
+   "nodes": 270,
+   "ticks": 2,
+   "best_score": -44,
+   "best_moves": [
+    "c2e2"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "mate_in_one",
+   "fen": "3k5/R8/1R5n1/8p/9/9/9/9/9/4K4 w",
+   "level": 0,
+   "move": "b7d7",
+   "score": 4999,
+   "nodes": 40,
+   "ticks": 0,
+   "best_score": 4999,
+   "best_moves": [
+    "b7b9",
+    "b7d7"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "mate_in_one",
+   "fen": "3k5/R8/1R5n1/8p/9/9/9/9/9/4K4 w",
+   "level": 1,
+   "move": "b7d7",
+   "score": 4999,
+   "nodes": 97,
+   "ticks": 0,
+   "best_score": 4999,
+   "best_moves": [
+    "b7b9",
+    "b7d7"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "stop_mate",
+   "fen": "3k5/R8/1R5n1/7r1/9/9/9/9/9/4K4 b",
+   "level": 0,
+   "move": "h6h1",
+   "score": -53,
+   "nodes": 35,
+   "ticks": 1,
+   "best_score": -53,
+   "best_moves": [
+    "h6h1",
+    "h6h3"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "stop_mate",
+   "fen": "3k5/R8/1R5n1/7r1/9/9/9/9/9/4K4 b",
+   "level": 1,
+   "move": "h6h0",
+   "score": -55,
+   "nodes": 181,
+   "ticks": 0,
+   "best_score": -55,
+   "best_moves": [
+    "h6h0"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game1_ply6",
+   "fen": "rnbakabnr/9/5c3/pcp1p3p/6p2/9/P1P1P1P1P/C5NCB/9/RNBAKA2R w",
+   "level": 0,
+   "move": "b0c2",
+   "score": 12,
+   "nodes": 35,
+   "ticks": 0,
+   "best_score": 12,
+   "best_moves": [
+    "b0c2"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game1_ply6",
+   "fen": "rnbakabnr/9/5c3/pcp1p3p/6p2/9/P1P1P1P1P/C5NCB/9/RNBAKA2R w",
+   "level": 1,
+   "move": "g3g4",
+   "score": 7,
+   "nodes": 790,
+   "ticks": 4,
+   "best_score": 7,
+   "best_moves": [
+    "g3g4"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game1_ply20",
+   "fen": "rnba1kbnr/4ac3/9/C1p5p/4p1p2/2C6/P1P1P1P1P/1cN3N1B/R8/2BAKA2R w",
+   "level": 0,
+   "move": "c4c9",
+   "score": 4999,
+   "nodes": 51,
+   "ticks": 1,
+   "best_score": 4999,
+   "best_moves": [
+    "c4c9"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game1_ply20",
+   "fen": "rnba1kbnr/4ac3/9/C1p5p/4p1p2/2C6/P1P1P1P1P/1cN3N1B/R8/2BAKA2R w",
+   "level": 1,
+   "move": "c4c9",
+   "score": 4999,
+   "nodes": 152,
+   "ticks": 1,
+   "best_score": 4999,
+   "best_moves": [
+    "c4c9"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game1_ply44",
+   "fen": "3a1kb1r/4ac3/n3b4/1rp5n/9/P3p1p1p/2P1P1P1P/8B/1R2N3R/2BAKA1N1 w",
+   "level": 0,
+   "move": "b1b6",
+   "score": 21,
+   "nodes": 44,
+   "ticks": 0,
+   "best_score": 21,
+   "best_moves": [
+    "b1b6"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game1_ply44",
+   "fen": "3a1kb1r/4ac3/n3b4/1rp5n/9/P3p1p1p/2P1P1P1P/8B/1R2N3R/2BAKA1N1 w",
+   "level": 1,
+   "move": "b1b6",
+   "score": 21,
+   "nodes": 397,
+   "ticks": 2,
+   "best_score": 21,
+   "best_moves": [
+    "b1b6"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game1_ply80",
+   "fen": "5k3/4a3r/4ba3/2p5n/P4nb1c/2P3P2/4Pp3/2r1B3N/3RN3R/2BAKA3 w",
+   "level": 0,
+   "move": "i2g1",
+   "score": -37,
+   "nodes": 254,
+   "ticks": 1,
+   "best_score": -37,
+   "best_moves": [
+    "i2g1"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game1_ply80",
+   "fen": "5k3/4a3r/4ba3/2p5n/P4nb1c/2P3P2/4Pp3/2r1B3N/3RN3R/2BAKA3 w",
+   "level": 1,
+   "move": "i2g1",
+   "score": -23,
+   "nodes": 1397,
+   "ticks": 6,
+   "best_score": -23,
+   "best_moves": [
+    "i2g1"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game2_ply12",
+   "fen": "rnbakabnr/1c7/9/1cp1p1p1p/p8/9/P1P1P1P1P/B2R5/6CC1/RN1AKABN1 w",
+   "level": 0,
+   "move": "g1g6",
+   "score": 11,
+   "nodes": 52,
+   "ticks": 1,
+   "best_score": 11,
+   "best_moves": [
+    "g1g6"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game2_ply12",
+   "fen": "rnbakabnr/1c7/9/1cp1p1p1p/p8/9/P1P1P1P1P/B2R5/6CC1/RN1AKABN1 w",
+   "level": 1,
+   "move": "g1g6",
+   "score": 7,
+   "nodes": 1141,
+   "ticks": 9,
+   "best_score": 7,
+   "best_moves": [
+    "g1g6"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game2_ply30",
+   "fen": "1n1a2bn1/1c2ak3/r3b2C1/1c4p1r/p1p1p3p/9/P1P1P1P1P/5AN2/6C2/RNB1KAB2 w",
+   "level": 0,
+   "move": "h7a7",
+   "score": -47,
+   "nodes": 52,
+   "ticks": 0,
+   "best_score": -47,
+   "best_moves": [
+    "h7a7"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game2_ply30",
+   "fen": "1n1a2bn1/1c2ak3/r3b2C1/1c4p1r/p1p1p3p/9/P1P1P1P1P/5AN2/6C2/RNB1KAB2 w",
+   "level": 1,
+   "move": "h7a7",
+   "score": -21,
+   "nodes": 251,
+   "ticks": 1,
+   "best_score": -21,
+   "best_moves": [
+    "h7a7"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game2_ply60",
+   "fen": "1cba1kbnr/4a4/2n1C4/rc4p2/p3p3p/P1p3P1P/R3P4/2N2A3/7CN/2B1KAB2 w",
+   "level": 0,
+   "move": "a4a5",
+   "score": -88,
+   "nodes": 73,
+   "ticks": 1,
+   "best_score": -88,
+   "best_moves": [
+    "a4a5"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game2_ply60",
+   "fen": "1cba1kbnr/4a4/2n1C4/rc4p2/p3p3p/P1p3P1P/R3P4/2N2A3/7CN/2B1KAB2 w",
+   "level": 1,
+   "move": "h1f1",
+   "score": -88,
+   "nodes": 484,
+   "ticks": 2,
+   "best_score": -88,
+   "best_moves": [
+    "a4a5",
+    "h1f1"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game3_ply6",
+   "fen": "rnbakabnr/9/8c/p1p1p1p1p/9/9/P1P1P1PcP/2N5C/1C7/R1BAKABNR w",
+   "level": 0,
+   "move": "h0g2",
+   "score": 16,
+   "nodes": 96,
+   "ticks": 0,
+   "best_score": 16,
+   "best_moves": [
+    "h0g2"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game3_ply6",
+   "fen": "rnbakabnr/9/8c/p1p1p1p1p/9/9/P1P1P1PcP/2N5C/1C7/R1BAKABNR w",
+   "level": 1,
+   "move": "i2i6",
+   "score": 20,
+   "nodes": 665,
+   "ticks": 4,
+   "best_score": 20,
+   "best_moves": [
+    "i2i6"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game3_ply20",
+   "fen": "rnbakabnr/7c1/9/p1p1p1p2/8p/9/P1PcP1P1P/1CN1B3B/4A3C/R3KA1NR w",
+   "level": 0,
+   "move": "h0f1",
+   "score": 17,
+   "nodes": 55,
+   "ticks": 0,
+   "best_score": 17,
+   "best_moves": [
+    "h0f1"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game3_ply20",
+   "fen": "rnbakabnr/7c1/9/p1p1p1p2/8p/9/P1PcP1P1P/1CN1B3B/4A3C/R3KA1NR w",
+   "level": 1,
+   "move": "h0f1",
+   "score": 10,
+   "nodes": 486,
+   "ticks": 2,
+   "best_score": 10,
+   "best_moves": [
+    "h0f1"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game3_ply44",
+   "fen": "1nb1kabnr/4a4/3cr4/2p1p1p2/p7p/8P/P1P1P1c2/B3C3N/4A3C/RNB1KA2R w",
+   "level": 0,
+   "move": "i2g3",
+   "score": 40,
+   "nodes": 29,
+   "ticks": 0,
+   "best_score": 40,
+   "best_moves": [
+    "i2g3"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game3_ply44",
+   "fen": "1nb1kabnr/4a4/3cr4/2p1p1p2/p7p/8P/P1P1P1c2/B3C3N/4A3C/RNB1KA2R w",
+   "level": 1,
+   "move": "i2g3",
+   "score": 42,
+   "nodes": 405,
+   "ticks": 2,
+   "best_score": 42,
+   "best_moves": [
+    "i2g3"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game3_ply80",
+   "fen": "2b2a1n1/4k4/3a4b/2p3p2/2n4Cp/1pP5P/4P2R1/B4A3/R2c1C1r1/1NBK1A1N1 w",
+   "level": 0,
+   "move": "h5h1",
+   "score": 187,
+   "nodes": 53,
+   "ticks": 1,
+   "best_score": 187,
+   "best_moves": [
+    "h5h1"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game3_ply80",
+   "fen": "2b2a1n1/4k4/3a4b/2p3p2/2n4Cp/1pP5P/4P2R1/B4A3/R2c1C1r1/1NBK1A1N1 w",
+   "level": 1,
+   "move": "h5h1",
+   "score": 207,
+   "nodes": 251,
+   "ticks": 0,
+   "best_score": 207,
+   "best_moves": [
+    "h5h1"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game4_ply12",
+   "fen": "1nbaka1nr/9/1c2b1c2/p1p3p1p/1C2p4/2P6/P3P1P1P/2N5C/4Ar3/R1B1KABNR w",
+   "level": 0,
+   "move": "b5b9",
+   "score": 25,
+   "nodes": 50,
+   "ticks": 1,
+   "best_score": 25,
+   "best_moves": [
+    "b5b9"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game4_ply12",
+   "fen": "1nbaka1nr/9/1c2b1c2/p1p3p1p/1C2p4/2P6/P3P1P1P/2N5C/4Ar3/R1B1KABNR w",
+   "level": 1,
+   "move": "b5b9",
+   "score": 25,
+   "nodes": 1284,
+   "ticks": 9,
+   "best_score": 25,
+   "best_moves": [
+    "b5b9"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game4_ply30",
+   "fen": "1nbaka1n1/4r4/1cc6/6p1r/p1p1p1b1p/2P1P4/P5P1P/2N2AC2/R2K5/1CB2ABNR w",
+   "level": 0,
+   "move": "b0b9",
+   "score": 6,
+   "nodes": 69,
+   "ticks": 0,
+   "best_score": 6,
+   "best_moves": [
+    "b0b9"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game4_ply30",
+   "fen": "1nbaka1n1/4r4/1cc6/6p1r/p1p1p1b1p/2P1P4/P5P1P/2N2AC2/R2K5/1CB2ABNR w",
+   "level": 1,
+   "move": "b0b9",
+   "score": 6,
+   "nodes": 789,
+   "ticks": 4,
+   "best_score": 6,
+   "best_moves": [
+    "b0b9"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game4_ply60",
+   "fen": "1nba1a1n1/3ck4/4r4/2P3p1r/1C2P1b1p/9/P5P1P/2C2c2N/2RK5/2B2ABR1 w",
+   "level": 0,
+   "move": "h0h9",
+   "score": 15,
+   "nodes": 89,
+   "ticks": 1,
+   "best_score": 15,
+   "best_moves": [
+    "h0h9"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  },
+  {
+   "name": "game4_ply60",
+   "fen": "1nba1a1n1/3ck4/4r4/2P3p1r/1C2P1b1p/9/P5P1P/2C2c2N/2RK5/2B2ABR1 w",
+   "level": 1,
+   "move": "h0h9",
+   "score": 33,
+   "nodes": 504,
+   "ticks": 2,
+   "best_score": 33,
+   "best_moves": [
+    "h0h9"
+   ],
+   "checks": {
+    "move_among_best": true,
+    "score_is_best": true,
+    "under_node_cap": true
+   }
+  }
+ ],
+ "advanced": [
+  {
+   "name": "opening",
+   "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+   "move": "b0c2",
+   "score": 7,
+   "nodes": 5366,
+   "ticks": 25
+  },
+  {
+   "name": "free_horse",
+   "fen": "3k5/9/9/9/2n6/9/9/2R6/9/5K3 w",
+   "move": "c2c5",
+   "score": 99,
+   "nodes": 376,
+   "ticks": 1
+  },
+  {
+   "name": "mate_or_horse",
+   "fen": "3k5/9/9/9/2n6/9/9/2R6/9/4K4 w",
+   "move": "c2d2",
+   "score": 4997,
+   "nodes": 364,
+   "ticks": 1
+  },
+  {
+   "name": "defended_cannon",
+   "fen": "2r1k4/9/9/2c6/9/9/9/2R6/9/3K5 w",
+   "move": "c2e2",
+   "score": -40,
+   "nodes": 716,
+   "ticks": 3
+  },
+  {
+   "name": "mate_in_one",
+   "fen": "3k5/R8/1R5n1/8p/9/9/9/9/9/4K4 w",
+   "move": "b7d7",
+   "score": 4999,
+   "nodes": 97,
+   "ticks": 0
+  },
+  {
+   "name": "stop_mate",
+   "fen": "3k5/R8/1R5n1/7r1/9/9/9/9/9/4K4 b",
+   "move": "h6h0",
+   "score": -51,
+   "nodes": 628,
+   "ticks": 2
+  },
+  {
+   "name": "game1_ply6",
+   "fen": "rnbakabnr/9/5c3/pcp1p3p/6p2/9/P1P1P1P1P/C5NCB/9/RNBAKA2R w",
+   "move": "g3g4",
+   "score": 7,
+   "nodes": 4767,
+   "ticks": 23
+  },
+  {
+   "name": "game1_ply20",
+   "fen": "rnba1kbnr/4ac3/9/C1p5p/4p1p2/2C6/P1P1P1P1P/1cN3N1B/R8/2BAKA2R w",
+   "move": "c4c9",
+   "score": 4999,
+   "nodes": 152,
+   "ticks": 1
+  },
+  {
+   "name": "game1_ply44",
+   "fen": "3a1kb1r/4ac3/n3b4/1rp5n/9/P3p1p1p/2P1P1P1P/8B/1R2N3R/2BAKA1N1 w",
+   "move": "b1b6",
+   "score": 25,
+   "nodes": 1711,
+   "ticks": 7
+  },
+  {
+   "name": "game1_ply80",
+   "fen": "5k3/4a3r/4ba3/2p5n/P4nb1c/2P3P2/4Pp3/2r1B3N/3RN3R/2BAKA3 w",
+   "move": "i2g1",
+   "score": -9,
+   "nodes": 4890,
+   "ticks": 19
+  },
+  {
+   "name": "game2_ply12",
+   "fen": "rnbakabnr/1c7/9/1cp1p1p1p/p8/9/P1P1P1P1P/B2R5/6CC1/RN1AKABN1 w",
+   "move": "g1g6",
+   "score": 14,
+   "nodes": 4985,
+   "ticks": 25
+  },
+  {
+   "name": "game2_ply30",
+   "fen": "1n1a2bn1/1c2ak3/r3b2C1/1c4p1r/p1p1p3p/9/P1P1P1P1P/5AN2/6C2/RNB1KAB2 w",
+   "move": "h7a7",
+   "score": -8,
+   "nodes": 2409,
+   "ticks": 9
+  },
+  {
+   "name": "game2_ply60",
+   "fen": "1cba1kbnr/4a4/2n1C4/rc4p2/p3p3p/P1p3P1P/R3P4/2N2A3/7CN/2B1KAB2 w",
+   "move": "a4a5",
+   "score": -86,
+   "nodes": 3578,
+   "ticks": 12
+  },
+  {
+   "name": "game3_ply6",
+   "fen": "rnbakabnr/9/8c/p1p1p1p1p/9/9/P1P1P1PcP/2N5C/1C7/R1BAKABNR w",
+   "move": "i2i6",
+   "score": 20,
+   "nodes": 3168,
+   "ticks": 11
+  },
+  {
+   "name": "game3_ply20",
+   "fen": "rnbakabnr/7c1/9/p1p1p1p2/8p/9/P1PcP1P1P/1CN1B3B/4A3C/R3KA1NR w",
+   "move": "h0f1",
+   "score": 13,
+   "nodes": 3322,
+   "ticks": 13
+  },
+  {
+   "name": "game3_ply44",
+   "fen": "1nb1kabnr/4a4/3cr4/2p1p1p2/p7p/8P/P1P1P1c2/B3C3N/4A3C/RNB1KA2R w",
+   "move": "i2g3",
+   "score": 43,
+   "nodes": 1980,
+   "ticks": 8
+  },
+  {
+   "name": "game3_ply80",
+   "fen": "2b2a1n1/4k4/3a4b/2p3p2/2n4Cp/1pP5P/4P2R1/B4A3/R2c1C1r1/1NBK1A1N1 w",
+   "move": "h5h1",
+   "score": 208,
+   "nodes": 1750,
+   "ticks": 5
+  },
+  {
+   "name": "game4_ply12",
+   "fen": "1nbaka1nr/9/1c2b1c2/p1p3p1p/1C2p4/2P6/P3P1P1P/2N5C/4Ar3/R1B1KABNR w",
+   "move": "b5b9",
+   "score": 30,
+   "nodes": 5539,
+   "ticks": 32
+  },
+  {
+   "name": "game4_ply30",
+   "fen": "1nbaka1n1/4r4/1cc6/6p1r/p1p1p1b1p/2P1P4/P5P1P/2N2AC2/R2K5/1CB2ABNR w",
+   "move": "b0b9",
+   "score": 25,
+   "nodes": 3114,
+   "ticks": 11
+  },
+  {
+   "name": "game4_ply60",
+   "fen": "1nba1a1n1/3ck4/4r4/2P3p1r/1C2P1b1p/9/P5P1P/2C2c2N/2RK5/2B2ABR1 w",
+   "move": "h0h9",
+   "score": 35,
+   "nodes": 4452,
+   "ticks": 19
+  },
+  {
+   "name": "quiet_mate",
+   "fen": "3k5/2R6/9/9/2N6/2p6/9/9/9/4K4 w",
+   "move": "c5d7",
+   "score": 4997,
+   "nodes": 622,
+   "ticks": 2
+  }
+ ],
+ "games": [
+  {
+   "red": "beginner",
+   "black": "intermediate",
+   "seed": 501,
+   "plies": 105,
+   "result": "mate",
+   "winner": "Red",
+   "moves": [
+    "b0c2",
+    "b9c7",
+    "h0g2",
+    "h9g7",
+    "a0a2",
+    "i9i7",
+    "i0i2",
+    "a9a7",
+    "i3i4",
+    "f9e8",
+    "e3e4",
+    "c6c5",
+    "c0e2",
+    "c7d5",
+    "c3c4",
+    "d5c3",
+    "b2b3",
+    "c5c4",
+    "e4e5",
+    "c4b4",
+    "e5e6",
+    "b4b3",
+    "e6d6",
+    "h7h6",
+    "i4i5",
+    "i6i5",
+    "c2e3",
+    "h6d6",
+    "a2d2",
+    "d6e6",
+    "a3a4",
+    "a6a5",
+    "a4a5",
+    "a7a5",
+    "d2d6",
+    "c3e4",
+    "h2h9",
+    "g9e7",
+    "d6c6",
+    "e6e3",
+    "g2e3",
+    "g7h9",
+    "c6g6",
+    "i5i4",
+    "d0e1",
+    "h9f8",
+    "g6g8",
+    "f8e6",
+    "i2f2",
+    "i7g7",
+    "g8g7",
+    "a5a0",
+    "e1d0",
+    "b7g7",
+    "g3g4",
+    "a0a3",
+    "f2f8",
+    "b3b2",
+    "e3c4",
+    "a3b3",
+    "c4e5",
+    "e4d2",
+    "e0e1",
+    "b3e3",
+    "e5g6",
+    "g7g4",
+    "f8h8",
+    "e6d4",
+    "e1d1",
+    "g4g2",
+    "f0e1",
+    "d2e4",
+    "g6e5",
+    "e3d3",
+    "e1d2",
+    "d3d2",
+    "d1e1",
+    "d2d0",
+    "g0i2",
+    "d0d2",
+    "i2g4",
+    "i4i3",
+    "e1e0",
+    "d2d3",
+    "h8h6",
+    "d3f3",
+    "e2g0",
+    "i3h3",
+    "e0d0",
+    "h3g3",
+    "g0i2",
+    "g2e2",
+    "e5c6",
+    "f3d3",
+    "d0e0",
+    "e4f2",
+    "e0f0",
+    "d4f3",
+    "c6e5",
+    "e2e4",
+    "h6h9",
+    "e8f9",
+    "e5f7",
+    "e9e8",
+    "h9h8"
+   ]
+  },
+  {
+   "red": "intermediate",
+   "black": "beginner",
+   "seed": 502,
+   "plies": 105,
+   "result": "mate",
+   "winner": "Red",
+   "moves": [
+    "h0g2",
+    "h9g7",
+    "b0c2",
+    "b9c7",
+    "i0i2",
+    "a9a7",
+    "a0a2",
+    "i9i7",
+    "c0e2",
+    "e6e5",
+    "g3g4",
+    "c9e7",
+    "g2f4",
+    "b7b6",
+    "f4d3",
+    "e5e4",
+    "e3e4",
+    "f9e8",
+    "e4e5",
+    "a6a5",
+    "d3f4",
+    "i6i5",
+    "h2h6",
+    "i7i6",
+    "h6c6",
+    "g6g5",
+    "c6c4",
+    "i6f6",
+    "i2f2",
+    "g5g4",
+    "c4g4",
+    "g7h5",
+    "f4d3",
+    "f6f2",
+    "d3f2",
+    "h5i3",
+    "g4b4",
+    "a7a6",
+    "f2e4",
+    "i3g2",
+    "b4c4",
+    "c7b5",
+    "b2b6",
+    "a6b6",
+    "a2b2",
+    "g9i7",
+    "b2b4",
+    "i7g9",
+    "f0e1",
+    "h7i7",
+    "a3a4",
+    "a5a4",
+    "b4a4",
+    "b5d4",
+    "c4c9",
+    "e7c9",
+    "a4d4",
+    "i5i4",
+    "c3c4",
+    "b6b1",
+    "c4c5",
+    "i7e7",
+    "e5e6",
+    "e7e4",
+    "d4e4",
+    "i4i3",
+    "e4g4",
+    "g9e7",
+    "g4g2",
+    "e7c5",
+    "g2g6",
+    "c9e7",
+    "c2d4",
+    "i3h3",
+    "d4f5",
+    "e7c9",
+    "g6h6",
+    "b1b3",
+    "h6h8",
+    "h3g3",
+    "h8g8",
+    "g3f3",
+    "g0i2",
+    "f3e3",
+    "e2c4",
+    "c5a7",
+    "f5d6",
+    "b3d3",
+    "i2g4",
+    "c9e7",
+    "d6c8",
+    "d3d8",
+    "c8a7",
+    "d8d7",
+    "a7c6",
+    "e7c5",
+    "c6e5",
+    "d7d1",
+    "c4e2",
+    "d1c1",
+    "g8h8",
+    "c5a7",
+    "e6e7",
+    "e8f9",
+    "e5f7"
+   ]
+  },
+  {
+   "red": "advanced",
+   "black": "intermediate",
+   "seed": 501,
+   "plies": 47,
+   "result": "mate",
+   "winner": "Red",
+   "moves": [
+    "b0c2",
+    "b9c7",
+    "h0g2",
+    "h9g7",
+    "i0i2",
+    "a9a7",
+    "a3a4",
+    "i9i7",
+    "b2a2",
+    "i6i5",
+    "a4a5",
+    "b7b2",
+    "c0e2",
+    "b2b8",
+    "a2a6",
+    "c7a6",
+    "a5a6",
+    "b8a8",
+    "i3i4",
+    "i5i4",
+    "a0a4",
+    "a8a6",
+    "i2i4",
+    "i7i4",
+    "a4i4",
+    "c9e7",
+    "g3g4",
+    "a7c7",
+    "g2f4",
+    "g6g5",
+    "g4g5",
+    "e7g5",
+    "f4d5",
+    "c7b7",
+    "i4c4",
+    "h7h6",
+    "d5f6",
+    "b7b6",
+    "h2g2",
+    "a6a0",
+    "e2c0",
+    "c6c5",
+    "c4c5",
+    "g9e7",
+    "f6g8",
+    "e9e8",
+    "c5c8"
+   ],
+   "limit": 140,
+   "max_occurrences": 1
+  },
+  {
+   "red": "intermediate",
+   "black": "advanced",
+   "seed": 502,
+   "plies": 97,
+   "result": "mate",
+   "winner": "Red",
+   "moves": [
+    "h0g2",
+    "h9g7",
+    "b2c2",
+    "b7b2",
+    "c0e2",
+    "b9c7",
+    "b0d1",
+    "b2b5",
+    "c2c6",
+    "b5i5",
+    "g0i2",
+    "e6e5",
+    "i3i4",
+    "i5g5",
+    "i0g0",
+    "i6i5",
+    "i4i5",
+    "i9i5",
+    "i2g4",
+    "g5g3",
+    "g2e1",
+    "i5i3",
+    "g0g2",
+    "g6g5",
+    "c6g6",
+    "g9e7",
+    "g6b6",
+    "g5g4",
+    "e2g4",
+    "c7d5",
+    "b6b7",
+    "a9b9",
+    "b7g7",
+    "g3g7",
+    "g4e2",
+    "g7g3",
+    "a0c0",
+    "b9b3",
+    "c3c4",
+    "b3b1",
+    "c4c5",
+    "e7c5",
+    "h2h1",
+    "c9e7",
+    "d1c3",
+    "d5c3",
+    "h1b1",
+    "c3b1",
+    "c0c2",
+    "b1a3",
+    "c2b2",
+    "a6a5",
+    "g2h2",
+    "g3h3",
+    "h2g2",
+    "a5a4",
+    "b2b6",
+    "h3h0",
+    "g2g0",
+    "i3h3",
+    "e1g2",
+    "h0h2",
+    "e2g4",
+    "a3c4",
+    "b6e6",
+    "d9e8",
+    "f0e1",
+    "c4e3",
+    "g2e3",
+    "h3e3",
+    "g0g2",
+    "h2h3",
+    "g2e2",
+    "e3g3",
+    "e6h6",
+    "h7i7",
+    "e2e5",
+    "a4a3",
+    "g4e2",
+    "g3d3",
+    "h6h7",
+    "i7i9",
+    "e5i5",
+    "i9g9",
+    "i5f5",
+    "h3e3",
+    "h7h6",
+    "d3d2",
+    "h6a6",
+    "a3a2",
+    "a6a9",
+    "e8d9",
+    "e0f0",
+    "d2e2",
+    "f5f9",
+    "e9e8",
+    "a9a8"
+   ],
+   "limit": 140,
+   "max_occurrences": 1
+  }
+ ],
+ "timing": {
+  "0": {
+   "positions": 20,
+   "mean_ticks": 0.4,
+   "max_ticks": 1,
+   "mean_nodes": 79.552,
+   "max_nodes": 396
+  },
+  "1": {
+   "positions": 20,
+   "mean_ticks": 3.0,
+   "max_ticks": 10,
+   "mean_nodes": 663.328,
+   "max_nodes": 6635
+  }
+ },
+ "repeat": [
+  "AI h0g2 7 57 0",
+  "AI h0g2 7 57 0",
+  "AI h0g2 0 1634 9",
+  "AI h0g2 0 1634 9"
+ ],
+ "seeds": [
+  "AI h0g2 7 57 0",
+  "AI h0g2 7 57 0",
+  "AI b0c2 7 57 1",
+  "AI b0c2 7 57 0",
+  "AI b0c2 7 57 0",
+  "AI b0c2 7 57 0",
+  "AI b0c2 7 57 0",
+  "AI h0g2 7 57 0"
+ ],
+ "matches": {
+  "tally": {
+   "intermediate_over_beginner": {
+    "higher": 12,
+    "lower": 1,
+    "unfinished": 3
+   },
+   "advanced_over_intermediate": {
+    "higher": 13,
+    "lower": 0,
+    "unfinished": 3
+   }
+  },
+  "games": [
+   {
+    "red": "beginner",
+    "black": "intermediate",
+    "seed": 601,
+    "plies": 50,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "intermediate",
+    "black": "beginner",
+    "seed": 601,
+    "plies": 65,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "beginner",
+    "black": "intermediate",
+    "seed": 602,
+    "plies": 74,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "intermediate",
+    "black": "beginner",
+    "seed": 602,
+    "plies": 131,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "beginner",
+    "black": "intermediate",
+    "seed": 603,
+    "plies": 76,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "intermediate",
+    "black": "beginner",
+    "seed": 603,
+    "plies": 77,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "beginner",
+    "black": "intermediate",
+    "seed": 604,
+    "plies": 114,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "intermediate",
+    "black": "beginner",
+    "seed": 604,
+    "plies": 200,
+    "status": 0,
+    "winner": null
+   },
+   {
+    "red": "beginner",
+    "black": "intermediate",
+    "seed": 605,
+    "plies": 61,
+    "status": 5,
+    "winner": "beginner"
+   },
+   {
+    "red": "intermediate",
+    "black": "beginner",
+    "seed": 605,
+    "plies": 45,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "beginner",
+    "black": "intermediate",
+    "seed": 606,
+    "plies": 26,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "intermediate",
+    "black": "beginner",
+    "seed": 606,
+    "plies": 111,
+    "status": 3,
+    "winner": "intermediate"
+   },
+   {
+    "red": "beginner",
+    "black": "intermediate",
+    "seed": 607,
+    "plies": 74,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "intermediate",
+    "black": "beginner",
+    "seed": 607,
+    "plies": 91,
+    "status": 2,
+    "winner": "intermediate"
+   },
+   {
+    "red": "beginner",
+    "black": "intermediate",
+    "seed": 608,
+    "plies": 200,
+    "status": 0,
+    "winner": null
+   },
+   {
+    "red": "intermediate",
+    "black": "beginner",
+    "seed": 608,
+    "plies": 200,
+    "status": 0,
+    "winner": null
+   },
+   {
+    "red": "intermediate",
+    "black": "advanced",
+    "seed": 601,
+    "plies": 92,
+    "status": 2,
+    "winner": "advanced"
+   },
+   {
+    "red": "advanced",
+    "black": "intermediate",
+    "seed": 601,
+    "plies": 149,
+    "status": 3,
+    "winner": "advanced"
+   },
+   {
+    "red": "intermediate",
+    "black": "advanced",
+    "seed": 602,
+    "plies": 98,
+    "status": 2,
+    "winner": "advanced"
+   },
+   {
+    "red": "advanced",
+    "black": "intermediate",
+    "seed": 602,
+    "plies": 51,
+    "status": 2,
+    "winner": "advanced"
+   },
+   {
+    "red": "intermediate",
+    "black": "advanced",
+    "seed": 603,
+    "plies": 66,
+    "status": 2,
+    "winner": "advanced"
+   },
+   {
+    "red": "advanced",
+    "black": "intermediate",
+    "seed": 603,
+    "plies": 115,
+    "status": 2,
+    "winner": "advanced"
+   },
+   {
+    "red": "intermediate",
+    "black": "advanced",
+    "seed": 604,
+    "plies": 76,
+    "status": 2,
+    "winner": "advanced"
+   },
+   {
+    "red": "advanced",
+    "black": "intermediate",
+    "seed": 604,
+    "plies": 131,
+    "status": 2,
+    "winner": "advanced"
+   },
+   {
+    "red": "intermediate",
+    "black": "advanced",
+    "seed": 605,
+    "plies": 200,
+    "status": 0,
+    "winner": null
+   },
+   {
+    "red": "advanced",
+    "black": "intermediate",
+    "seed": 605,
+    "plies": 200,
+    "status": 0,
+    "winner": null
+   },
+   {
+    "red": "intermediate",
+    "black": "advanced",
+    "seed": 606,
+    "plies": 70,
+    "status": 2,
+    "winner": "advanced"
+   },
+   {
+    "red": "advanced",
+    "black": "intermediate",
+    "seed": 606,
+    "plies": 55,
+    "status": 2,
+    "winner": "advanced"
+   },
+   {
+    "red": "intermediate",
+    "black": "advanced",
+    "seed": 607,
+    "plies": 110,
+    "status": 3,
+    "winner": "advanced"
+   },
+   {
+    "red": "advanced",
+    "black": "intermediate",
+    "seed": 607,
+    "plies": 200,
+    "status": 0,
+    "winner": null
+   },
+   {
+    "red": "intermediate",
+    "black": "advanced",
+    "seed": 608,
+    "plies": 118,
+    "status": 3,
+    "winner": "advanced"
+   },
+   {
+    "red": "advanced",
+    "black": "intermediate",
+    "seed": 608,
+    "plies": 85,
+    "status": 2,
+    "winner": "advanced"
+   }
+  ]
+ }
+}

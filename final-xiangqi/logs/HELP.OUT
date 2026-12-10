@@ -1,4 +1,5 @@
 YIJIAN 1.0 - pop-up Chinese chess (xiangqi) for DOS, 8086 assembly
+YIJIAN /W writes pending records. /A watches until F12.
 Usage: YIJIAN      install; then F12 shows and hides the board
        YIJIAN /P   install and open the main menu at once
        YIJIAN /S   status of the installed copy

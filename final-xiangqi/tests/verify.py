@@ -4,6 +4,9 @@ Stages (all run by default):
   build   assemble and link YIJIAN.EXE and the test programs
   rules   compare the 8086 rules engine with tests/xqref.py (perft, legal
           moves, game status, Chinese notation)
+  ai      compare the computer's choices with tests/xqai.py (best score,
+          move among the best), tactical positions, whole games of the
+          computer against itself, timing at the course CPU speed
   tsr     install, pop up, play, hide, undo, uninstall ... driven by
           DOSBox-X AUTOTYPE and the resident far API, checked through
           DEBUG dumps of video memory and YIJIAN /S
@@ -22,8 +25,9 @@ import sys
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / 'tests'))
 import xqref  # noqa: E402
+import xqai  # noqa: E402
 
-MODULES = ('YJMAIN', 'YJKEY', 'YJMOUSE', 'YJMENU', 'YJRULE', 'YJDRAW', 'YJFONT')
+MODULES = ('YJMAIN', 'YJKEY', 'YJMOUSE', 'YJMENU', 'YJRULE', 'YJAI', 'YJDRAW', 'YJFONT')
 SHOW = subprocess.SW_HIDE                   # DOSBox-X window state for test runs
 ATTEMPTS = {}                               # DOSBox-X runs that needed a retry
 KEYBOARD_ROUNDS = []                        # failed checks of each keyboard round
@@ -126,7 +130,7 @@ def build(dos, logs):
         lines += ['masm %s.ASM,%s.OBJ,%s.LST; > d:\\tests\\yj\\%s.LOG' % (m, m, m, m), 'if errorlevel 1 goto fail']
     lines += ['link %s,YIJIAN.EXE,YIJIAN.MAP /MAP; > d:\\tests\\yj\\LINK.LOG' % '+'.join(MODULES),
               'if errorlevel 1 goto fail',
-              'link YJPERFT+YJRULE,YJPERFT.EXE,YJPERFT.MAP /MAP; > d:\\tests\\yj\\LINKP.LOG',
+              'link YJPERFT+YJRULE+YJAI,YJPERFT.EXE,YJPERFT.MAP /MAP; > d:\\tests\\yj\\LINKP.LOG',
               'if errorlevel 1 goto fail',
               'link TWAIT; > d:\\tests\\yj\\LINKT.LOG', 'if errorlevel 1 goto fail',
               'link HOOK1C; > d:\\tests\\yj\\LINKH.LOG', 'if errorlevel 1 goto fail']
@@ -280,6 +284,273 @@ def rules(dos, logs):
 
 
 # ----------------------------------------------------------------------
+# Computer opponent
+# ----------------------------------------------------------------------
+
+AI_POSITIONS = [
+    ('free_horse', '3k5/9/9/9/2n6/9/9/2R6/9/5K3 w'),           # nothing guards the horse
+    ('mate_or_horse', '3k5/9/9/9/2n6/9/9/2R6/9/4K4 w'),        # the king on e0 also makes c2d2 a forced mate
+    ('defended_cannon', '2r1k4/9/9/2c6/9/9/9/2R6/9/3K5 w'),     # bait: the rook on c9 takes back
+    ('mate_in_one', '3k5/R8/1R5n1/8p/9/9/9/9/9/4K4 w'),         # b7b9 / b7d7 mate; b7h7 takes a horse
+    ('stop_mate', '3k5/R8/1R5n1/7r1/9/9/9/9/9/4K4 b'),         # countercheck or Red mates next
+]
+AI_NODE_CAP = 10000                       # NODE_CAP in YJAI.ASM
+LEVEL_NAME = {0: 'beginner', 1: 'intermediate'}
+
+
+def parse_move(mv):
+    return ord(mv[0]) - 97, int(mv[1]), ord(mv[2]) - 97, int(mv[3])
+
+
+def ai_cases():
+    """Opening, the tactical positions and every other position of the
+    seeded random games used for the rules engine."""
+    games = [c for c in rule_cases() if c[0].startswith('game')]
+    return [('opening', xqref.START_FEN)] + AI_POSITIONS + games[::2]
+
+
+def ai(dos, logs):
+    """The 8086 search against the reference search of tests/xqai.py.  Runs
+    at the course CPU speed (cycles=10000), so the timer ticks it reports
+    are what a player waits."""
+    cases = ai_cases()
+    lines = []
+    for i, (name, fen) in enumerate(cases):
+        for level in (0, 1):
+            lines.append('A %d %d %s' % (level, 1000 + i, fen))
+    quiet_mate = '3k5/2R6/9/9/2N6/2p6/9/9/9/4K4 w'
+    deep_cases = cases + [('quiet_mate', quiet_mate)]
+    for i, (_, fen) in enumerate(deep_cases):
+        lines.append('A 2 %d %s' % (1000 + i, fen))
+    for level in (0, 0, 1, 1):               # the same seed twice: the same choice
+        lines.append('A %d 4242 %s' % (level, xqref.START_FEN))
+    for seed in range(1, 9):                 # other seeds: other equal moves
+        lines.append('A 0 %d %s' % (seed, xqref.START_FEN))
+    games = [(0, 1, 501), (1, 0, 502)]       # (Red's level, Black's level, seed)
+    for red, black, seed in games:
+        lines.append('G %d %d %d 200 %s' % (red, black, seed, xqref.START_FEN))
+    dos_text(dos.scratch / 'AI.IN', '\n'.join(lines) + '\n')
+    ok = dos.run('AI', ['YJPERFT < d:\\tests\\yj\\AI.IN > d:\\tests\\yj\\AI.OUT'], timeout=600)
+    out = dos.out('AI.OUT').splitlines()
+    shutil.copyfile(dos.scratch / 'AI.IN', logs / 'AI.IN')
+    shutil.copyfile(dos.scratch / 'AI.OUT', logs / 'AI.OUT')
+    checks, rows, pos = {'driver_finished': ok}, [], 0
+    ticks = {0: [], 1: []}
+    nodes = {0: [], 1: []}
+    chosen = {}
+
+    def take():
+        nonlocal pos
+        pos += 1
+        return out[pos - 1] if pos - 1 < len(out) else ''
+    for name, fen in cases:
+        board, side = xqref.parse_fen(fen)
+        for level in (0, 1):
+            parts = take().split()
+            top, best = xqai.best_moves(board, side, level)
+            got = parts[1] if len(parts) == 5 and parts[0] == 'AI' else None
+            score = int(parts[2]) if got else None
+            if got:
+                nodes[level].append(int(parts[3]))
+                ticks[level].append(int(parts[4]))
+            chosen[(name, level)] = got
+            case = {'move_among_best': got in best, 'score_is_best': score == top,
+                    'under_node_cap': got is not None and int(parts[3]) < AI_NODE_CAP}
+            rows.append({'name': name, 'fen': fen, 'level': level, 'move': got, 'score': score,
+                         'nodes': int(parts[3]) if got else None, 'ticks': int(parts[4]) if got else None,
+                         'best_score': top, 'best_moves': sorted(best), 'checks': case})
+            for k, v in case.items():
+                checks['%s.%s.%s' % (name, LEVEL_NAME[level], k)] = v
+    advanced = []
+    for i, (name, fen) in enumerate(deep_cases):
+        b, side = xqref.parse_fen(fen)
+        tag, move, score, count, elapsed = take().split()
+        score, count, elapsed = int(score), int(count), int(elapsed)
+        valid = tag == 'AI' and move in {xqref.iccs(m) for m in xqref.legal_moves(b, side)}
+        checks['advanced.' + name + '.legal'] = valid
+        checks['advanced.' + name + '.budget'] = 0 < count <= AI_NODE_CAP
+        if count == AI_NODE_CAP:
+            shallow = rows[2 * i + 1]
+            checks['advanced.' + name + '.fallback'] = (move, score) == (shallow['move'], shallow['score'])
+        if name in ('free_horse', 'defended_cannon', 'stop_mate', 'quiet_mate'):
+            top, best = xqai.best_moves(b, side, 2)
+            checks['advanced.' + name + '.exact'] = score == top and move in best
+        if name == 'quiet_mate':
+            checks['advanced.forced_win'] = score == xqai.MATE - 3 and xqai.best_moves(b, side, 1)[0] < score
+        advanced.append(dict(name=name, fen=fen, move=move, score=score, nodes=count, ticks=elapsed))
+    print('advanced: %d positions, mean %.1f ticks, max %d, %d budget stops' % (
+        len(advanced), sum(r['ticks'] for r in advanced) / len(advanced),
+        max(r['ticks'] for r in advanced), sum(r['nodes'] == AI_NODE_CAP for r in advanced)))
+    again = [take() for _ in range(4)]       # move, score and nodes agree in each pair
+    checks['same_seed_same_choice'] = (all(len(a.split()) == 5 for a in again) and
+                                       again[0].split()[:4] == again[1].split()[:4] and
+                                       again[2].split()[:4] == again[3].split()[:4])
+    seeded = [take().split() for _ in range(8)]
+    checks['other_seeds_other_equal_moves'] = len({p[1] for p in seeded if len(p) == 5}) >= 2
+    # tactical facts the positions are there to show
+    facts = {
+        'beginner_takes_a_free_horse': chosen[('free_horse', 0)] == 'c2c5',
+        'intermediate_prefers_forced_mate_to_horse': chosen[('mate_or_horse', 1)] == 'c2d2',
+        'beginner_avoids_the_bait': chosen[('defended_cannon', 0)] not in (None, 'c2c6'),
+        'intermediate_sees_the_rook_take_back': chosen[('defended_cannon', 1)] not in (None, 'c2c6'),
+        'beginner_finds_the_mate': chosen[('mate_in_one', 0)] in ('b7b9', 'b7d7'),
+        'beginner_develops_instead_of_sacrificing': chosen[('opening', 0)] in ('b0c2', 'h0g2'),
+        'intermediate_prevents_mate': chosen[('stop_mate', 1)] in ('h6h0', 'h6e6'),
+        'intermediate_finds_the_mate': chosen[('mate_in_one', 1)] in ('b7b9', 'b7d7'),
+        'intermediate_opens_with_a_horse': chosen[('opening', 1)] in ('b0c2', 'h0g2'),
+    }
+    checks.update({'fact.' + k: v for k, v in facts.items()})
+    # whole games of the computer against itself
+    game_rows = []
+    for red, black, seed in games:
+        board, side = xqref.parse_fen(xqref.START_FEN)
+        legal_all, best_all, moves = True, True, []
+        end = None
+        while True:
+            line = take()
+            if line.startswith('GEND'):
+                end = line.split()
+                break
+            parts = line.split()
+            if len(parts) != 4 or parts[0] != 'GM':
+                legal_all = False
+                break
+            mv = parse_move(parts[1])
+            level = red if side == 'r' else black
+            if mv not in xqref.legal_moves(board, side):
+                legal_all = False
+                break
+            # every move of the beginner, every fourth of the intermediate
+            if level == 0 or len(moves) % 4 == 0:
+                top, best = xqai.best_moves(board, side, level)
+                if parts[1] not in best or int(parts[2]) != top:
+                    best_all = False
+            moves.append(parts[1])
+            nodes[level].append(int(parts[3]))
+            xqref.make(board, mv)
+            side = 'b' if side == 'r' else 'r'
+        status = xqref.status(board, side)
+        tag = 'game_%s_vs_%s' % (LEVEL_NAME[red], LEVEL_NAME[black])
+        finished = end is not None and int(end[1]) == len(moves) and int(end[2]) == STATUS_CODE[status]
+        over = status in ('mate', 'stalemate')
+        winner = ('Black' if side == 'r' else 'Red') if over else None
+        checks[tag + '.all_moves_legal'] = legal_all
+        checks[tag + '.moves_among_best'] = best_all
+        checks[tag + '.end_status_agrees'] = finished
+        checks[tag + '.played_to_the_end'] = over
+        game_rows.append({'red': LEVEL_NAME[red], 'black': LEVEL_NAME[black], 'seed': seed, 'plies': len(moves),
+                          'result': status, 'winner': winner, 'moves': moves})
+    summary = {lv: {'positions': len(ticks[lv]), 'mean_ticks': sum(ticks[lv]) / max(len(ticks[lv]), 1),
+                    'max_ticks': max(ticks[lv] or [0]), 'mean_nodes': sum(nodes[lv]) / max(len(nodes[lv]), 1),
+                    'max_nodes': max(nodes[lv] or [0])} for lv in (0, 1)}
+    for lv in (0, 1):
+        print('ai %s: %d positions, %.1f ticks (%.0f ms) on average, at most %d; nodes %.0f on average, at most %d' % (
+            LEVEL_NAME[lv], summary[lv]['positions'], summary[lv]['mean_ticks'],
+            summary[lv]['mean_ticks'] * 54.9, summary[lv]['max_ticks'], summary[lv]['mean_nodes'],
+            summary[lv]['max_nodes']))
+    # Play a second pair at maximum emulator speed. Keep their timings
+    # separate from the fixed-speed benchmark above. Replay every ply in Python.
+    matches = [(2, 1, 501), (1, 2, 502)]
+    dos_text(dos.scratch / 'DEEP.IN', ''.join(
+        'G %d %d %d 140 %s\n' % (*pair, xqref.START_FEN) for pair in matches))
+    checks['advanced.matches_finished'] = dos.run(
+        'DEEP', [r'YJPERFT < d:\tests\yj\DEEP.IN > d:\tests\yj\DEEP.OUT'], fast=True, timeout=240)
+    stream = iter(dos.out('DEEP.OUT').splitlines())
+    for red, black, seed in matches:
+        board, side = xqref.parse_fen(xqref.START_FEN)
+        moves, seen = [], {}
+        tag = 'advanced.as_' + ('red' if red == 2 else 'black')
+        valid = True
+        end = []
+        for line in stream:
+            parts = line.split()
+            if parts[0] == 'GEND':
+                end = parts
+                break
+            move = parse_move(parts[1])
+            if parts[0] != 'GM' or move not in xqref.legal_moves(board, side):
+                valid = False
+                break
+            moves.append(parts[1])
+            xqref.make(board, move)
+            side = 'b' if side == 'r' else 'r'
+            fen = xqref.to_fen(board, side)
+            seen[fen] = seen.get(fen, 0) + 1
+        status = xqref.status(board, side)
+        checks[tag + '.legal'] = valid and bool(moves)
+        checks[tag + '.status'] = (end == ['GEND', str(len(moves)), str(STATUS_CODE[status])]
+                                   and (len(moves) == 140 or status in ('mate', 'stalemate')))
+        # In the old Red game the same 8-ply loop persisted to move 140.
+        checks[tag + '.no_persistent_loop'] = max(seen.values(), default=0) <= 3
+        winner = ('Black' if side == 'r' else 'Red') if status in ('mate', 'stalemate') else None
+        game_rows.append(dict(red='advanced' if red == 2 else 'intermediate',
+                              black='advanced' if black == 2 else 'intermediate',
+                              seed=seed, plies=len(moves), result=status, winner=winner,
+                              moves=moves, limit=140, max_occurrences=max(seen.values(), default=0)))
+    for g in game_rows:
+        print('game %s (Red) vs %s (Black): %d plies, %s, winner %s' % (g['red'], g['black'], g['plies'],
+                                                                     g['result'], g['winner']))
+    matches = level_matches(dos, checks)
+    (logs / '人机对照.json').write_text(json.dumps({'positions': rows, 'advanced': advanced, 'games': game_rows, 'timing': summary,
+                                                  'repeat': again, 'seeds': [' '.join(p) for p in seeded],
+                                                  'matches': matches},
+                                                 ensure_ascii=False, indent=1), encoding='utf-8')
+    return checks
+
+
+def level_matches(dos, checks):
+    """One game shows little about strength.  Each pair of neighbouring
+    levels plays 8 seeds with both colours (16 games, at most 200 plies,
+    maximum emulator speed); the higher level must win more games than the
+    lower one.  Every move is replayed in Python; a perpetual-check loss
+    (status 4 or 5, judged by YJRULE.ASM) counts for the other side."""
+    names = {0: 'beginner', 1: 'intermediate', 2: 'advanced'}
+    games = [(r, b, seed) for lo, hi in ((0, 1), (1, 2)) for seed in range(601, 609)
+             for r, b in ((lo, hi), (hi, lo))]
+    dos_text(dos.scratch / 'MATCH.IN', ''.join('G %d %d %d 200 %s\n' % (r, b, s, xqref.START_FEN)
+                                              for r, b, s in games))
+    checks['match.finished'] = dos.run(
+        'MATCH', [r'YJPERFT < d:\tests\yj\MATCH.IN > d:\tests\yj\MATCH.OUT'], fast=True, timeout=900)
+    stream = iter(dos.out('MATCH.OUT').splitlines())
+    tally = {}
+    legal_all = statuses_agree = True
+    rows = []
+    for red, black, seed in games:
+        board, side = xqref.parse_fen(xqref.START_FEN)
+        plies, end = 0, []
+        for line in stream:
+            parts = line.split()
+            if parts and parts[0] == 'GEND':
+                end = parts
+                break
+            if len(parts) != 4 or parts[0] != 'GM' or parse_move(parts[1]) not in xqref.legal_moves(board, side):
+                legal_all = False
+                break
+            xqref.make(board, parse_move(parts[1]))
+            side = 'b' if side == 'r' else 'r'
+            plies += 1
+        code = int(end[2]) if len(end) == 3 else -1
+        status = xqref.status(board, side)
+        if code in (4, 5):                   # Python has no repetition rule: trust the 8086 judge
+            winner = black if code == 4 else red
+        else:
+            statuses_agree &= code == STATUS_CODE[status] and int(end[1]) == plies
+            winner = (black if side == 'r' else red) if status in ('mate', 'stalemate') else None
+        key = '%s_over_%s' % (names[max(red, black)], names[min(red, black)])
+        t = tally.setdefault(key, {'higher': 0, 'lower': 0, 'unfinished': 0})
+        t['unfinished' if winner is None else 'higher' if winner == max(red, black) else 'lower'] += 1
+        rows.append({'red': names[red], 'black': names[black], 'seed': seed, 'plies': plies, 'status': code,
+                     'winner': names.get(winner)})
+    checks['match.all_moves_legal'] = legal_all
+    checks['match.end_status_agrees'] = statuses_agree
+    for key, t in tally.items():
+        checks['match.' + key] = t['higher'] > t['lower']
+        print('match %s: %d won, %d lost, %d unfinished' % (key.replace('_over_', ' vs '), t['higher'],
+                                                             t['lower'], t['unfinished']))
+    return {'tally': tally, 'games': rows}
+
+
+# ----------------------------------------------------------------------
 # Resident program
 # ----------------------------------------------------------------------
 
@@ -383,8 +654,19 @@ class ApiScript:
         lo, hi = self.s['VISIBLE'], self.s['SND_PTR'] + 2
         self.lines += ['d es:%X l %X' % (lo, hi - lo), 'd es:%X l E0' % self.s['BOARD'],
                        'd es:%X l 5' % self.s['SIDE'], 'd 40:49 l 1',
-                       'd es:%X l 4' % self.s['MOUSE_OK'], 'd es:%X l 8' % self.s['SCREEN']]
+                       'd es:%X l 4' % self.s['MOUSE_OK'], 'd es:%X l 8' % self.s['SCREEN'],
+                       'd es:%X l 3' % self.s['AI_LEVEL']]
         self.snaps.append((tag, expect))
+
+    def computer(self, level, side, seed):
+        """Far API AH = 5: the position on the board against the computer."""
+        self.lines += ['r bx', '%04X' % side, 'r dx', '%04X' % seed]
+        self.call(5, level)
+
+    def hold_computer(self, ticks=0x60):
+        """Make the computer wait longer (about 5 s) before its move, so the
+        next few keys surely arrive on its turn."""
+        self.lines.append('e es:%X %X' % (self.s['AI_WAIT'], ticks))
 
     def wait_stub(self):
         """Routine at 3E0H: wait until the BIOS tick count has changed 18
@@ -421,8 +703,10 @@ class ApiScript:
 def scenario_checks(syms, script, out_text, checks, rows, prefix):
     """Compare every snapshot of `script` (an ApiScript run through DEBUG,
     output `out_text`) with what it expects; add the results to `checks`."""
-    dumps = {'ui': [], 'board': [], 'side': [], 'mode': [], 'mouse': [], 'menu': []}
+    dumps = {'ui': [], 'board': [], 'side': [], 'mode': [], 'mouse': [], 'menu': [], 'ai': []}
     for cmd, resp in debug_blocks(out_text):
+        if cmd == 'd es:%X l 3' % syms['AI_LEVEL']:
+            dumps['ai'].append(parse_dump(resp))
         if cmd.startswith('d es:%X l' % syms['VISIBLE']):
             dumps['ui'].append(parse_dump(resp))
         elif cmd.startswith('d es:%X l E0' % syms['BOARD']):
@@ -439,8 +723,8 @@ def scenario_checks(syms, script, out_text, checks, rows, prefix):
     seen = {}
     for i, (tag, want) in enumerate(script.snaps):
         try:
-            ui, bd, sd, md, mo, mn = (dumps['ui'][i], dumps['board'][i], dumps['side'][i], dumps['mode'][i],
-                                      dumps['mouse'][i], dumps['menu'][i])
+            ui, bd, sd, md, mo, mn, ad = (dumps['ui'][i], dumps['board'][i], dumps['side'][i], dumps['mode'][i],
+                                          dumps['mouse'][i], dumps['menu'][i], dumps['ai'][i])
         except IndexError:
             checks['%s.%s.dumped' % (prefix, tag)] = False
             continue
@@ -459,7 +743,8 @@ def scenario_checks(syms, script, out_text, checks, rows, prefix):
                'sandbox': u('SANDBOX'), 'sb_start': u('SB_START', 2),
                'screen': mn.get(syms['SCREEN']), 'game_on': mn.get(syms['GAME_ON']),
                'game_mode': mn.get(syms['GAME_MODE']), 'list_sel': mn.get(syms['LIST_SEL']),
-               'menu_msg': mn.get(syms['MENU_MSG']), 'menu_confirm': mn.get(syms['MENU_CONFIRM'])}
+               'menu_msg': mn.get(syms['MENU_MSG']), 'menu_confirm': mn.get(syms['MENU_CONFIRM']),
+               'ai_level': ad.get(syms['AI_LEVEL']), 'ai_side': ad.get(syms['AI_SIDE'])}
         seen[tag] = got
         note_bytes = []
         for k in range(8):
@@ -468,12 +753,17 @@ def scenario_checks(syms, script, out_text, checks, rows, prefix):
                 break
             note_bytes.append(v)
         row = {'step': tag, 'checks': {}}
+        def fen_is(fen):
+            fb, fs = xqref.parse_fen(fen)
+            return (all(bd.get(syms['BOARD'] + k) == v for k, v in board_bytes(fb).items()) and
+                    sd[syms['SIDE']] == (0 if fs == 'r' else 8))
         for key, val in want.items():
             if key == 'fen':
-                fb, fs = xqref.parse_fen(val)
-                exp = board_bytes(fb)
-                ok = (all(bd.get(syms['BOARD'] + k) == v for k, v in exp.items()) and
-                      sd[syms['SIDE']] == (0 if fs == 'r' else 8))
+                ok = fen_is(val)
+            elif key == 'fen_in':                            # one of these positions
+                ok = any(fen_is(f) for f in val)
+            elif key == 'over':                              # checkmate or stalemate
+                ok = (got['state'] >= 2) == val
             elif key == 'clock':
                 ok = all(t < 18 for t in got['clock'])      # reset; at most one tick since
             elif key == 'clock_as':                          # stood still since snapshot `val`
@@ -564,11 +854,16 @@ def tsr(dos, logs, images):
             'autotype -w 0.2 -p 0.1 a b c', 'TWAIT 20',
             'debug < %sKBUF.IN > %sKBUF1.OUT' % (y, y), 'TWAIT 0 F',
             # F12 opens the main menu; Enter (New game), Enter (Two players), then play
-            'autotype -w 0.2 -p 0.15 f12 enter enter enter left left left enter', 'TWAIT 55',
+            'autotype -w 0.2 f12', 'TWAIT 14',
+            'autotype -w 0.2 -p 0.15 enter enter', 'TWAIT 19',
+            'autotype -w 0.2 -p 0.15 enter left left left enter', 'TWAIT 28',
             'debug < %sSHOT.IN > %sSHOT.OUT' % (y, y),
             'YIJIAN /S > %sSTAT2.OUT' % y,
-            'autotype -w 0.2 -p 0.1 right right right up up up up up up up enter left down down enter',
-            'TWAIT 50',
+            # Split the long navigation burst so DOSBox-X can drain its keyboard queue.
+            'autotype -w 0.2 -p 0.15 right right right', 'TWAIT 20',
+            'autotype -w 0.2 -p 0.15 up up up up', 'TWAIT 23',
+            'autotype -w 0.2 -p 0.15 up up up enter', 'TWAIT 23',
+            'autotype -w 0.2 -p 0.15 left down down enter', 'TWAIT 23',
             'YIJIAN /S > %sSTAT3.OUT' % y, 'TWAIT 40', 'YIJIAN /S > %sSTAT3B.OUT' % y,
             'autotype -w 0.2 f12', 'TWAIT 20',
             'debug < %sSCR1.IN > %sSCR1.OUT' % (y, y),
@@ -599,7 +894,7 @@ def tsr(dos, logs, images):
                 waits += 1
         for f in sc.glob('TW*.OUT'):
             f.unlink()
-        checks['run1_finished'] = dos.run_retry('T1', run1, timeout=180)
+        checks['run1_finished'] = dos.run_retry('T1', run1, timeout=75)
         stalls = [read(f).strip() for f in sorted(sc.glob('TW*.OUT')) if 'STALL' in read(f)]
         for s in stalls:
             print('timer stall:', s)
@@ -679,10 +974,10 @@ def tsr(dos, logs, images):
                    for i in range(3)]
         sizes = [int(m.group(1).replace(',', '')) if m else None for m in largest]
         checks['memory_released'] = sizes[0] is not None and sizes[0] == sizes[2]
-        # about 20.8 KB since the menus and the sandbox came (16.7 KB before):
-        # 106 glyphs, the menu screens, 4000 bytes of saved text screen,
-        # 640 of mouse state
-        checks['resident_size_reasonable'] = sizes[0] is not None and 0 < sizes[0] - sizes[1] < 24 * 1024
+        # about 26.2 KiB with three computer levels:
+        # 118 glyphs, the menu screens, 4000 bytes of saved text screen,
+        # 640 of mouse state, 1120 of piece values, 1536 of search move lists
+        checks['resident_size_reasonable'] = sizes[0] is not None and 0 < sizes[0] - sizes[1] < 35 * 1024
         checks['refuses_remove_when_1c_hooked'] = 'Cannot remove' in stat('UN2.OUT')
         checks['still_installed_after_refusal'] = 'installed at segment' in stat('STAT7.OUT')
         return checks
@@ -722,13 +1017,27 @@ def tsr(dos, logs, images):
     api.save('MNFULL.BIN')
     api.key('enter')
     api.snap('mode_list', {'screen': 2, 'list_sel': 1, 'menu_msg': 0})
-    for n, name in ((2, 'ai'), (3, 'replay'), (4, 'puzzle')):
+    api.key('down')
+    api.snap('computer_selected', {'list_sel': 2, 'menu_msg': 0})
+    api.save('MODES.BIN')
+    api.key('enter')                        # 人机对弈: levels and sides
+    api.snap('computer_list', {'screen': 4, 'list_sel': 2, 'game_on': 0})
+    api.save('AILIST.BIN')
+    api.key('up')
+    api.snap('computer_list_wraps', {'screen': 4, 'list_sel': 7})
+    api.key('esc')
+    api.snap('computer_list_esc', {'screen': 2, 'list_sel': 2, 'game_on': 0})
+    api.key('enter')
+    api.keys('up', 'enter')                 # 返回 in the computer list
+    api.snap('computer_list_back', {'screen': 2, 'list_sel': 2})
+    api.keys('down', 'enter')
+    api.snap('record_list', {'screen': 5, 'list_sel': 1})
+    api.key('esc')
+    for n, name in ((4, 'puzzle'),):
         api.key('down')
         api.snap('reserved_%s_selected' % name, {'list_sel': n, 'menu_msg': 0})
         api.key('enter')
         api.snap('reserved_%s_says_coming' % name, {'screen': 2, 'list_sel': n, 'menu_msg': 2, 'game_on': 0})
-        if name == 'ai':
-            api.save('MODES.BIN')
     api.key('down')
     api.key('enter')                        # 返回
     api.snap('mode_list_back', {'screen': 1, 'list_sel': 2})
@@ -788,6 +1097,39 @@ def tsr(dos, logs, images):
     api.load_fen(stale_fen)
     api.snap('stalemate', {'state': 3, 'check': 0})
     api.save('STALE.BIN')
+    # Three complete cycles. The last move may be an evasion or a check.
+    loops = [
+        ('red', '3k5/9/4R4/9/9/9/9/9/9/5K3 w', 'e7d7 d9e9 d7e7 e9d9', 4),
+        ('black', '5k3/9/9/9/9/9/9/3r5/9/3K5 w', 'd0e0 d2e2 e0d0 e2d2', 5),
+        ('quiet', xqref.START_FEN, 'b0c2 b9c7 c2b0 c7b9', 0),
+    ]
+    for label, fen, sequence, outcome in loops:
+        api.load_fen(fen)
+        b, s = xqref.parse_fen(fen)
+        for i, mv in enumerate(sequence.split() * 3, 1):
+            m = parse_move(mv)
+            assert m in xqref.legal_moves(b, s)
+            xqref.make(b, m)
+            s = 'b' if s == 'r' else 'r'
+            api.move(mv)
+            if i in (8, 11, 12):
+                api.snap('cycle_%s_%d' % (label, i), {
+                    'state': outcome if i == 12 else STATUS_CODE[xqref.status(b, s)],
+                    'ply': i, 'fen': xqref.to_fen(b, s)})
+        if label == 'red':
+            api.save('LONG.BIN')
+            api.key('enter')
+            api.snap('perpetual_stops_play', {'state': 4, 'ply': 12, 'sel': 0})
+            api.key('u')
+            api.cursor = sq('e9')
+            api.snap('undo_perpetual', {'state': 1, 'ply': 11, 'cursor': api.cursor})
+            api.key('t')
+            api.move('e9d9')
+            api.snap('trial_perpetual', {'sandbox': 1, 'state': 4, 'ply': 12})
+            api.key('t')
+            api.snap('leave_trial_perpetual', {'sandbox': 0, 'state': 1, 'ply': 11})
+            api.cursor = sq('e9')
+    api.load_fen(stale_fen)
     api.key('n')
     api.snap('new_game_asks', {'confirm': 1})
     api.key('n')
@@ -964,7 +1306,11 @@ def tsr(dos, logs, images):
             'mov ax,14', 'int 33', 'pop cx', 'pop dx', 'pop es')          # handler -> CX, ES:DX
     ms.lines += ['e 3f0 cb']
     ms.save('TXTM0.BIN', vga=False)
-    ms.lines += ['g=300', 'g=340', 'g=360', 'd 600 l 240']
+    # Let pending INT 33h events settle before each full 576-byte snapshot.
+    # Keep 3F0h free for the foreground callback.
+    ms.stub(0x400, 'push ds', 'mov ax,40', 'mov ds,ax', 'mov cx,3', 'mov bx,[6c]',
+            'cmp bx,[6c]', 'je 40d', 'loop 409', 'pop ds')
+    ms.lines += ['g=300', 'g=400', 'g=340', 'g=360', 'd 600 l 240']
     ms.key('f12')
     ms.snap('shown', {'visible': 1, 'mode': 0x13, 'mouse_ok': 1, 'mouse_on': 1, 'hover': 0, 'screen': 1,
                       'list_sel': 2})
@@ -982,8 +1328,15 @@ def tsr(dos, logs, images):
     ms.click(160, 118)
     ms.snap('menu_click_new_game', {'screen': 2, 'list_sel': 1})
     ms.click(160, 82)
-    ms.snap('mode_click_reserved', {'screen': 2, 'list_sel': 2, 'menu_msg': 2, 'game_on': 0})
-    ms.mouse(8, 160, 82)
+    ms.snap('mode_click_computer', {'screen': 4, 'list_sel': 2, 'game_on': 0})
+    ms.mouse(1, 125, 97)
+    ms.snap('computer_pointer_selects', {'screen': 4, 'list_sel': 4})
+    ms.mouse(8, 160, 126)
+    ms.snap('computer_right_button_back', {'screen': 2, 'list_sel': 2})
+    ms.click(160, 104)
+    ms.snap('mouse_record_list', {'screen': 5, 'list_sel': 1, 'game_on': 0})
+    ms.mouse(8, 160, 104)
+    ms.mouse(8, 160, 104)
     ms.snap('mode_right_button_back', {'screen': 1, 'list_sel': 2})
     ms.click(160, 118)
     ms.click(160, 60)
@@ -1049,7 +1402,7 @@ def tsr(dos, logs, images):
     ms.click(260, 185)
     ms.snap('hide_button', {'visible': 0, 'mode': 3, 'mouse_on': 0, 'ply': 0})
     ms.save('TXTM1.BIN', vga=False)
-    ms.lines += ['g=3C0', 'g=340', 'g=360', 'd 600 l 240']
+    ms.lines += ['g=400', 'g=3C0', 'g=340', 'g=360', 'd 600 l 240']
     ms.click(160, 150)                      # a late event after the board is gone
     ms.snap('ignored_while_hidden', {'visible': 0, 'sel': 0, 'mode': 3})
     ms.lines += ['g=380', 'q']               # no handler left behind in DEBUG's memory
@@ -1172,10 +1525,130 @@ def tsr(dos, logs, images):
                                         and re.search(r'^Moves\s*: 3\s*$', stsb, re.M) is not None
                                         and re.search(r'^Board\s*: hidden\s*$', stsb, re.M) is not None)
 
+    # ---------- run 7: against the computer.  From the menu, the player
+    # (Red) moves, the computer answers half a second later with one of
+    # its best moves (tests/xqai.py); undo takes back both.  On the
+    # computer's turn no piece can be picked and the sandbox stays shut;
+    # the menu and the hidden board make it wait.  It finds a mate; with
+    # the player taking Black it opens the game ----------
+    def position_after(fen, move):
+        b, s = xqref.parse_fen(fen)
+        xqref.make(b, parse_move(move))
+        return xqref.to_fen(b, 'b' if s == 'r' else 'r')
+
+    def answers(fen, level):
+        """The positions after each of the computer's best moves."""
+        b, s = xqref.parse_fen(fen)
+        return sorted(position_after(fen, mv) for mv in xqai.best_moves(b, s, level)[1])
+    start = xqref.START_FEN
+    fen1 = position_after(start, 'h2e2')
+    replies1 = answers(fen1, 0)
+    mate_fen = dict(AI_POSITIONS)['mate_in_one']
+    cp = ApiScript(syms)
+    cp.stub(0x3A0, 'mov ax,2', 'int 33')
+    cp.wait_stub()
+    cp.key('f12')
+    cp.lines.append('g=3A0')
+    cp.keys('enter', 'down', 'enter')       # 新的对局, 人机对弈
+    cp.keys('left', 'enter')                # 初级 执红先走
+    cp.snap('computer_game_started', {'screen': 0, 'game_on': 1, 'game_mode': 1, 'ai_level': 0, 'ai_side': 8,
+                                      'ply': 0, 'fen': start})
+    cp.move('h2e2')
+    cp.snap('player_moved', {'ply': 1, 'fen': fen1})
+    cp.save('AITHINK.BIN')
+    cp.wait()
+    cp.wait()
+    cp.snap('computer_answered', {'ply': 2, 'fen_in': replies1, 'state': 0})
+    cp.save('AIGAME.BIN')
+    cp.key('u')
+    cp.snap('undo_takes_back_both', {'ply': 0, 'fen': start, 'last': (0, 0), 'cursor': sq('h2')})
+    cp.cursor = sq('h2')
+    cp.move('h2e2')
+    cp.hold_computer()
+    cp.goto('b7')                           # Black's cannon: Black is to move, but Black is the computer
+    cp.key('enter')
+    cp.key('t')
+    cp.snap('computer_turn_refuses_input', {'ply': 1, 'sel': 0, 'sandbox': 0, 'fen': fen1})
+    cp.key('u')
+    cp.snap('undo_on_computer_turn', {'ply': 0, 'fen': start, 'cursor': sq('h2')})
+    cp.cursor = sq('h2')
+    cp.move('h2e2')
+    cp.hold_computer()
+    cp.key('m')
+    cp.wait()
+    cp.wait()
+    cp.snap('computer_waits_behind_menu', {'screen': 1, 'ply': 1})
+    cp.key('esc')
+    cp.wait()
+    cp.wait()
+    cp.snap('computer_moves_after_menu', {'screen': 0, 'ply': 2, 'fen_in': replies1})
+    cp.load_fen(mate_fen)                   # Red to move, a mate in one
+    cp.computer(1, 0, 0x1234)               # the computer takes Red, intermediate
+    cp.key('f12')
+    cp.snap('hidden_on_computer_turn', {'visible': 0, 'ply': 0, 'game_mode': 1, 'ai_level': 1, 'ai_side': 0})
+    cp.wait()
+    cp.wait()
+    cp.snap('computer_waits_while_hidden', {'visible': 0, 'ply': 0, 'fen': mate_fen})
+    cp.key('f12')
+    cp.wait()
+    cp.wait()
+    cp.snap('computer_mates', {'visible': 1, 'ply': 1, 'fen_in': answers(mate_fen, 1), 'state': 2})
+    cp.keys('m', 'down', 'enter', 'down', 'enter', 'right', 'down', 'right')
+    cp.key('enter')                         # 中级 执黑后走
+    cp.snap('player_takes_black', {'screen': 0, 'game_mode': 1, 'ai_level': 1, 'ai_side': 0, 'ply': 0})
+    cp.wait()
+    cp.wait()
+    cp.snap('computer_opens_as_red', {'ply': 1, 'fen_in': answers(start, 1)})
+    cp.mouse_stub()
+    cp.keys('m', 'down', 'enter', 'down', 'enter')
+    cp.click(250, 58)
+    cp.click(125, 96)
+    cp.snap('settings_leave_game_intact', {'screen': 4, 'list_sel': 4, 'ai_level': 1, 'ai_side': 0, 'ply': 1})
+    cp.click(95, 145)
+    cp.snap('advanced_confirm', {'screen': 4, 'menu_confirm': 1})
+    cp.click(95, 145)
+    cp.snap('advanced_player_red', {'screen': 0, 'ai_level': 2, 'ai_side': 8, 'ply': 0, 'fen': start})
+    cp.keys('m', 'down', 'enter', 'down', 'enter', 'down', 'right', 'enter')
+    cp.snap('advanced_player_black', {'screen': 0, 'ai_level': 2, 'ai_side': 0, 'ply': 0})
+    cp.wait()
+    cp.wait()
+    cp.snap('advanced_opening', {'ply': 1, 'state': 0})
+    cp.key('f12')
+    cp.lines.append('q')
+    dos_text(sc / 'COMP.IN', '\n'.join(cp.lines) + '\n')
+    for name in ('COMP.OUT', 'STATAI.OUT'):
+        (sc / name).unlink(missing_ok=True)
+    run7 = ['cls', 'YIJIAN > nul', 'if errorlevel 1 goto fail',
+            'debug < %sCOMP.IN > %sCOMP.OUT' % (y, y),
+            'YIJIAN /S > %sSTATAI.OUT' % y,
+            'YIJIAN /U > nul', 'if errorlevel 1 goto fail']
+    checks['run7_finished'] = dos.run_retry('T7', run7, timeout=240)
+    cpout = read(sc / 'COMP.OUT') if (sc / 'COMP.OUT').exists() else ''
+    scenario_checks(syms, cp, cpout, checks, scenario_rows, 'computer')
+    stai = read(sc / 'STATAI.OUT') if (sc / 'STATAI.OUT').exists() else ''
+    checks['status_reports_computer_level_and_side'] = re.search(
+        r'^Mode\s*: against the computer, advanced, computer plays Red\s*$', stai, re.M) is not None
+
+    # ---------- run 8: saved games (tests/replay_io.py), in a directory of
+    # their own: save a game in a slot, YIJIAN /W writes it to disk, a new
+    # installation reads it back, replay by hand and automatically, the
+    # live game comes back, a deletion is written as a new generation ----------
+    import replay_io
+    saved_extra = dos.extra
+    try:
+        for k, v in replay_io.run(dos).items():
+            checks['records.' + k] = v
+        checks['records.finished'] = True
+    except AssertionError as exc:                # a DOSBox-X run did not finish
+        print('saved-game round did not finish:', exc)
+        checks['records.finished'] = False
+    finally:
+        dos.extra = saved_extra
+
     (logs / '场景检查.json').write_text(json.dumps(scenario_rows, ensure_ascii=False, indent=1), encoding='utf-8')
     for name in ('API.IN', 'API.OUT', 'MOUSE.IN', 'MOUSE.OUT', 'STAT2.OUT', 'STAT3.OUT', 'STAT5.OUT', 'UN2.OUT',
                  'MEM0.OUT', 'MEM1.OUT', 'MEM2.OUT', 'HELP.OUT', 'STATP.OUT', 'SB1.IN', 'SB1.OUT', 'SB2.IN',
-                 'SB2.OUT', 'STATSB.OUT'):
+                 'SB2.OUT', 'STATSB.OUT', 'COMP.IN', 'COMP.OUT', 'STATAI.OUT'):
         shutil.copyfile(sc / name, logs / name)
     render_images(sc, images)
     return checks
@@ -1203,7 +1676,10 @@ def render_images(sc, images):
                       ('OPEN.BIN', '4_开局.png'), ('SELECT.BIN', '5_选子提示.png'),
                       ('OPENING.BIN', '6_对局与记谱.png'), ('CHECK.BIN', '7_将军.png'),
                       ('MATE.BIN', '8_绝杀.png'), ('STALE.BIN', '9_困毙.png'), ('MOUSE.BIN', '10_鼠标点选.png'),
-                      ('MENUG.BIN', '11_对局中打开菜单.png'), ('SANDBOX.BIN', '12_推演沙盘.png')):
+                      ('MENUG.BIN', '11_对局中打开菜单.png'), ('SANDBOX.BIN', '12_推演沙盘.png'),
+                      ('AILIST.BIN', '14_人机对弈.png'), ('AITHINK.BIN', '15_电脑思考.png'),
+                      ('AIGAME.BIN', '16_电脑应着.png'), ('LONG.BIN', '17_长将判负.png'),
+                      ('SHELF.BIN', '18_棋谱架.png'), ('REPLAY.BIN', '19_棋谱复盘.png')):
         data = (sc / name).read_bytes()
         img = Image.frombytes('P', (320, 200), data)
         img.putpalette(sand_rgb if name == 'SANDBOX.BIN' else rgb)
@@ -1230,9 +1706,9 @@ def render_images(sc, images):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--course-root', type=Path, default=HERE.parents[1])
-    ap.add_argument('--stage', action='append', choices=('build', 'rules', 'tsr'))
+    ap.add_argument('--stage', action='append', choices=('build', 'rules', 'ai', 'tsr'))
     args = ap.parse_args()
-    stages = args.stage or ['build', 'rules', 'tsr']
+    stages = args.stage or ['build', 'rules', 'ai', 'tsr']
     dos = Dos(args.course_root.resolve())
     results = {}
     logs = HERE / 'logs'
@@ -1244,11 +1720,15 @@ def main():
         results['rules'] = rules(dos, logs)
         bad = [k for k, v in results['rules'].items() if not v]
         print('rules: %d checks, %d failed %s' % (len(results['rules']), len(bad), bad[:20]))
+    if 'ai' in stages:
+        results['ai'] = ai(dos, logs)
+        bad = [k for k, v in results['ai'].items() if not v]
+        print('ai: %d checks, %d failed %s' % (len(results['ai']), len(bad), bad[:20]))
     if 'tsr' in stages:
         results['tsr'] = tsr(dos, logs, HERE / 'images')
         bad = [k for k, v in results['tsr'].items() if not v]
         print('tsr: %d checks, %d failed %s' % (len(results['tsr']), len(bad), bad[:40]))
-    if stages == ['build', 'rules', 'tsr']:
+    if stages == ['build', 'rules', 'ai', 'tsr']:
         flat = {'%s.%s' % (st, k): bool(v) for st, d in results.items() for k, v in d.items()}
         exe = HERE / 'bin/YIJIAN.EXE'
         summary = {'passed': sum(flat.values()), 'total': len(flat),

@@ -1,4 +1,4 @@
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Page     1-1
 
 
@@ -56,7 +56,7 @@
  = 0005                      C	P_ROOK      EQU 5 
  = 0006                      C	P_CANNON    EQU 6 
  = 0007                      C	P_PAWN      EQU 7 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Page     1-2
 
 
@@ -77,6 +77,10 @@
  = 0000                      C	ST_PLAY     EQU 0 
  = 0001                      C	ST_CHECK    EQU 1 
  = 0002                      C	ST_MATE     EQU 2               ; checkmated 
+ = 0004                      C	ST_RED_LONG EQU 4               ; Red loses by 
+				perpetual check 
+ = 0005                      C	ST_BLK_LONG EQU 5               ; Black loses b
+				y perpetual check 
  = 0003                      C	ST_STALE    EQU 3               ; no legal move
 				 while not in check 
 			     C	 
@@ -87,6 +91,12 @@
  = 000E                      C	K_BACKSPACE EQU 0EH 
  = 001C                      C	K_ENTER     EQU 1CH 
  = 0039                      C	K_SPACE     EQU 39H 
+ = 001F                      C	K_S         EQU 1FH 
+ = 0020                      C	K_D         EQU 20H 
+ = 0005                      C	SCR_BOOK    EQU 5 
+ = 0006                      C	SCR_SLOT    EQU 6 
+ = 0322                      C	SLOT_BYTES  EQU 2+2*MAX_PLY 
+ = 0966                      C	BOOK_BYTES  EQU 3*SLOT_BYTES 
  = 0016                      C	K_U         EQU 16H 
  = 0031                      C	K_N         EQU 31H 
  = 0032                      C	K_M         EQU 32H 
@@ -104,6 +114,10 @@
  = 0003                      C	BTN_SANDBOX EQU 3 
 			     C	 
 			     C	; Mouse driver event bits (AX of the event hand
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
+                                                             Page     1-3
+
+
 				ler) 
  = 0001                      C	EV_MOVE     EQU 01H                 ; pointer m
 				oved 
@@ -114,10 +128,6 @@
 			     C	 
 			     C	; What the pop-up shows (SCREEN in YJMENU.ASM) 
  = 0000                      C	SCR_GAME    EQU 0                   ; board and
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
-                                                             Page     1-3
-
-
 				 side panel 
  = 0001                      C	SCR_MENU    EQU 1                   ; main menu
 				 
@@ -125,17 +135,20 @@
 				ame modes 
  = 0003                      C	SCR_HELP    EQU 3                   ; keys and 
 				mouse buttons 
+ = 0004                      C	SCR_AI      EQU 4                   ; level and
+				 side against the computer 
 			     C	 
 			     C	; Game modes, one line each in the mode list.  
-				Only MODE_TWO can be 
-			     C	; played so far; the numbers and menu lines of 
-				the others are reserved. 
-			     C	; The sandbox is not a mode: it is entered from
-				 the board of any mode. 
+				Two players and the 
+			     C	; computer can be played; the numbers and menu 
+				lines of the others are 
+			     C	; reserved.  The sandbox is not a mode: it is e
+				ntered from the board of 
+			     C	; any mode. 
  = 0000                      C	MODE_TWO    EQU 0                   ; two playe
 				rs at one keyboard 
  = 0001                      C	MODE_AI     EQU 1                   ; against t
-				he computer 
+				he computer (YJAI.ASM) 
  = 0002                      C	MODE_REPLAY EQU 2                   ; replay a 
 				saved game 
  = 0003                      C	MODE_PUZZLE EQU 3                   ; endgame c
@@ -159,6 +172,10 @@
  = 000D                      C	C_CHECK     EQU 13 
  = 000E                      C	C_GOLD      EQU 14 
  = 000F                      C	C_POINTER   EQU 15                  ; the mouse
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
+                                                             Page     1-4
+
+
 				 driver draws its arrow in 15 
  = 0010                      C	C_FACE_SEL  EQU 16 
  = 0011                      C	C_FACE_HIT  EQU 17 
@@ -172,10 +189,6 @@
 				an item that cannot be used now 
  = 0018                      C	C_TRY       EQU 24                  ; sandbox t
 				itle and trial move count 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
-                                                             Page     1-4
-
-
 			     C	 
 			     C	; Text strings: 01H-7FH = ASCII drawn with the 
 				8x16 ROM font, 
@@ -217,10 +230,17 @@
 				round program's event handler 
  000A  00000000			OLD_HANDLER DD 0 
  000E  0000			SAVE_SSM    DW 0 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
+                                                             Page     1-5
+
+
  0010  0000			SAVE_SPM    DW 0 
- 0012  16 32 14 01 00		BTN_KEY     DB K_U,K_M,K_T,K_ESC,0  ; key behin
+				    EXTRN GAME_MODE:BYTE,SANDBOX:BYTE 
+ 0012  4B 4D 14 39 01		RP_KEYS     DB K_LEFT,K_RIGHT,K_T,K_SPACE,K_ESC
+				 
+ 0017  16 32 14 01 00		BTN_KEY     DB K_U,K_M,K_T,K_ESC,0  ; key behin
 				d each button; 0 = hide board 
- 0017  0280[			MSTATE      DB MSTATE_MAX DUP(0) 
+ 001C  0280[			MSTATE      DB MSTATE_MAX DUP(0) 
 	   00			
 			 ]	
 				
@@ -230,134 +250,139 @@
 				; Event handler, called by the driver with a fa
 				r call: 
 				; AX = event bits, BX = buttons, CX = x (0-639 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
-                                                             Page     1-5
-
-
 				in mode 13H), DX = y. 
 				; ---------------------------------------------
 				--------------------- 
 				 
- 0297				MOUSE_EVENT PROC FAR 
- 0297  9C			    PUSHF 
- 0298  FA			    CLI                             ; keyboard 
+ 029C				MOUSE_EVENT PROC FAR 
+ 029C  9C			    PUSHF 
+ 029D  FA			    CLI                             ; keyboard 
 				and timer wait until we are done 
- 0299  2E: 80 3E 0000 E 00	    CMP CS:BUSY,0 
- 029F  75 3D			    JNE ME_SKIP                     ; never ins
+ 029E  2E: 80 3E 0000 E 00	    CMP CS:BUSY,0 
+ 02A4  75 3D			    JNE ME_SKIP                     ; never ins
 				ide another handler of ours 
- 02A1  2E: C6 06 0000 E 01	    MOV CS:BUSY,1 
- 02A7  2E: 8C 16 000E R		    MOV CS:SAVE_SSM,SS 
- 02AC  2E: 89 26 0010 R		    MOV CS:SAVE_SPM,SP 
- 02B1  0E			    PUSH CS 
- 02B2  17			    POP SS 
- 02B3  BC 0000 E		    MOV SP,OFFSET STACK_TOP 
- 02B6  50			    PUSH AX 
- 02B7  53			    PUSH BX 
- 02B8  51			    PUSH CX 
- 02B9  52			    PUSH DX 
- 02BA  56			    PUSH SI 
- 02BB  57			    PUSH DI 
- 02BC  55			    PUSH BP 
- 02BD  1E			    PUSH DS 
- 02BE  06			    PUSH ES 
- 02BF  0E			    PUSH CS 
- 02C0  1F			    POP DS 
- 02C1  FC			    CLD 
- 02C2  E8 02E0 R		    CALL MOUSE_DO 
- 02C5  07			    POP ES 
- 02C6  1F			    POP DS 
- 02C7  5D			    POP BP 
- 02C8  5F			    POP DI 
- 02C9  5E			    POP SI 
- 02CA  5A			    POP DX 
- 02CB  59			    POP CX 
- 02CC  5B			    POP BX 
- 02CD  58			    POP AX 
- 02CE  2E: 8E 16 000E R		    MOV SS,CS:SAVE_SSM 
- 02D3  2E: 8B 26 0010 R		    MOV SP,CS:SAVE_SPM 
- 02D8  2E: C6 06 0000 E 00	    MOV CS:BUSY,0 
- 02DE				ME_SKIP: 
- 02DE  9D			    POPF 
- 02DF  CB			    RET 
- 02E0				MOUSE_EVENT ENDP 
-				 
-				; AX = event bits, CX = x in driver units, DX =
-				 y.  DS = CS. 
- 02E0				MOUSE_DO PROC NEAR 
- 02E0  80 3E 0000 E 00		    CMP VISIBLE,0 
- 02E5  74 7D			    JE MD_RET 
- 02E7  8B E8			    MOV BP,AX 
- 02E9  D1 E9			    SHR CX,1                        ; mode 13H:
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+ 02A6  2E: C6 06 0000 E 01	    MOV CS:BUSY,1 
+ 02AC  2E: 8C 16 000E R		    MOV CS:SAVE_SSM,SS 
+ 02B1  2E: 89 26 0010 R		    MOV CS:SAVE_SPM,SP 
+ 02B6  0E			    PUSH CS 
+ 02B7  17			    POP SS 
+ 02B8  BC 0000 E		    MOV SP,OFFSET STACK_TOP 
+ 02BB  50			    PUSH AX 
+ 02BC  53			    PUSH BX 
+ 02BD  51			    PUSH CX 
+ 02BE  52			    PUSH DX 
+ 02BF  56			    PUSH SI 
+ 02C0  57			    PUSH DI 
+ 02C1  55			    PUSH BP 
+ 02C2  1E			    PUSH DS 
+ 02C3  06			    PUSH ES 
+ 02C4  0E			    PUSH CS 
+ 02C5  1F			    POP DS 
+ 02C6  FC			    CLD 
+ 02C7  E8 02E5 R		    CALL MOUSE_DO 
+ 02CA  07			    POP ES 
+ 02CB  1F			    POP DS 
+ 02CC  5D			    POP BP 
+ 02CD  5F			    POP DI 
+ 02CE  5E			    POP SI 
+ 02CF  5A			    POP DX 
+ 02D0  59			    POP CX 
+ 02D1  5B			    POP BX 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Page     1-6
 
 
+ 02D2  58			    POP AX 
+ 02D3  2E: 8E 16 000E R		    MOV SS,CS:SAVE_SSM 
+ 02D8  2E: 8B 26 0010 R		    MOV SP,CS:SAVE_SPM 
+ 02DD  2E: C6 06 0000 E 00	    MOV CS:BUSY,0 
+ 02E3				ME_SKIP: 
+ 02E3  9D			    POPF 
+ 02E4  CB			    RET 
+ 02E5				MOUSE_EVENT ENDP 
+				 
+				; AX = event bits, CX = x in driver units, DX =
+				 y.  DS = CS. 
+ 02E5				MOUSE_DO PROC NEAR 
+ 02E5  80 3E 0000 E 00		    CMP VISIBLE,0 
+ 02EA  75 01			    JNE MD_VISIBLE 
+ 02EC  C3			    RET 
+ 02ED				MD_VISIBLE: 
+ 02ED  8B E8			    MOV BP,AX 
+ 02EF  D1 E9			    SHR CX,1                        ; mode 13H:
 				 the driver counts x twice over 
- 02EB  89 0E 0004 R		    MOV POINT_X,CX 
- 02EF  89 16 0006 R		    MOV POINT_Y,DX 
- 02F3  80 3E 0000 E 00		    CMP SCREEN,SCR_GAME 
- 02F8  74 03			    JE MD_BOARD 
- 02FA  E9 0000 E		    JMP MENU_MOUSE                  ; a menu sc
+ 02F1  89 0E 0004 R		    MOV POINT_X,CX 
+ 02F5  89 16 0006 R		    MOV POINT_Y,DX 
+ 02F9  80 3E 0000 E 00		    CMP SCREEN,SCR_GAME 
+ 02FE  74 03			    JE MD_BOARD 
+ 0300  E9 0000 E		    JMP MENU_MOUSE                  ; a menu sc
 				reen is up 
- 02FD				MD_BOARD: 
- 02FD  E8 0365 R		    CALL POINT_TARGET               ; BL = boar
+ 0303				MD_BOARD: 
+ 0303  E8 037F R		    CALL POINT_TARGET               ; BL = boar
 				d point, AL = button 
- 0300  F7 C5 000A		    TEST BP,EV_LEFT OR EV_RIGHT 
- 0304  75 11			    JNZ MD_DRAW 
- 0306  3A 06 0003 R		    CMP AL,HOVER_BTN                ; a plain m
+ 0306  F7 C5 000A		    TEST BP,EV_LEFT OR EV_RIGHT 
+ 030A  75 11			    JNZ MD_DRAW 
+ 030C  3A 06 0003 R		    CMP AL,HOVER_BTN                ; a plain m
 				ove: anything to redraw? 
- 030A  75 0B			    JNE MD_DRAW 
- 030C  80 FB 00			    CMP BL,NO_SQ 
- 030F  74 53			    JE MD_RET 
- 0311  3A 1E 0000 E		    CMP BL,CUR_SQ 
- 0315  74 4D			    JE MD_RET 
- 0317				MD_DRAW: 
- 0317  E8 04FF R		    CALL MOUSE_HIDE 
- 031A  E8 0000 E		    CALL CURSOR_HIDE 
- 031D  E8 03DB R		    CALL SET_HOVER 
- 0320  80 FB 00			    CMP BL,NO_SQ 
- 0323  74 04			    JE MD_LEFT 
- 0325  88 1E 0000 E		    MOV CUR_SQ,BL                   ; the brack
+ 0310  75 0B			    JNE MD_DRAW 
+ 0312  80 FB 00			    CMP BL,NO_SQ 
+ 0315  74 67			    JE MD_RET 
+ 0317  3A 1E 0000 E		    CMP BL,CUR_SQ 
+ 031B  74 61			    JE MD_RET 
+ 031D				MD_DRAW: 
+ 031D  E8 0519 R		    CALL MOUSE_HIDE 
+ 0320  E8 0000 E		    CALL CURSOR_HIDE 
+ 0323  E8 03F5 R		    CALL SET_HOVER 
+ 0326  80 FB 00			    CMP BL,NO_SQ 
+ 0329  74 04			    JE MD_LEFT 
+ 032B  88 1E 0000 E		    MOV CUR_SQ,BL                   ; the brack
 				et follows the pointer 
- 0329				MD_LEFT: 
- 0329  F7 C5 0002		    TEST BP,EV_LEFT 
- 032D  74 24			    JZ MD_RIGHT 
- 032F  80 FB 00			    CMP BL,NO_SQ 
- 0332  74 07			    JE MD_BUTTON 
- 0334  B0 1C			    MOV AL,K_ENTER                  ; click on 
+ 032F				MD_LEFT: 
+ 032F  F7 C5 0002		    TEST BP,EV_LEFT 
+ 0333  74 38			    JZ MD_RIGHT 
+ 0335  80 FB 00			    CMP BL,NO_SQ 
+ 0338  74 07			    JE MD_BUTTON 
+ 033A  B0 1C			    MOV AL,K_ENTER                  ; click on 
 				the board = Enter on that point 
- 0336  E8 0000 E		    CALL KEY_ACTION 
- 0339  EB 23			    JMP SHORT MD_SHOW 
- 033B				MD_BUTTON: 
- 033B  0A C0			    OR AL,AL 
- 033D  74 1F			    JZ MD_SHOW                      ; panel bac
-				kground 
- 033F  8A D8			    MOV BL,AL 
- 0341  32 FF			    XOR BH,BH 
- 0343  8A 87 0011 R		    MOV AL,BTN_KEY[BX-1] 
- 0347  0A C0			    OR AL,AL 
- 0349  75 03			    JNZ MD_KEY 
- 034B  E9 0000 E		    JMP BOARD_HIDE                  ; the hide 
-				button: board, pointer and 
- 034E				MD_KEY:                             ; our handl
-				er all go away 
- 034E  E8 0000 E		    CALL KEY_ACTION 
- 0351  EB 0B			    JMP SHORT MD_SHOW 
- 0353				MD_RIGHT: 
- 0353  F7 C5 0008		    TEST BP,EV_RIGHT 
- 0357  74 05			    JZ MD_SHOW 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+ 033C  E8 0000 E		    CALL KEY_ACTION 
+ 033F  EB 37			    JMP SHORT MD_SHOW 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Page     1-7
 
 
- 0359  B0 01			    MOV AL,K_ESC 
- 035B  E8 0000 E		    CALL KEY_ACTION 
- 035E				MD_SHOW: 
- 035E  E8 0000 E		    CALL CURSOR_SHOW 
- 0361  E8 0514 R		    CALL MOUSE_SHOW 
- 0364				MD_RET: 
- 0364  C3			    RET 
- 0365				MOUSE_DO ENDP 
+ 0341				MD_BUTTON: 
+ 0341  0A C0			    OR AL,AL 
+ 0343  74 33			    JZ MD_SHOW                      ; panel bac
+				kground 
+ 0345  8A D8			    MOV BL,AL 
+ 0347  32 FF			    XOR BH,BH 
+ 0349  80 3E 0000 E 02		    CMP GAME_MODE,MODE_REPLAY 
+ 034E  75 0D			    JNE MD_LIVE 
+ 0350  80 3E 0000 E 00		    CMP SANDBOX,0 
+ 0355  75 06			    JNE MD_LIVE 
+ 0357  8A 87 0011 R		    MOV AL,RP_KEYS[BX-1] 
+ 035B  EB 0B			    JMP SHORT MD_KEY 
+ 035D				MD_LIVE: 
+ 035D  8A 87 0016 R		    MOV AL,BTN_KEY[BX-1] 
+ 0361  0A C0			    OR AL,AL 
+ 0363  75 03			    JNZ MD_KEY 
+ 0365  E9 0000 E		    JMP BOARD_HIDE                  ; the hide 
+				button: board, pointer and 
+ 0368				MD_KEY:                             ; our handl
+				er all go away 
+ 0368  E8 0000 E		    CALL KEY_ACTION 
+ 036B  EB 0B			    JMP SHORT MD_SHOW 
+ 036D				MD_RIGHT: 
+ 036D  F7 C5 0008		    TEST BP,EV_RIGHT 
+ 0371  74 05			    JZ MD_SHOW 
+ 0373  B0 01			    MOV AL,K_ESC 
+ 0375  E8 0000 E		    CALL KEY_ACTION 
+ 0378				MD_SHOW: 
+ 0378  E8 0000 E		    CALL CURSOR_SHOW 
+ 037B  E8 052E R		    CALL MOUSE_SHOW 
+ 037E				MD_RET: 
+ 037E  C3			    RET 
+ 037F				MOUSE_DO ENDP 
 				 
 				; POINT_X, POINT_Y -> BL = board point under th
 				e pointer (NO_SQ on the 
@@ -367,105 +392,105 @@
 				y = 190 - 20r and owns the 
 				; 20 x 20 pixels around it; the outer pixels go
 				 to the nearest edge point. 
- 0365				POINT_TARGET PROC NEAR 
- 0365  51			    PUSH CX 
- 0366  52			    PUSH DX 
- 0367  56			    PUSH SI 
- 0368  B3 00			    MOV BL,NO_SQ 
- 036A  A1 0004 R		    MOV AX,POINT_X 
- 036D  3D 00C8			    CMP AX,200 
- 0370  73 3A			    JAE PT_PANEL 
- 0372  2D 000A			    SUB AX,10 
- 0375  73 02			    JNC PT_FILE 
- 0377  33 C0			    XOR AX,AX 
- 0379				PT_FILE: 
- 0379  B1 14			    MOV CL,20 
- 037B  F6 F1			    DIV CL 
- 037D  3C 08			    CMP AL,8 
- 037F  76 02			    JBE PT_FILE_OK 
- 0381  B0 08			    MOV AL,8 
- 0383				PT_FILE_OK: 
- 0383  8A D0			    MOV DL,AL 
- 0385  8B 0E 0006 R		    MOV CX,POINT_Y 
- 0389  81 F9 00C7		    CMP CX,199 
- 038D  76 03			    JBE PT_Y_OK 
- 038F  B9 00C7			    MOV CX,199 
- 0392				PT_Y_OK: 
- 0392  B8 00C8			    MOV AX,200 
- 0395  2B C1			    SUB AX,CX                       ; 1 .. 200 
- 0397  B1 14			    MOV CL,20 
- 0399  F6 F1			    DIV CL 
- 039B  3C 09			    CMP AL,9 
- 039D  76 02			    JBE PT_RANK_OK 
- 039F  B0 09			    MOV AL,9 
- 03A1				PT_RANK_OK: 
- 03A1  8A E8			    MOV CH,AL 
- 03A3  8A CA			    MOV CL,DL 
- 03A5  E8 0000 E		    CALL SQ_INDEX                   ; BX = squa
-				re 
- 03A8  32 C0			    XOR AL,AL 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+ 037F				POINT_TARGET PROC NEAR 
+ 037F  51			    PUSH CX 
+ 0380  52			    PUSH DX 
+ 0381  56			    PUSH SI 
+ 0382  B3 00			    MOV BL,NO_SQ 
+ 0384  A1 0004 R		    MOV AX,POINT_X 
+ 0387  3D 00C8			    CMP AX,200 
+ 038A  73 3A			    JAE PT_PANEL 
+ 038C  2D 000A			    SUB AX,10 
+ 038F  73 02			    JNC PT_FILE 
+ 0391  33 C0			    XOR AX,AX 
+ 0393				PT_FILE: 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Page     1-8
 
 
- 03AA  EB 2B			    JMP SHORT PT_DONE 
- 03AC				PT_PANEL: 
- 03AC  BE 0000 E		    MOV SI,OFFSET BUTTONS           ; x0, y0, x
+ 0393  B1 14			    MOV CL,20 
+ 0395  F6 F1			    DIV CL 
+ 0397  3C 08			    CMP AL,8 
+ 0399  76 02			    JBE PT_FILE_OK 
+ 039B  B0 08			    MOV AL,8 
+ 039D				PT_FILE_OK: 
+ 039D  8A D0			    MOV DL,AL 
+ 039F  8B 0E 0006 R		    MOV CX,POINT_Y 
+ 03A3  81 F9 00C7		    CMP CX,199 
+ 03A7  76 03			    JBE PT_Y_OK 
+ 03A9  B9 00C7			    MOV CX,199 
+ 03AC				PT_Y_OK: 
+ 03AC  B8 00C8			    MOV AX,200 
+ 03AF  2B C1			    SUB AX,CX                       ; 1 .. 200 
+ 03B1  B1 14			    MOV CL,20 
+ 03B3  F6 F1			    DIV CL 
+ 03B5  3C 09			    CMP AL,9 
+ 03B7  76 02			    JBE PT_RANK_OK 
+ 03B9  B0 09			    MOV AL,9 
+ 03BB				PT_RANK_OK: 
+ 03BB  8A E8			    MOV CH,AL 
+ 03BD  8A CA			    MOV CL,DL 
+ 03BF  E8 0000 E		    CALL SQ_INDEX                   ; BX = squa
+				re 
+ 03C2  32 C0			    XOR AL,AL 
+ 03C4  EB 2B			    JMP SHORT PT_DONE 
+ 03C6				PT_PANEL: 
+ 03C6  BE 0000 E		    MOV SI,OFFSET BUTTONS           ; x0, y0, x
 				1, y1, ... 16 bytes each 
- 03AF  B0 01			    MOV AL,1 
- 03B1				PT_BUTTON: 
- 03B1  8B 0E 0004 R		    MOV CX,POINT_X 
- 03B5  3B 0C			    CMP CX,[SI] 
- 03B7  72 13			    JB PT_NEXT 
- 03B9  3B 4C 04			    CMP CX,[SI+4] 
- 03BC  77 0E			    JA PT_NEXT 
- 03BE  8B 0E 0006 R		    MOV CX,POINT_Y 
- 03C2  3B 4C 02			    CMP CX,[SI+2] 
- 03C5  72 05			    JB PT_NEXT 
- 03C7  3B 4C 06			    CMP CX,[SI+6] 
- 03CA  76 0B			    JBE PT_DONE 
- 03CC				PT_NEXT: 
- 03CC  83 C6 10			    ADD SI,16 
- 03CF  FE C0			    INC AL 
- 03D1  3C 05			    CMP AL,BTN_COUNT 
- 03D3  76 DC			    JBE PT_BUTTON 
- 03D5  32 C0			    XOR AL,AL 
- 03D7				PT_DONE: 
- 03D7  5E			    POP SI 
- 03D8  5A			    POP DX 
- 03D9  59			    POP CX 
- 03DA  C3			    RET 
- 03DB				POINT_TARGET ENDP 
+ 03C9  B0 01			    MOV AL,1 
+ 03CB				PT_BUTTON: 
+ 03CB  8B 0E 0004 R		    MOV CX,POINT_X 
+ 03CF  3B 0C			    CMP CX,[SI] 
+ 03D1  72 13			    JB PT_NEXT 
+ 03D3  3B 4C 04			    CMP CX,[SI+4] 
+ 03D6  77 0E			    JA PT_NEXT 
+ 03D8  8B 0E 0006 R		    MOV CX,POINT_Y 
+ 03DC  3B 4C 02			    CMP CX,[SI+2] 
+ 03DF  72 05			    JB PT_NEXT 
+ 03E1  3B 4C 06			    CMP CX,[SI+6] 
+ 03E4  76 0B			    JBE PT_DONE 
+ 03E6				PT_NEXT: 
+ 03E6  83 C6 10			    ADD SI,16 
+ 03E9  FE C0			    INC AL 
+ 03EB  3C 05			    CMP AL,BTN_COUNT 
+ 03ED  76 DC			    JBE PT_BUTTON 
+ 03EF  32 C0			    XOR AL,AL 
+ 03F1				PT_DONE: 
+ 03F1  5E			    POP SI 
+ 03F2  5A			    POP DX 
+ 03F3  59			    POP CX 
+ 03F4  C3			    RET 
+ 03F5				POINT_TARGET ENDP 
 				 
-				; AL = button now under the pointer; the old an
-				d the new one are redrawn. 
- 03DB				SET_HOVER PROC NEAR 
- 03DB  3A 06 0003 R		    CMP AL,HOVER_BTN 
- 03DF  74 1B			    JE SH_DONE 
- 03E1  50			    PUSH AX 
- 03E2  8A 26 0003 R		    MOV AH,HOVER_BTN 
- 03E6  A2 0003 R		    MOV HOVER_BTN,AL 
- 03E9  0A E4			    OR AH,AH 
- 03EB  74 07			    JZ SH_NEW 
- 03ED  50			    PUSH AX 
- 03EE  8A C4			    MOV AL,AH 
- 03F0  E8 0000 E		    CALL DRAW_BUTTON 
- 03F3  58			    POP AX 
- 03F4				SH_NEW: 
- 03F4  0A C0			    OR AL,AL 
- 03F6  74 03			    JZ SH_POP 
- 03F8  E8 0000 E		    CALL DRAW_BUTTON 
- 03FB				SH_POP: 
- 03FB  58			    POP AX 
- 03FC				SH_DONE: 
- 03FC  C3			    RET 
- 03FD				SET_HOVER ENDP 
-				 
-				; ---------------------------------------------
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Page     1-9
 
 
+				; AL = button now under the pointer; the old an
+				d the new one are redrawn. 
+ 03F5				SET_HOVER PROC NEAR 
+ 03F5  3A 06 0003 R		    CMP AL,HOVER_BTN 
+ 03F9  74 1B			    JE SH_DONE 
+ 03FB  50			    PUSH AX 
+ 03FC  8A 26 0003 R		    MOV AH,HOVER_BTN 
+ 0400  A2 0003 R		    MOV HOVER_BTN,AL 
+ 0403  0A E4			    OR AH,AH 
+ 0405  74 07			    JZ SH_NEW 
+ 0407  50			    PUSH AX 
+ 0408  8A C4			    MOV AL,AH 
+ 040A  E8 0000 E		    CALL DRAW_BUTTON 
+ 040D  58			    POP AX 
+ 040E				SH_NEW: 
+ 040E  0A C0			    OR AL,AL 
+ 0410  74 03			    JZ SH_POP 
+ 0412  E8 0000 E		    CALL DRAW_BUTTON 
+ 0415				SH_POP: 
+ 0415  58			    POP AX 
+ 0416				SH_DONE: 
+ 0416  C3			    RET 
+ 0417				SET_HOVER ENDP 
+				 
+				; ---------------------------------------------
 				--------------------- 
 				; Borrowing the driver 
 				; ---------------------------------------------
@@ -475,225 +500,229 @@
 				nction 24H (version) only 
 				; reads; the reset functions would disturb the 
 				foreground program. 
- 03FD				MOUSE_FIND PROC NEAR 
- 03FD  50			    PUSH AX 
- 03FE  53			    PUSH BX 
- 03FF  51			    PUSH CX 
- 0400  52			    PUSH DX 
- 0401  06			    PUSH ES 
- 0402  33 C0			    XOR AX,AX 
- 0404  8E C0			    MOV ES,AX 
- 0406  26: C4 1E 00CC		    LES BX,DWORD PTR ES:[33H*4] 
- 040B  8C C0			    MOV AX,ES 
- 040D  0B C3			    OR AX,BX 
- 040F  74 14			    JZ MF_NONE                      ; no vector
+ 0417				MOUSE_FIND PROC NEAR 
+ 0417  50			    PUSH AX 
+ 0418  53			    PUSH BX 
+ 0419  51			    PUSH CX 
+ 041A  52			    PUSH DX 
+ 041B  06			    PUSH ES 
+ 041C  33 C0			    XOR AX,AX 
+ 041E  8E C0			    MOV ES,AX 
+ 0420  26: C4 1E 00CC		    LES BX,DWORD PTR ES:[33H*4] 
+ 0425  8C C0			    MOV AX,ES 
+ 0427  0B C3			    OR AX,BX 
+ 0429  74 14			    JZ MF_NONE                      ; no vector
 				 at all 
- 0411  26: 80 3F CF		    CMP BYTE PTR ES:[BX],0CFH 
- 0415  74 0E			    JE MF_NONE                      ; vector po
+ 042B  26: 80 3F CF		    CMP BYTE PTR ES:[BX],0CFH 
+ 042F  74 0E			    JE MF_NONE                      ; vector po
 				ints at a bare IRET 
- 0417  B8 0024			    MOV AX,0024H 
- 041A  33 DB			    XOR BX,BX 
- 041C  CD 33			    INT 33H 
- 041E  0B DB			    OR BX,BX                        ; BX = driv
-				er version 
- 0420  74 03			    JZ MF_NONE 
- 0422  F8			    CLC 
- 0423  EB 01			    JMP SHORT MF_DONE 
- 0425				MF_NONE: 
- 0425  F9			    STC 
- 0426				MF_DONE: 
- 0426  07			    POP ES 
- 0427  5A			    POP DX 
- 0428  59			    POP CX 
- 0429  5B			    POP BX 
- 042A  58			    POP AX 
- 042B  C3			    RET 
- 042C				MOUSE_FIND ENDP 
-				 
-				; Before the switch to mode 13H: find the drive
-				r and save its state. 
- 042C				MOUSE_SAVE PROC NEAR 
- 042C  C6 06 0000 R 00		    MOV MOUSE_OK,0 
- 0431  C6 06 0002 R 00		    MOV MSTATE_OK,0 
- 0436  C6 06 0003 R 00		    MOV HOVER_BTN,0 
-				ENDIF 
- 043B  E8 03FD R		    CALL MOUSE_FIND 
- 043E  72 2F			    JC MS_DONE 
- 0440  C6 06 0000 R 01		    MOV MOUSE_OK,1 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+ 0431  B8 0024			    MOV AX,0024H 
+ 0434  33 DB			    XOR BX,BX 
+ 0436  CD 33			    INT 33H 
+ 0438  0B DB			    OR BX,BX                        ; BX = driv
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Page     1-10
 
 
- 0445  50			    PUSH AX 
- 0446  53			    PUSH BX 
- 0447  51			    PUSH CX 
- 0448  52			    PUSH DX 
- 0449  06			    PUSH ES 
- 044A  B8 0015			    MOV AX,0015H                    ; size of t
-				he state buffer 
- 044D  33 DB			    XOR BX,BX 
- 044F  CD 33			    INT 33H 
- 0451  0B DB			    OR BX,BX 
- 0453  74 15			    JZ MS_POP 
- 0455  81 FB 0280		    CMP BX,MSTATE_MAX 
- 0459  77 0F			    JA MS_POP                       ; too big: 
-				the handler is still put back 
- 045B  0E			    PUSH CS 
- 045C  07			    POP ES 
- 045D  BA 0017 R		    MOV DX,OFFSET MSTATE 
- 0460  B8 0016			    MOV AX,0016H                    ; save the 
-				state to ES:DX 
- 0463  CD 33			    INT 33H 
- 0465  C6 06 0002 R 01		    MOV MSTATE_OK,1 
- 046A				MS_POP: 
- 046A  07			    POP ES 
- 046B  5A			    POP DX 
- 046C  59			    POP CX 
- 046D  5B			    POP BX 
- 046E  58			    POP AX 
- 046F				MS_DONE: 
- 046F  C3			    RET 
- 0470				MOUSE_SAVE ENDP 
+				er version 
+ 043A  74 03			    JZ MF_NONE 
+ 043C  F8			    CLC 
+ 043D  EB 01			    JMP SHORT MF_DONE 
+ 043F				MF_NONE: 
+ 043F  F9			    STC 
+ 0440				MF_DONE: 
+ 0440  07			    POP ES 
+ 0441  5A			    POP DX 
+ 0442  59			    POP CX 
+ 0443  5B			    POP BX 
+ 0444  58			    POP AX 
+ 0445  C3			    RET 
+ 0446				MOUSE_FIND ENDP 
 				 
-				; After the board is drawn: our handler in, ran
-				ge of mode 13H, pointer on. 
- 0470				MOUSE_ATTACH PROC NEAR 
- 0470  80 3E 0000 R 00		    CMP MOUSE_OK,0 
- 0475  74 41			    JE MA_DONE 
- 0477  50			    PUSH AX 
- 0478  53			    PUSH BX 
- 0479  51			    PUSH CX 
- 047A  52			    PUSH DX 
- 047B  06			    PUSH ES 
- 047C  0E			    PUSH CS 
- 047D  07			    POP ES 
- 047E  BA 0297 R		    MOV DX,OFFSET MOUSE_EVENT 
- 0481  B9 000B			    MOV CX,EV_MASK 
- 0484  B8 0014			    MOV AX,0014H                    ; swap hand
-				lers: the old one comes back 
- 0487  CD 33			    INT 33H                         ; in CX and
-				 ES:DX 
- 0489  89 0E 0008 R		    MOV OLD_MASK,CX 
- 048D  89 16 000A R		    MOV WORD PTR OLD_HANDLER,DX 
- 0491  8C 06 000C R		    MOV WORD PTR OLD_HANDLER+2,ES 
- 0495  B8 0007			    MOV AX,0007H                    ; x range 0
-				-639 (two units per pixel) 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+				; Before the switch to mode 13H: find the drive
+				r and save its state. 
+ 0446				MOUSE_SAVE PROC NEAR 
+ 0446  C6 06 0000 R 00		    MOV MOUSE_OK,0 
+ 044B  C6 06 0002 R 00		    MOV MSTATE_OK,0 
+ 0450  C6 06 0003 R 00		    MOV HOVER_BTN,0 
+				ENDIF 
+ 0455  E8 0417 R		    CALL MOUSE_FIND 
+ 0458  72 2F			    JC MS_DONE 
+ 045A  C6 06 0000 R 01		    MOV MOUSE_OK,1 
+ 045F  50			    PUSH AX 
+ 0460  53			    PUSH BX 
+ 0461  51			    PUSH CX 
+ 0462  52			    PUSH DX 
+ 0463  06			    PUSH ES 
+ 0464  B8 0015			    MOV AX,0015H                    ; size of t
+				he state buffer 
+ 0467  33 DB			    XOR BX,BX 
+ 0469  CD 33			    INT 33H 
+ 046B  0B DB			    OR BX,BX 
+ 046D  74 15			    JZ MS_POP 
+ 046F  81 FB 0280		    CMP BX,MSTATE_MAX 
+ 0473  77 0F			    JA MS_POP                       ; too big: 
+				the handler is still put back 
+ 0475  0E			    PUSH CS 
+ 0476  07			    POP ES 
+ 0477  BA 001C R		    MOV DX,OFFSET MSTATE 
+ 047A  B8 0016			    MOV AX,0016H                    ; save the 
+				state to ES:DX 
+ 047D  CD 33			    INT 33H 
+ 047F  C6 06 0002 R 01		    MOV MSTATE_OK,1 
+ 0484				MS_POP: 
+ 0484  07			    POP ES 
+ 0485  5A			    POP DX 
+ 0486  59			    POP CX 
+ 0487  5B			    POP BX 
+ 0488  58			    POP AX 
+ 0489				MS_DONE: 
+ 0489  C3			    RET 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Page     1-11
 
 
- 0498  33 C9			    XOR CX,CX 
- 049A  BA 027F			    MOV DX,639 
- 049D  CD 33			    INT 33H 
- 049F  B8 0008			    MOV AX,0008H                    ; y range 0
+ 048A				MOUSE_SAVE ENDP 
+				 
+				; After the board is drawn: our handler in, ran
+				ge of mode 13H, pointer on. 
+ 048A				MOUSE_ATTACH PROC NEAR 
+ 048A  80 3E 0000 R 00		    CMP MOUSE_OK,0 
+ 048F  74 41			    JE MA_DONE 
+ 0491  50			    PUSH AX 
+ 0492  53			    PUSH BX 
+ 0493  51			    PUSH CX 
+ 0494  52			    PUSH DX 
+ 0495  06			    PUSH ES 
+ 0496  0E			    PUSH CS 
+ 0497  07			    POP ES 
+ 0498  BA 029C R		    MOV DX,OFFSET MOUSE_EVENT 
+ 049B  B9 000B			    MOV CX,EV_MASK 
+ 049E  B8 0014			    MOV AX,0014H                    ; swap hand
+				lers: the old one comes back 
+ 04A1  CD 33			    INT 33H                         ; in CX and
+				 ES:DX 
+ 04A3  89 0E 0008 R		    MOV OLD_MASK,CX 
+ 04A7  89 16 000A R		    MOV WORD PTR OLD_HANDLER,DX 
+ 04AB  8C 06 000C R		    MOV WORD PTR OLD_HANDLER+2,ES 
+ 04AF  B8 0007			    MOV AX,0007H                    ; x range 0
+				-639 (two units per pixel) 
+ 04B2  33 C9			    XOR CX,CX 
+ 04B4  BA 027F			    MOV DX,639 
+ 04B7  CD 33			    INT 33H 
+ 04B9  B8 0008			    MOV AX,0008H                    ; y range 0
 				-199 
- 04A2  33 C9			    XOR CX,CX 
- 04A4  BA 00C7			    MOV DX,199 
- 04A7  CD 33			    INT 33H 
- 04A9  C6 06 0001 R 01		    MOV MOUSE_ON,1 
- 04AE  B8 0001			    MOV AX,0001H                    ; show the 
+ 04BC  33 C9			    XOR CX,CX 
+ 04BE  BA 00C7			    MOV DX,199 
+ 04C1  CD 33			    INT 33H 
+ 04C3  C6 06 0001 R 01		    MOV MOUSE_ON,1 
+ 04C8  B8 0001			    MOV AX,0001H                    ; show the 
 				pointer 
- 04B1  CD 33			    INT 33H 
- 04B3  07			    POP ES 
- 04B4  5A			    POP DX 
- 04B5  59			    POP CX 
- 04B6  5B			    POP BX 
- 04B7  58			    POP AX 
- 04B8				MA_DONE: 
- 04B8  C3			    RET 
- 04B9				MOUSE_ATTACH ENDP 
+ 04CB  CD 33			    INT 33H 
+ 04CD  07			    POP ES 
+ 04CE  5A			    POP DX 
+ 04CF  59			    POP CX 
+ 04D0  5B			    POP BX 
+ 04D1  58			    POP AX 
+ 04D2				MA_DONE: 
+ 04D2  C3			    RET 
+ 04D3				MOUSE_ATTACH ENDP 
 				 
 				; Before leaving mode 13H: pointer off, the old
 				 handler back in place. 
- 04B9				MOUSE_DETACH PROC NEAR 
- 04B9  80 3E 0001 R 00		    CMP MOUSE_ON,0 
- 04BE  74 21			    JE MDT_DONE 
- 04C0  C6 06 0001 R 00		    MOV MOUSE_ON,0 
- 04C5  50			    PUSH AX 
- 04C6  53			    PUSH BX 
- 04C7  51			    PUSH CX 
- 04C8  52			    PUSH DX 
- 04C9  06			    PUSH ES 
- 04CA  B8 0002			    MOV AX,0002H 
- 04CD  CD 33			    INT 33H 
- 04CF  8B 0E 0008 R		    MOV CX,OLD_MASK 
- 04D3  C4 16 000A R		    LES DX,OLD_HANDLER 
- 04D7  B8 000C			    MOV AX,000CH 
- 04DA  CD 33			    INT 33H 
- 04DC  07			    POP ES 
- 04DD  5A			    POP DX 
- 04DE  59			    POP CX 
- 04DF  5B			    POP BX 
- 04E0  58			    POP AX 
- 04E1				MDT_DONE: 
- 04E1  C3			    RET 
- 04E2				MOUSE_DETACH ENDP 
-				 
-				; Back in text mode: the saved state (position,
-				 range, pointer, handler). 
- 04E2				MOUSE_RESTORE PROC NEAR 
- 04E2  80 3E 0002 R 00		    CMP MSTATE_OK,0 
- 04E7  74 15			    JE MR_DONE 
- 04E9  C6 06 0002 R 00		    MOV MSTATE_OK,0 
- 04EE  50			    PUSH AX 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+ 04D3				MOUSE_DETACH PROC NEAR 
+ 04D3  80 3E 0001 R 00		    CMP MOUSE_ON,0 
+ 04D8  74 21			    JE MDT_DONE 
+ 04DA  C6 06 0001 R 00		    MOV MOUSE_ON,0 
+ 04DF  50			    PUSH AX 
+ 04E0  53			    PUSH BX 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Page     1-12
 
 
- 04EF  52			    PUSH DX 
- 04F0  06			    PUSH ES 
- 04F1  0E			    PUSH CS 
- 04F2  07			    POP ES 
- 04F3  BA 0017 R		    MOV DX,OFFSET MSTATE 
- 04F6  B8 0017			    MOV AX,0017H 
- 04F9  CD 33			    INT 33H 
- 04FB  07			    POP ES 
- 04FC  5A			    POP DX 
- 04FD  58			    POP AX 
- 04FE				MR_DONE: 
- 04FE  C3			    RET 
- 04FF				MOUSE_RESTORE ENDP 
+ 04E1  51			    PUSH CX 
+ 04E2  52			    PUSH DX 
+ 04E3  06			    PUSH ES 
+ 04E4  B8 0002			    MOV AX,0002H 
+ 04E7  CD 33			    INT 33H 
+ 04E9  8B 0E 0008 R		    MOV CX,OLD_MASK 
+ 04ED  C4 16 000A R		    LES DX,OLD_HANDLER 
+ 04F1  B8 000C			    MOV AX,000CH 
+ 04F4  CD 33			    INT 33H 
+ 04F6  07			    POP ES 
+ 04F7  5A			    POP DX 
+ 04F8  59			    POP CX 
+ 04F9  5B			    POP BX 
+ 04FA  58			    POP AX 
+ 04FB				MDT_DONE: 
+ 04FB  C3			    RET 
+ 04FC				MOUSE_DETACH ENDP 
+				 
+				; Back in text mode: the saved state (position,
+				 range, pointer, handler). 
+ 04FC				MOUSE_RESTORE PROC NEAR 
+ 04FC  80 3E 0002 R 00		    CMP MSTATE_OK,0 
+ 0501  74 15			    JE MR_DONE 
+ 0503  C6 06 0002 R 00		    MOV MSTATE_OK,0 
+ 0508  50			    PUSH AX 
+ 0509  52			    PUSH DX 
+ 050A  06			    PUSH ES 
+ 050B  0E			    PUSH CS 
+ 050C  07			    POP ES 
+ 050D  BA 001C R		    MOV DX,OFFSET MSTATE 
+ 0510  B8 0017			    MOV AX,0017H 
+ 0513  CD 33			    INT 33H 
+ 0515  07			    POP ES 
+ 0516  5A			    POP DX 
+ 0517  58			    POP AX 
+ 0518				MR_DONE: 
+ 0518  C3			    RET 
+ 0519				MOUSE_RESTORE ENDP 
 				 
 				; Pointer off / on around every drawing while i
 				t is shown.  The driver 
 				; counts the calls, so the pairs may nest. 
- 04FF				MOUSE_HIDE PROC NEAR 
- 04FF  80 3E 0001 R 00		    CMP MOUSE_ON,0 
- 0504  74 0D			    JE MH_DONE 
- 0506  50			    PUSH AX 
- 0507  53			    PUSH BX 
- 0508  51			    PUSH CX 
- 0509  52			    PUSH DX 
- 050A  B8 0002			    MOV AX,0002H 
- 050D  CD 33			    INT 33H 
- 050F  5A			    POP DX 
- 0510  59			    POP CX 
- 0511  5B			    POP BX 
- 0512  58			    POP AX 
- 0513				MH_DONE: 
- 0513  C3			    RET 
- 0514				MOUSE_HIDE ENDP 
+ 0519				MOUSE_HIDE PROC NEAR 
+ 0519  80 3E 0001 R 00		    CMP MOUSE_ON,0 
+ 051E  74 0D			    JE MH_DONE 
+ 0520  50			    PUSH AX 
+ 0521  53			    PUSH BX 
+ 0522  51			    PUSH CX 
+ 0523  52			    PUSH DX 
+ 0524  B8 0002			    MOV AX,0002H 
+ 0527  CD 33			    INT 33H 
+ 0529  5A			    POP DX 
+ 052A  59			    POP CX 
+ 052B  5B			    POP BX 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
+                                                             Page     1-13
+
+
+ 052C  58			    POP AX 
+ 052D				MH_DONE: 
+ 052D  C3			    RET 
+ 052E				MOUSE_HIDE ENDP 
 				 
- 0514				MOUSE_SHOW PROC NEAR 
- 0514  80 3E 0001 R 00		    CMP MOUSE_ON,0 
- 0519  74 0D			    JE MSH_DONE 
- 051B  50			    PUSH AX 
- 051C  53			    PUSH BX 
- 051D  51			    PUSH CX 
- 051E  52			    PUSH DX 
- 051F  B8 0001			    MOV AX,0001H 
- 0522  CD 33			    INT 33H 
- 0524  5A			    POP DX 
- 0525  59			    POP CX 
- 0526  5B			    POP BX 
- 0527  58			    POP AX 
- 0528				MSH_DONE: 
- 0528  C3			    RET 
- 0529				MOUSE_SHOW ENDP 
+ 052E				MOUSE_SHOW PROC NEAR 
+ 052E  80 3E 0001 R 00		    CMP MOUSE_ON,0 
+ 0533  74 0D			    JE MSH_DONE 
+ 0535  50			    PUSH AX 
+ 0536  53			    PUSH BX 
+ 0537  51			    PUSH CX 
+ 0538  52			    PUSH DX 
+ 0539  B8 0001			    MOV AX,0001H 
+ 053C  CD 33			    INT 33H 
+ 053E  5A			    POP DX 
+ 053F  59			    POP CX 
+ 0540  5B			    POP BX 
+ 0541  58			    POP AX 
+ 0542				MSH_DONE: 
+ 0542  C3			    RET 
+ 0543				MOUSE_SHOW ENDP 
 				 
- 0529				RESSEG ENDS 
+ 0543				RESSEG ENDS 
 				    END 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Symbols-1
 
 
@@ -701,7 +730,7 @@ Segments and Groups:
 
                 N a m e         	Length	 Align	Combine Class
 
-RESSEG . . . . . . . . . . . . .  	0529	PARA	PUBLIC	'RES'
+RESSEG . . . . . . . . . . . . .  	0543	PARA	PUBLIC	'RES'
 
 Symbols:            
 
@@ -710,8 +739,9 @@ Symbols:
 BLACK  . . . . . . . . . . . . .  	NUMBER	0008	
 BOARD_BYTES  . . . . . . . . . .  	NUMBER	00E0	
 BOARD_HIDE . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
+BOOK_BYTES . . . . . . . . . . .  	NUMBER	0966	
 BTN_COUNT  . . . . . . . . . . .  	NUMBER	0005	
-BTN_KEY  . . . . . . . . . . . .  	L BYTE	0012	RESSEG
+BTN_KEY  . . . . . . . . . . . .  	L BYTE	0017	RESSEG
 BTN_SANDBOX  . . . . . . . . . .  	NUMBER	0003	
 BUSY . . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 BUTTONS  . . . . . . . . . . . .  	V WORD	0000	RESSEG	External
@@ -750,14 +780,15 @@ END_SQ . . . . . . . . . . . . .  	NUMBER	00BB
 EV_LEFT  . . . . . . . . . . . .  	NUMBER	0002	
 EV_MASK  . . . . . . . . . . . .  	NUMBER	000B	
 EV_MOVE  . . . . . . . . . . . .  	NUMBER	0001	
-EV_RIGHT . . . . . . . . . . . .  	NUMBER	0008	
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Symbols-2
 
 
+EV_RIGHT . . . . . . . . . . . .  	NUMBER	0008	
 
 FIRST_SQ . . . . . . . . . . . .  	NUMBER	0022	
 
+GAME_MODE  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 GLYPH_TAG  . . . . . . . . . . .  	NUMBER	0080	
 
 HOTKEY . . . . . . . . . . . . .  	NUMBER	0058	
@@ -765,6 +796,7 @@ HOVER_BTN  . . . . . . . . . . .  	L BYTE	0003	RESSEG	Global
 
 KEY_ACTION . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
 K_BACKSPACE  . . . . . . . . . .  	NUMBER	000E	
+K_D  . . . . . . . . . . . . . .  	NUMBER	0020	
 K_DOWN . . . . . . . . . . . . .  	NUMBER	0050	
 K_ENTER  . . . . . . . . . . . .  	NUMBER	001C	
 K_ESC  . . . . . . . . . . . . .  	NUMBER	0001	
@@ -773,54 +805,57 @@ K_M  . . . . . . . . . . . . . .  	NUMBER	0032
 K_N  . . . . . . . . . . . . . .  	NUMBER	0031	
 K_R  . . . . . . . . . . . . . .  	NUMBER	0013	
 K_RIGHT  . . . . . . . . . . . .  	NUMBER	004D	
+K_S  . . . . . . . . . . . . . .  	NUMBER	001F	
 K_SPACE  . . . . . . . . . . . .  	NUMBER	0039	
 K_T  . . . . . . . . . . . . . .  	NUMBER	0014	
 K_U  . . . . . . . . . . . . . .  	NUMBER	0016	
 K_UP . . . . . . . . . . . . . .  	NUMBER	0048	
 
 MAX_PLY  . . . . . . . . . . . .  	NUMBER	0190	
-MA_DONE  . . . . . . . . . . . .  	L NEAR	04B8	RESSEG
-MDT_DONE . . . . . . . . . . . .  	L NEAR	04E1	RESSEG
-MD_BOARD . . . . . . . . . . . .  	L NEAR	02FD	RESSEG
-MD_BUTTON  . . . . . . . . . . .  	L NEAR	033B	RESSEG
-MD_DRAW  . . . . . . . . . . . .  	L NEAR	0317	RESSEG
-MD_KEY . . . . . . . . . . . . .  	L NEAR	034E	RESSEG
-MD_LEFT  . . . . . . . . . . . .  	L NEAR	0329	RESSEG
-MD_RET . . . . . . . . . . . . .  	L NEAR	0364	RESSEG
-MD_RIGHT . . . . . . . . . . . .  	L NEAR	0353	RESSEG
-MD_SHOW  . . . . . . . . . . . .  	L NEAR	035E	RESSEG
+MA_DONE  . . . . . . . . . . . .  	L NEAR	04D2	RESSEG
+MDT_DONE . . . . . . . . . . . .  	L NEAR	04FB	RESSEG
+MD_BOARD . . . . . . . . . . . .  	L NEAR	0303	RESSEG
+MD_BUTTON  . . . . . . . . . . .  	L NEAR	0341	RESSEG
+MD_DRAW  . . . . . . . . . . . .  	L NEAR	031D	RESSEG
+MD_KEY . . . . . . . . . . . . .  	L NEAR	0368	RESSEG
+MD_LEFT  . . . . . . . . . . . .  	L NEAR	032F	RESSEG
+MD_LIVE  . . . . . . . . . . . .  	L NEAR	035D	RESSEG
+MD_RET . . . . . . . . . . . . .  	L NEAR	037E	RESSEG
+MD_RIGHT . . . . . . . . . . . .  	L NEAR	036D	RESSEG
+MD_SHOW  . . . . . . . . . . . .  	L NEAR	0378	RESSEG
+MD_VISIBLE . . . . . . . . . . .  	L NEAR	02ED	RESSEG
 MENU_MOUSE . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
-ME_SKIP  . . . . . . . . . . . .  	L NEAR	02DE	RESSEG
-MF_DONE  . . . . . . . . . . . .  	L NEAR	0426	RESSEG
-MF_NONE  . . . . . . . . . . . .  	L NEAR	0425	RESSEG
-MH_DONE  . . . . . . . . . . . .  	L NEAR	0513	RESSEG
+ME_SKIP  . . . . . . . . . . . .  	L NEAR	02E3	RESSEG
+MF_DONE  . . . . . . . . . . . .  	L NEAR	0440	RESSEG
+MF_NONE  . . . . . . . . . . . .  	L NEAR	043F	RESSEG
+MH_DONE  . . . . . . . . . . . .  	L NEAR	052D	RESSEG
 MODE_AI  . . . . . . . . . . . .  	NUMBER	0001	
 MODE_COUNT . . . . . . . . . . .  	NUMBER	0004	
 MODE_PUZZLE  . . . . . . . . . .  	NUMBER	0003	
 MODE_REPLAY  . . . . . . . . . .  	NUMBER	0002	
 MODE_TWO . . . . . . . . . . . .  	NUMBER	0000	
-MOUSE_ATTACH . . . . . . . . . .  	N PROC	0470	RESSEG	Global	Length = 0049
-MOUSE_DETACH . . . . . . . . . .  	N PROC	04B9	RESSEG	Global	Length = 0029
-MOUSE_DO . . . . . . . . . . . .  	N PROC	02E0	RESSEG	Length = 0085
-MOUSE_EVENT  . . . . . . . . . .  	F PROC	0297	RESSEG	Global	Length = 0049
-MOUSE_FIND . . . . . . . . . . .  	N PROC	03FD	RESSEG	Length = 002F
-MOUSE_HIDE . . . . . . . . . . .  	N PROC	04FF	RESSEG	Global	Length = 0015
-MOUSE_OK . . . . . . . . . . . .  	L BYTE	0000	RESSEG	Global
-MOUSE_ON . . . . . . . . . . . .  	L BYTE	0001	RESSEG	Global
-MOUSE_RESTORE  . . . . . . . . .  	N PROC	04E2	RESSEG	Global	Length = 001D
-MOUSE_SAVE . . . . . . . . . . .  	N PROC	042C	RESSEG	Global	Length = 0044
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
+MOUSE_ATTACH . . . . . . . . . .  	N PROC	048A	RESSEG	Global	Length = 0049
+MOUSE_DETACH . . . . . . . . . .  	N PROC	04D3	RESSEG	Global	Length = 0029
+MOUSE_DO . . . . . . . . . . . .  	N PROC	02E5	RESSEG	Length = 009A
+MOUSE_EVENT  . . . . . . . . . .  	F PROC	029C	RESSEG	Global	Length = 0049
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
                                                              Symbols-3
 
 
-MOUSE_SHOW . . . . . . . . . . .  	N PROC	0514	RESSEG	Global	Length = 0015
-MR_DONE  . . . . . . . . . . . .  	L NEAR	04FE	RESSEG
-MSH_DONE . . . . . . . . . . . .  	L NEAR	0528	RESSEG
-MSTATE . . . . . . . . . . . . .  	L BYTE	0017	RESSEG	Length = 0280
+MOUSE_FIND . . . . . . . . . . .  	N PROC	0417	RESSEG	Length = 002F
+MOUSE_HIDE . . . . . . . . . . .  	N PROC	0519	RESSEG	Global	Length = 0015
+MOUSE_OK . . . . . . . . . . . .  	L BYTE	0000	RESSEG	Global
+MOUSE_ON . . . . . . . . . . . .  	L BYTE	0001	RESSEG	Global
+MOUSE_RESTORE  . . . . . . . . .  	N PROC	04FC	RESSEG	Global	Length = 001D
+MOUSE_SAVE . . . . . . . . . . .  	N PROC	0446	RESSEG	Global	Length = 0044
+MOUSE_SHOW . . . . . . . . . . .  	N PROC	052E	RESSEG	Global	Length = 0015
+MR_DONE  . . . . . . . . . . . .  	L NEAR	0518	RESSEG
+MSH_DONE . . . . . . . . . . . .  	L NEAR	0542	RESSEG
+MSTATE . . . . . . . . . . . . .  	L BYTE	001C	RESSEG	Length = 0280
 MSTATE_MAX . . . . . . . . . . .  	NUMBER	0280	
 MSTATE_OK  . . . . . . . . . . .  	L BYTE	0002	RESSEG
-MS_DONE  . . . . . . . . . . . .  	L NEAR	046F	RESSEG
-MS_POP . . . . . . . . . . . . .  	L NEAR	046A	RESSEG
+MS_DONE  . . . . . . . . . . . .  	L NEAR	0489	RESSEG
+MS_POP . . . . . . . . . . . . .  	L NEAR	0484	RESSEG
 
 NO_SQ  . . . . . . . . . . . . .  	NUMBER	0000	
 
@@ -828,17 +863,17 @@ OFFBOARD . . . . . . . . . . . .  	NUMBER	00FF
 OLD_HANDLER  . . . . . . . . . .  	L DWORD	000A	RESSEG
 OLD_MASK . . . . . . . . . . . .  	L WORD	0008	RESSEG
 
-POINT_TARGET . . . . . . . . . .  	N PROC	0365	RESSEG	Length = 0076
+POINT_TARGET . . . . . . . . . .  	N PROC	037F	RESSEG	Length = 0076
 POINT_X  . . . . . . . . . . . .  	L WORD	0004	RESSEG	Global
 POINT_Y  . . . . . . . . . . . .  	L WORD	0006	RESSEG	Global
-PT_BUTTON  . . . . . . . . . . .  	L NEAR	03B1	RESSEG
-PT_DONE  . . . . . . . . . . . .  	L NEAR	03D7	RESSEG
-PT_FILE  . . . . . . . . . . . .  	L NEAR	0379	RESSEG
-PT_FILE_OK . . . . . . . . . . .  	L NEAR	0383	RESSEG
-PT_NEXT  . . . . . . . . . . . .  	L NEAR	03CC	RESSEG
-PT_PANEL . . . . . . . . . . . .  	L NEAR	03AC	RESSEG
-PT_RANK_OK . . . . . . . . . . .  	L NEAR	03A1	RESSEG
-PT_Y_OK  . . . . . . . . . . . .  	L NEAR	0392	RESSEG
+PT_BUTTON  . . . . . . . . . . .  	L NEAR	03CB	RESSEG
+PT_DONE  . . . . . . . . . . . .  	L NEAR	03F1	RESSEG
+PT_FILE  . . . . . . . . . . . .  	L NEAR	0393	RESSEG
+PT_FILE_OK . . . . . . . . . . .  	L NEAR	039D	RESSEG
+PT_NEXT  . . . . . . . . . . . .  	L NEAR	03E6	RESSEG
+PT_PANEL . . . . . . . . . . . .  	L NEAR	03C6	RESSEG
+PT_RANK_OK . . . . . . . . . . .  	L NEAR	03BB	RESSEG
+PT_Y_OK  . . . . . . . . . . . .  	L NEAR	03AC	RESSEG
 P_ADVISOR  . . . . . . . . . . .  	NUMBER	0002	
 P_CANNON . . . . . . . . . . . .  	NUMBER	0006	
 P_ELEPHANT . . . . . . . . . . .  	NUMBER	0003	
@@ -847,17 +882,28 @@ P_KING . . . . . . . . . . . . .  	NUMBER	0001
 P_PAWN . . . . . . . . . . . . .  	NUMBER	0007	
 P_ROOK . . . . . . . . . . . . .  	NUMBER	0005	
 
+RP_KEYS  . . . . . . . . . . . .  	L BYTE	0012	RESSEG
+
+SANDBOX  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 SAVE_SPM . . . . . . . . . . . .  	L WORD	0010	RESSEG
 SAVE_SSM . . . . . . . . . . . .  	L WORD	000E	RESSEG
 SCREEN . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
+SCR_AI . . . . . . . . . . . . .  	NUMBER	0004	
+SCR_BOOK . . . . . . . . . . . .  	NUMBER	0005	
 SCR_GAME . . . . . . . . . . . .  	NUMBER	0000	
 SCR_HELP . . . . . . . . . . . .  	NUMBER	0003	
 SCR_MENU . . . . . . . . . . . .  	NUMBER	0001	
 SCR_MODES  . . . . . . . . . . .  	NUMBER	0002	
-SET_HOVER  . . . . . . . . . . .  	N PROC	03DB	RESSEG	Length = 0022
-SH_DONE  . . . . . . . . . . . .  	L NEAR	03FC	RESSEG
-SH_NEW . . . . . . . . . . . . .  	L NEAR	03F4	RESSEG
-SH_POP . . . . . . . . . . . . .  	L NEAR	03FB	RESSEG
+SCR_SLOT . . . . . . . . . . . .  	NUMBER	0006	
+SET_HOVER  . . . . . . . . . . .  	N PROC	03F5	RESSEG	Length = 0022
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:59
+                                                             Symbols-4
+
+
+SH_DONE  . . . . . . . . . . . .  	L NEAR	0416	RESSEG
+SH_NEW . . . . . . . . . . . . .  	L NEAR	040E	RESSEG
+SH_POP . . . . . . . . . . . . .  	L NEAR	0415	RESSEG
+SLOT_BYTES . . . . . . . . . . .  	NUMBER	0322	
 SQ_BHALF . . . . . . . . . . . .  	NUMBER	0010	
 SQ_BPALACE . . . . . . . . . . .  	NUMBER	0004	
 SQ_INDEX . . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
@@ -865,13 +911,11 @@ SQ_ON  . . . . . . . . . . . . .  	NUMBER	0001
 SQ_RHALF . . . . . . . . . . . .  	NUMBER	0008	
 SQ_RPALACE . . . . . . . . . . .  	NUMBER	0002	
 STACK_TOP  . . . . . . . . . . .  	V WORD	0000	RESSEG	External
+ST_BLK_LONG  . . . . . . . . . .  	NUMBER	0005	
 ST_CHECK . . . . . . . . . . . .  	NUMBER	0001	
 ST_MATE  . . . . . . . . . . . .  	NUMBER	0002	
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:39
-                                                             Symbols-4
-
-
 ST_PLAY  . . . . . . . . . . . .  	NUMBER	0000	
+ST_RED_LONG  . . . . . . . . . .  	NUMBER	0004	
 ST_STALE . . . . . . . . . . . .  	NUMBER	0003	
 
 VISIBLE  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
@@ -879,9 +923,9 @@ VISIBLE  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 @FILENAME  . . . . . . . . . . .  	TEXT  YJMOUSE		
 
 
-    543 Source  Lines
-    544 Total   Lines
-    147 Symbols
+    564 Source  Lines
+    565 Total   Lines
+    161 Symbols
 
   50848 + 389888 Bytes symbol space free
 

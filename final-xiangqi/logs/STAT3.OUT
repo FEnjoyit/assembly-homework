@@ -6,6 +6,6 @@ To move    : Red
 Moves      : 2
 State      : playing
 Last move  : h9g7
-Clocks     : Red 00:01  Black 00:03
+Clocks     : Red 00:02  Black 00:04
 Mouse      : INT 33H driver found, the board takes mouse clicks
 FEN        : rnbakab1r/9/1c4nc1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR w

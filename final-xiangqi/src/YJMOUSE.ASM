@@ -37,6 +37,8 @@ OLD_MASK    DW 0                    ; the foreground program's event handler
 OLD_HANDLER DD 0
 SAVE_SSM    DW 0
 SAVE_SPM    DW 0
+    EXTRN GAME_MODE:BYTE,SANDBOX:BYTE
+RP_KEYS     DB K_LEFT,K_RIGHT,K_T,K_SPACE,K_ESC
 BTN_KEY     DB K_U,K_M,K_T,K_ESC,0  ; key behind each button; 0 = hide board
 MSTATE      DB MSTATE_MAX DUP(0)
 
@@ -89,7 +91,9 @@ MOUSE_EVENT ENDP
 ; AX = event bits, CX = x in driver units, DX = y.  DS = CS.
 MOUSE_DO PROC NEAR
     CMP VISIBLE,0
-    JE MD_RET
+    JNE MD_VISIBLE
+    RET
+MD_VISIBLE:
     MOV BP,AX
     SHR CX,1                        ; mode 13H: the driver counts x twice over
     MOV POINT_X,CX
@@ -127,6 +131,13 @@ MD_BUTTON:
     JZ MD_SHOW                      ; panel background
     MOV BL,AL
     XOR BH,BH
+    CMP GAME_MODE,MODE_REPLAY
+    JNE MD_LIVE
+    CMP SANDBOX,0
+    JNE MD_LIVE
+    MOV AL,RP_KEYS[BX-1]
+    JMP SHORT MD_KEY
+MD_LIVE:
     MOV AL,BTN_KEY[BX-1]
     OR AL,AL
     JNZ MD_KEY

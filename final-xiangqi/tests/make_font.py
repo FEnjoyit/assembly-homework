@@ -41,6 +41,13 @@ GLYPHS = [
     ('G_YOU', '右'), ('G_ZUO_L', '左'), ('G_QUE', '确'), ('G_DING', '定'),
     # sandbox (推演沙盘)
     ('G_SHI_T', '试'), ('G_CHU_O', '出'), ('G_DAO', '到'), ('G_DIAN', '点'),
+    # against the computer (人机对弈)
+    ('G_CHU_B', '初'), ('G_JI_J', '级'), ('G_ZHI', '执'), ('G_XIAN', '先'),
+    ('G_DIAN_D', '电'), ('G_NAO', '脑'), ('G_SI', '思'), ('G_KAO', '考'),
+    ('G_GAO', '高'), ('G_NAN', '难'), ('G_DU', '度'), ('G_SHI_K', '始'),
+    ('G_CHANG', '长'), ('G_FU_L', '负'),
+    ('G_BAO', '保'), ('G_CUN', '存'), ('G_SHAN_D', '删'), ('G_CHU_D', '除'),
+    ('G_ZI_D', '自'), ('G_KONG', '空'),
 ]
 
 

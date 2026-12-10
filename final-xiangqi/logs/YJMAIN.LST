@@ -1,4 +1,4 @@
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-1
 
 
@@ -56,7 +56,7 @@
  = 0008                      C	SQ_RHALF    EQU 08H             ; ranks 0-4, Re
 				d's side of the river 
  = 0010                      C	SQ_BHALF    EQU 10H             ; ranks 5-9 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-2
 
 
@@ -68,6 +68,10 @@
  = 0000                      C	ST_PLAY     EQU 0 
  = 0001                      C	ST_CHECK    EQU 1 
  = 0002                      C	ST_MATE     EQU 2               ; checkmated 
+ = 0004                      C	ST_RED_LONG EQU 4               ; Red loses by 
+				perpetual check 
+ = 0005                      C	ST_BLK_LONG EQU 5               ; Black loses b
+				y perpetual check 
  = 0003                      C	ST_STALE    EQU 3               ; no legal move
 				 while not in check 
 			     C	 
@@ -78,6 +82,12 @@
  = 000E                      C	K_BACKSPACE EQU 0EH 
  = 001C                      C	K_ENTER     EQU 1CH 
  = 0039                      C	K_SPACE     EQU 39H 
+ = 001F                      C	K_S         EQU 1FH 
+ = 0020                      C	K_D         EQU 20H 
+ = 0005                      C	SCR_BOOK    EQU 5 
+ = 0006                      C	SCR_SLOT    EQU 6 
+ = 0322                      C	SLOT_BYTES  EQU 2+2*MAX_PLY 
+ = 0966                      C	BOOK_BYTES  EQU 3*SLOT_BYTES 
  = 0016                      C	K_U         EQU 16H 
  = 0031                      C	K_N         EQU 31H 
  = 0032                      C	K_M         EQU 32H 
@@ -104,6 +114,10 @@
 				ton pressed 
 			     C	 
 			     C	; What the pop-up shows (SCREEN in YJMENU.ASM) 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-3
+
+
  = 0000                      C	SCR_GAME    EQU 0                   ; board and
 				 side panel 
  = 0001                      C	SCR_MENU    EQU 1                   ; main menu
@@ -112,21 +126,20 @@
 				ame modes 
  = 0003                      C	SCR_HELP    EQU 3                   ; keys and 
 				mouse buttons 
+ = 0004                      C	SCR_AI      EQU 4                   ; level and
+				 side against the computer 
 			     C	 
 			     C	; Game modes, one line each in the mode list.  
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-3
-
-
-				Only MODE_TWO can be 
-			     C	; played so far; the numbers and menu lines of 
-				the others are reserved. 
-			     C	; The sandbox is not a mode: it is entered from
-				 the board of any mode. 
+				Two players and the 
+			     C	; computer can be played; the numbers and menu 
+				lines of the others are 
+			     C	; reserved.  The sandbox is not a mode: it is e
+				ntered from the board of 
+			     C	; any mode. 
  = 0000                      C	MODE_TWO    EQU 0                   ; two playe
 				rs at one keyboard 
  = 0001                      C	MODE_AI     EQU 1                   ; against t
-				he computer 
+				he computer (YJAI.ASM) 
  = 0002                      C	MODE_REPLAY EQU 2                   ; replay a 
 				saved game 
  = 0003                      C	MODE_PUZZLE EQU 3                   ; endgame c
@@ -159,6 +172,10 @@
  = 0015                      C	C_RTEXT     EQU 21 
  = 0016                      C	C_SOON      EQU 22                  ; tag of a 
 				reserved mode 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-4
+
+
  = 0017                      C	C_OFF       EQU 23                  ; label of 
 				an item that cannot be used now 
  = 0018                      C	C_TRY       EQU 24                  ; sandbox t
@@ -172,20 +189,21 @@
 				 
 				 
  0000				RESSEG SEGMENT PARA PUBLIC 'RES' 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-4
-
-
 				    EXTRN SIGNATURE:BYTE,OLD_INT9:DWORD,OLD_INT
 				1C:DWORD 
 				    EXTRN NEW_INT9:FAR,NEW_INT1C:FAR,RES_API:FA
 				R,FONT16:DWORD 
+				    EXTRN BOOK_PATH:BYTE,BOOK_GEN:WORD,BOOK_VAL
+				ID:BYTE 
+				    EXTRN BOOK_DATA:BYTE,BOOK_DIRTY:BYTE,BOOK_I
+				O:BYTE 
 				    EXTRN VISIBLE:BYTE,SIDE:BYTE,PLY:WORD,GAME_
 				STATE:BYTE 
 				    EXTRN LAST_FROM:BYTE,LAST_TO:BYTE,CLOCK:WOR
 				D,POP_TICKS:BYTE 
 				    EXTRN SCREEN:BYTE,GAME_ON:BYTE,GAME_MODE:BY
 				TE,SANDBOX:BYTE,SB_START:WORD 
+				    EXTRN AI_LEVEL:BYTE,AI_SIDE:BYTE 
  0000				RESSEG ENDS 
 				 
  = 0009				POP_DELAY   EQU 9                   ; YIJIAN /P
@@ -212,29 +230,31 @@
 				f the installed copy, 0 = none 
  0004  00000000			API_PTR     DD 0                    ; RES_API o
 				f the installed copy 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-5
+
+
  0008  00			POP_AT_ONCE DB 0                    ; /P given 
  0009  00			ST_VISIBLE  DB 0 
  000A  00			ST_SCREEN   DB 0 
  000B  00			ST_GAME_ON  DB 0 
  000C  00			ST_MODE     DB 0 
  000D  00			ST_SANDBOX  DB 0 
- 000E  0000			ST_TRIED    DW 0 
- 0010  00			ST_SIDE     DB 0 
- 0011  00			ST_STATE    DB 0 
- 0012  00			ST_FROM     DB 0 
- 0013  00			ST_TO       DB 0 
- 0014  0000			ST_PLY      DW 0 
- 0016  0000 0000		ST_CLOCK    DW 0,0 
- 001A  0064[			FEN_OUT     DB 100 DUP(0) 
+ 000E  00			ST_LEVEL    DB 0 
+ 000F  00			ST_AISIDE   DB 0 
+ 0010  0000			ST_TRIED    DW 0 
+ 0012  00			ST_SIDE     DB 0 
+ 0013  00			ST_STATE    DB 0 
+ 0014  00			ST_FROM     DB 0 
+ 0015  00			ST_TO       DB 0 
+ 0016  0000			ST_PLY      DW 0 
+ 0018  0000 0000		ST_CLOCK    DW 0,0 
+ 001C  0064[			FEN_OUT     DB 100 DUP(0) 
 	   00			
 			 ]	
 				
 				 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-5
-
-
- 007E  59 49 4A 49 41 4E 20	MSG_BANNER  DB 'YIJIAN 1.0 - pop-up Chinese che
+ 0080  59 49 4A 49 41 4E 20	MSG_BANNER  DB 'YIJIAN 1.0 - pop-up Chinese che
 				ss (xiangqi) for DOS, 8086 assembly',13,10,'$' 
        31 2E 30 20 2D 20 70	
        6F 70 2D 75 70 20 43	
@@ -245,7 +265,7 @@
        4F 53 2C 20 38 30 38	
        36 20 61 73 73 65 6D	
        62 6C 79 0D 0A 24	
- 00C3  49 6E 73 74 61 6C 6C	MSG_INSTALL DB 'Installed. Press F12 at the DOS
+ 00C5  49 6E 73 74 61 6C 6C	MSG_INSTALL DB 'Installed. Press F12 at the DOS
 				 prompt to open YIJIAN, F12 again to hide it.',
 				13,10 
        65 64 2E 20 50 72 65	
@@ -259,16 +279,22 @@
        6E 20 74 6F 20 68 69	
        64 65 20 69 74 2E 0D	
        0A			
- 0111  54 68 65 20 6D 61 69	            DB 'The main menu comes first: New 
-				game, then Two players.',13,10 
+ 0113  54 68 65 20 6D 61 69	            DB 'The main menu comes first: New 
+				game, then Two players or Computer.',13,10 
        6E 20 6D 65 6E 75 20	
        63 6F 6D 65 73 20 66	
        69 72 73 74 3A 20 4E	
        65 77 20 67 61 6D 65	
        2C 20 74 68 65 6E 20	
        54 77 6F 20 70 6C 61	
-       79 65 72 73 2E 0D 0A	
- 0149  20 20 41 72 72 6F 77	            DB '  Arrows   move the cursor     
+       79 65 72 73 20 6F 72	
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-6
+
+
+       20 43 6F 6D 70 75 74	
+       65 72 2E 0D 0A		
+ 0157  20 20 41 72 72 6F 77	            DB '  Arrows   move the cursor     
 				   Enter/Space  select a piece, then its target
 				',13,10 
        73 20 20 20 6D 6F 76	
@@ -282,22 +308,18 @@
        74 68 65 6E 20 69 74	
        73 20 74 61 72 67 65	
        74 0D 0A			
- 0199  20 20 45 73 63 20 20	            DB '  Esc      cancel the selection
+ 01A7  20 20 45 73 63 20 20	            DB '  Esc      cancel the selection
 				   U/Backspace  take back a move',13,10 
        20 20 20 20 63 61 6E	
        63 65 6C 20 74 68 65	
        20 73 65 6C 65 63 74	
        69 6F 6E 20 20 20 55	
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-6
-
-
        2F 42 61 63 6B 73 70	
        61 63 65 20 20 74 61	
        6B 65 20 62 61 63 6B	
        20 61 20 6D 6F 76 65	
        0D 0A			
- 01DA  20 20 4D 20 20 20 20	            DB '  M        main menu           
+ 01E8  20 20 4D 20 20 20 20	            DB '  M        main menu           
 				   N            new game (press twice)',13,10 
        20 20 20 20 6D 61 69	
        6E 20 6D 65 6E 75 20	
@@ -309,7 +331,7 @@
        28 70 72 65 73 73 20	
        74 77 69 63 65 29 0D	
        0A			
- 0221  20 20 54 20 20 20 20	            DB '  T        sandbox: try moves  
+ 022F  20 20 54 20 20 20 20	            DB '  T        sandbox: try moves  
 				   R            back to where the sandbox began
 				',13,10 
        20 20 20 20 73 61 6E	
@@ -323,7 +345,11 @@
        65 20 73 61 6E 64 62	
        6F 78 20 62 65 67 61	
        6E 0D 0A			
- 0271  20 20 4D 6F 75 73 65	            DB '  Mouse    click a piece, then 
+ 027F  20 20 4D 6F 75 73 65	            DB '  Mouse    click a piece, then 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-7
+
+
 				its target; right button cancels;',13,10 
        20 20 20 20 63 6C 69	
        63 6B 20 61 20 70 69	
@@ -334,7 +360,7 @@
        62 75 74 74 6F 6E 20	
        63 61 6E 63 65 6C 73	
        3B 0D 0A			
- 02B3  20 20 20 20 20 20 20	            DB '           the buttons on the r
+ 02C1  20 20 20 20 20 20 20	            DB '           the buttons on the r
 				ight do U, M, T, Esc and F12',13,10 
        20 20 20 20 74 68 65	
        20 62 75 74 74 6F 6E	
@@ -344,12 +370,8 @@
        4D 2C 20 54 2C 20 45	
        73 63 20 61 6E 64 20	
        46 31 32 0D 0A		
- 02F0  59 49 4A 49 41 4E 20	            DB 'YIJIAN /S shows the game status
+ 02FE  59 49 4A 49 41 4E 20	            DB 'YIJIAN /S shows the game status
 				, YIJIAN /U removes the program.',13,10,'$' 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-7
-
-
        2F 53 20 73 68 6F 77	
        73 20 74 68 65 20 67	
        61 6D 65 20 73 74 61	
@@ -359,7 +381,17 @@
        73 20 74 68 65 20 70	
        72 6F 67 72 61 6D 2E	
        0D 0A 24			
- 0332  55 73 61 67 65 3A 20	MSG_HELP    DB 'Usage: YIJIAN      install; the
+ 0340  59 49 4A 49 41 4E 20	MSG_HELP    DB 'YIJIAN /W writes pending record
+				s. /A watches until F12.',13,10 
+       2F 57 20 77 72 69 74	
+       65 73 20 70 65 6E 64	
+       69 6E 67 20 72 65 63	
+       6F 72 64 73 2E 20 2F	
+       41 20 77 61 74 63 68	
+       65 73 20 75 6E 74 69	
+       6C 20 46 31 32 2E 0D	
+       0A			
+ 0379  55 73 61 67 65 3A 20	            DB 'Usage: YIJIAN      install; the
 				n F12 shows and hides the board',13,10 
        59 49 4A 49 41 4E 20	
        20 20 20 20 20 69 6E	
@@ -370,8 +402,12 @@
        64 65 73 20 74 68 65	
        20 62 6F 61 72 64 0D	
        0A			
- 0372  20 20 20 20 20 20 20	            DB '       YIJIAN /P   install and 
+ 03B9  20 20 20 20 20 20 20	            DB '       YIJIAN /P   install and 
 				open the main menu at once',13,10 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-8
+
+
        59 49 4A 49 41 4E 20	
        2F 50 20 20 20 69 6E	
        73 74 61 6C 6C 20 61	
@@ -380,7 +416,7 @@
        69 6E 20 6D 65 6E 75	
        20 61 74 20 6F 6E 63	
        65 0D 0A			
- 03AD  20 20 20 20 20 20 20	            DB '       YIJIAN /S   status of th
+ 03F4  20 20 20 20 20 20 20	            DB '       YIJIAN /S   status of th
 				e installed copy',13,10 
        59 49 4A 49 41 4E 20	
        2F 53 20 20 20 73 74	
@@ -388,7 +424,7 @@
        20 74 68 65 20 69 6E	
        73 74 61 6C 6C 65 64	
        20 63 6F 70 79 0D 0A	
- 03DE  20 20 20 20 20 20 20	            DB '       YIJIAN /U   remove the i
+ 0425  20 20 20 20 20 20 20	            DB '       YIJIAN /U   remove the i
 				nstalled copy from memory',13,10 
        59 49 4A 49 41 4E 20	
        2F 55 20 20 20 72 65	
@@ -398,17 +434,13 @@
        70 79 20 66 72 6F 6D	
        20 6D 65 6D 6F 72 79	
        0D 0A			
- 0418  20 20 20 20 20 20 20	            DB '       YIJIAN /?   this help',1
+ 045F  20 20 20 20 20 20 20	            DB '       YIJIAN /?   this help',1
 				3,10,'$' 
        59 49 4A 49 41 4E 20	
        2F 3F 20 20 20 74 68	
        69 73 20 68 65 6C 70	
        0D 0A 24			
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-8
-
-
- 0437  55 6E 6B 6E 6F 77 6E	MSG_BADOPT  DB 'Unknown option. Type YIJIAN /? 
+ 047E  55 6E 6B 6E 6F 77 6E	MSG_BADOPT  DB 'Unknown option. Type YIJIAN /? 
 				for help.',13,10,'$' 
        20 6F 70 74 69 6F 6E	
        2E 20 54 79 70 65 20	
@@ -416,7 +448,7 @@
        2F 3F 20 66 6F 72 20	
        68 65 6C 70 2E 0D 0A	
        24			
- 0462  59 49 4A 49 41 4E 20	MSG_ALREADY DB 'YIJIAN is already installed. Pr
+ 04A9  59 49 4A 49 41 4E 20	MSG_ALREADY DB 'YIJIAN is already installed. Pr
 				ess F12 to play, or YIJIAN /U to remove it.',13
 				,10,'$' 
        69 73 20 61 6C 72 65	
@@ -429,7 +461,11 @@
        4E 20 2F 55 20 74 6F	
        20 72 65 6D 6F 76 65	
        20 69 74 2E 0D 0A 24	
- 04AF  59 49 4A 49 41 4E 20	MSG_NOTINST DB 'YIJIAN is not installed (or ano
+ 04F6  59 49 4A 49 41 4E 20	MSG_NOTINST DB 'YIJIAN is not installed (or ano
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-9
+
+
 				ther program hooked INT 09H after it).',13,10,'
 				$' 
        69 73 20 6E 6F 74 20	
@@ -442,7 +478,7 @@
        39 48 20 61 66 74 65	
        72 20 69 74 29 2E 0D	
        0A 24			
- 04F7  43 61 6E 6E 6F 74 20	MSG_BLOCKED DB 'Cannot remove YIJIAN: another p
+ 053E  43 61 6E 6E 6F 74 20	MSG_BLOCKED DB 'Cannot remove YIJIAN: another p
 				rogram hooked INT 09H or INT 1CH after it.',13,
 				10,'$' 
        72 65 6D 6F 76 65 20	
@@ -455,22 +491,18 @@
        49 4E 54 20 31 43 48	
        20 61 66 74 65 72 20	
        69 74 2E 0D 0A 24	
- 0543  59 49 4A 49 41 4E 20	MSG_REMOVED DB 'YIJIAN removed. INT 09H and INT
+ 058A  59 49 4A 49 41 4E 20	MSG_REMOVED DB 'YIJIAN removed. INT 09H and INT
 				 1CH restored, memory released.',13,10,'$' 
        72 65 6D 6F 76 65 64	
        2E 20 49 4E 54 20 30	
        39 48 20 61 6E 64 20	
        49 4E 54 20 31 43 48	
        20 72 65 73 74 6F 72	
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-9
-
-
        65 64 2C 20 6D 65 6D	
        6F 72 79 20 72 65 6C	
        65 61 73 65 64 2E 0D	
        0A 24			
- 0584  56 65 63 74 6F 72 73	MSG_NOFREE  DB 'Vectors restored, but DOS could
+ 05CB  56 65 63 74 6F 72 73	MSG_NOFREE  DB 'Vectors restored, but DOS could
 				 not release the memory.',13,10,'$' 
        20 72 65 73 74 6F 72	
        65 64 2C 20 62 75 74	
@@ -480,31 +512,45 @@
        65 20 74 68 65 20 6D	
        65 6D 6F 72 79 2E 0D	
        0A 24			
- 05BE  59 49 4A 49 41 4E 20	MSG_AT      DB 'YIJIAN is installed at segment 
+ 0605  59 49 4A 49 41 4E 20	MSG_AT      DB 'YIJIAN is installed at segment 
 				$' 
        69 73 20 69 6E 73 74	
        61 6C 6C 65 64 20 61	
        74 20 73 65 67 6D 65	
        6E 74 20 24		
- 05DE  42 6F 61 72 64 20 20	MSG_BOARD   DB 'Board      : $' 
+ 0625  42 6F 61 72 64 20 20	MSG_BOARD   DB 'Board      : $' 
        20 20 20 20 3A 20 24	
- 05EC  73 68 6F 77 6E 2C 20	MSG_SHOWN   DB 'shown, $' 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-10
+
+
+ 0633  73 68 6F 77 6E 2C 20	MSG_SHOWN   DB 'shown, $' 
        24			
- 05F4  68 69 64 64 65 6E 0D	MSG_HIDDEN  DB 'hidden',13,10,'$' 
+ 063B  68 69 64 64 65 6E 0D	MSG_HIDDEN  DB 'hidden',13,10,'$' 
        0A 24			
- 05FD  0605 R 060C R 0618 R	SCREEN_NAME DW MSG_SC_GAME,MSG_SC_MENU,MSG_SC_M
+ 0644  0660 R 0667 R 0673 R	SCREEN_NAME DW MSG_SC_GAME,MSG_SC_MENU,MSG_SC_M
 				ODES,MSG_SC_HELP     ; SCR_ order 
-       0624 R			
- 0605  67 61 6D 65 0D 0A 24	MSG_SC_GAME DB 'game',13,10,'$' 
- 060C  6D 61 69 6E 20 6D 65	MSG_SC_MENU DB 'main menu',13,10,'$' 
+       067F R			
+ 064C  068B R 0652 R 0652 R	            DW MSG_SC_AI,MSG_SC_BOOK,MSG_SC_BOO
+				K 
+ 0652  73 61 76 65 64 20 67	MSG_SC_BOOK DB 'saved games',13,10,'$' 
+       61 6D 65 73 0D 0A 24	
+ 0660  67 61 6D 65 0D 0A 24	MSG_SC_GAME DB 'game',13,10,'$' 
+ 0667  6D 61 69 6E 20 6D 65	MSG_SC_MENU DB 'main menu',13,10,'$' 
        6E 75 0D 0A 24		
- 0618  6D 6F 64 65 20 6C 69	MSG_SC_MODES DB 'mode list',13,10,'$' 
+ 0673  6D 6F 64 65 20 6C 69	MSG_SC_MODES DB 'mode list',13,10,'$' 
        73 74 0D 0A 24		
- 0624  68 65 6C 70 20 70 61	MSG_SC_HELP DB 'help page',13,10,'$' 
+ 067F  68 65 6C 70 20 70 61	MSG_SC_HELP DB 'help page',13,10,'$' 
        67 65 0D 0A 24		
- 0630  4D 6F 64 65 20 20 20	MSG_MODE    DB 'Mode       : $' 
+ 068B  6C 65 76 65 6C 73 20	MSG_SC_AI   DB 'levels against the computer',13
+				,10,'$' 
+       61 67 61 69 6E 73 74	
+       20 74 68 65 20 63 6F	
+       6D 70 75 74 65 72 0D	
+       0A 24			
+ 06A9  4D 6F 64 65 20 20 20	MSG_MODE    DB 'Mode       : $' 
        20 20 20 20 3A 20 24	
- 063E  6E 6F 20 67 61 6D 65	MSG_NOGAME  DB 'no game started yet, F12 opens 
+ 06B7  6E 6F 20 67 61 6D 65	MSG_NOGAME  DB 'no game started yet, F12 opens 
 				the main menu',13,10,'$' 
        20 73 74 61 72 74 65	
        64 20 79 65 74 2C 20	
@@ -512,456 +558,533 @@
        6E 73 20 74 68 65 20	
        6D 61 69 6E 20 6D 65	
        6E 75 0D 0A 24		
- 066D  0675 R 0693 R 06AA R	MODE_NAME   DW MSG_MD_TWO,MSG_MD_AI,MSG_MD_REPL
+ 06E6  06EE R 070C R 0776 R	MODE_NAME   DW MSG_MD_TWO,MSG_MD_AI,MSG_MD_REPL
 				AY,MSG_MD_PUZZLE     ; MODE_ order 
-       06C3 R			
- 0675  74 77 6F 20 70 6C 61	MSG_MD_TWO  DB 'two players at one keyboard',13
+       078F R			
+ 06EE  74 77 6F 20 70 6C 61	MSG_MD_TWO  DB 'two players at one keyboard',13
 				,10,'$' 
        79 65 72 73 20 61 74	
        20 6F 6E 65 20 6B 65	
        79 62 6F 61 72 64 0D	
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-10
-
-
        0A 24			
- 0693  61 67 61 69 6E 73 74	MSG_MD_AI   DB 'against the computer',13,10,'$'
-				 
+ 070C  61 67 61 69 6E 73 74	MSG_MD_AI   DB 'against the computer$'         
+				 ; level and side follow 
        20 74 68 65 20 63 6F	
-       6D 70 75 74 65 72 0D	
+       6D 70 75 74 65 72 24	
+ 0721  2C 20 62 65 67 69 6E	MSG_LV_BEG  DB ', beginner$' 
+       6E 65 72 24		
+ 072C  2C 20 69 6E 74 65 72	MSG_LV_INT  DB ', intermediate$' 
+       6D 65 64 69 61 74 65	
+       24			
+ 073B  2C 20 61 64 76 61 6E	MSG_LV_ADV  DB ', advanced$' 
+       63 65 64 24		
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-11
+
+
+ 0746  2C 20 63 6F 6D 70 75	MSG_AI_RED  DB ', computer plays Red',13,10,'$'
+				 
+       74 65 72 20 70 6C 61	
+       79 73 20 52 65 64 0D	
        0A 24			
- 06AA  72 65 70 6C 61 79 20	MSG_MD_REPLAY DB 'replay of a saved game',13,10
+ 075D  2C 20 63 6F 6D 70 75	MSG_AI_BLACK DB ', computer plays Black',13,10,
+				'$' 
+       74 65 72 20 70 6C 61	
+       79 73 20 42 6C 61 63	
+       6B 0D 0A 24		
+ 0776  72 65 70 6C 61 79 20	MSG_MD_REPLAY DB 'replay of a saved game',13,10
 				,'$' 
        6F 66 20 61 20 73 61	
        76 65 64 20 67 61 6D	
        65 0D 0A 24		
- 06C3  65 6E 64 67 61 6D 65	MSG_MD_PUZZLE DB 'endgame challenge',13,10,'$' 
+ 078F  65 6E 64 67 61 6D 65	MSG_MD_PUZZLE DB 'endgame challenge',13,10,'$' 
        20 63 68 61 6C 6C 65	
        6E 67 65 0D 0A 24	
- 06D7  53 61 6E 64 62 6F 78	MSG_SANDBOX DB 'Sandbox    : $' 
+ 07A3  53 61 6E 64 62 6F 78	MSG_SANDBOX DB 'Sandbox    : $' 
        20 20 20 20 3A 20 24	
- 06E5  6E 6F 0D 0A 24		MSG_SB_NO   DB 'no',13,10,'$' 
- 06EA  79 65 73 2C 20 74 72	MSG_SB_YES  DB 'yes, trial moves: $' 
+ 07B1  6E 6F 0D 0A 24		MSG_SB_NO   DB 'no',13,10,'$' 
+ 07B6  79 65 73 2C 20 74 72	MSG_SB_YES  DB 'yes, trial moves: $' 
        69 61 6C 20 6D 6F 76	
        65 73 3A 20 24		
- 06FD  54 6F 20 6D 6F 76 65	MSG_TOMOVE  DB 'To move    : $' 
+ 07C9  54 6F 20 6D 6F 76 65	MSG_TOMOVE  DB 'To move    : $' 
        20 20 20 20 3A 20 24	
- 070B  52 65 64 0D 0A 24	MSG_RED     DB 'Red',13,10,'$' 
- 0711  42 6C 61 63 6B 0D 0A	MSG_BLACK   DB 'Black',13,10,'$' 
+ 07D7  52 65 64 0D 0A 24	MSG_RED     DB 'Red',13,10,'$' 
+ 07DD  42 6C 61 63 6B 0D 0A	MSG_BLACK   DB 'Black',13,10,'$' 
        24			
- 0719  4D 6F 76 65 73 20 20	MSG_MOVES   DB 'Moves      : $' 
+ 07E5  4D 6F 76 65 73 20 20	MSG_MOVES   DB 'Moves      : $' 
        20 20 20 20 3A 20 24	
- 0727  53 74 61 74 65 20 20	MSG_STATE   DB 'State      : $' 
+ 07F3  53 74 61 74 65 20 20	MSG_STATE   DB 'State      : $' 
        20 20 20 20 3A 20 24	
- 0735  70 6C 61 79 69 6E 67	MSG_S_PLAY  DB 'playing',13,10,'$' 
+ 0801  70 6C 61 79 69 6E 67	MSG_S_PLAY  DB 'playing',13,10,'$' 
        0D 0A 24			
- 073F  63 68 65 63 6B 0D 0A	MSG_S_CHECK DB 'check',13,10,'$' 
+ 080B  63 68 65 63 6B 0D 0A	MSG_S_CHECK DB 'check',13,10,'$' 
        24			
- 0747  63 68 65 63 6B 6D 61	MSG_S_MATE  DB 'checkmate',13,10,'$' 
+ 0813  63 68 65 63 6B 6D 61	MSG_S_MATE  DB 'checkmate',13,10,'$' 
        74 65 0D 0A 24		
- 0753  73 74 61 6C 65 6D 61	MSG_S_STALE DB 'stalemate (no legal move)',13,1
+ 081F  52 65 64 20 6C 6F 73	MSG_S_RLONG DB 'Red loses by perpetual check',1
+				3,10,'$' 
+       65 73 20 62 79 20 70	
+       65 72 70 65 74 75 61	
+       6C 20 63 68 65 63 6B	
+       0D 0A 24			
+ 083E  42 6C 61 63 6B 20 6C	MSG_S_BLONG DB 'Black loses by perpetual check'
+				,13,10,'$' 
+       6F 73 65 73 20 62 79	
+       20 70 65 72 70 65 74	
+       75 61 6C 20 63 68 65	
+       63 6B 0D 0A 24		
+ 085F  73 74 61 6C 65 6D 61	MSG_S_STALE DB 'stalemate (no legal move)',13,1
 				0,'$' 
        74 65 20 28 6E 6F 20	
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-12
+
+
        6C 65 67 61 6C 20 6D	
        6F 76 65 29 0D 0A 24	
- 076F  4C 61 73 74 20 6D 6F	MSG_LAST    DB 'Last move  : $' 
+ 087B  4C 61 73 74 20 6D 6F	MSG_LAST    DB 'Last move  : $' 
        76 65 20 20 3A 20 24	
- 077D  6E 6F 6E 65 0D 0A 24	MSG_NONE    DB 'none',13,10,'$' 
- 0784  43 6C 6F 63 6B 73 20	MSG_CLOCKS  DB 'Clocks     : Red $' 
+ 0889  6E 6F 6E 65 0D 0A 24	MSG_NONE    DB 'none',13,10,'$' 
+ 0890  43 6C 6F 63 6B 73 20	MSG_CLOCKS  DB 'Clocks     : Red $' 
        20 20 20 20 3A 20 52	
        65 64 20 24		
- 0796  20 20 42 6C 61 63 6B	MSG_CLOCKB  DB '  Black $' 
+ 08A2  20 20 42 6C 61 63 6B	MSG_CLOCKB  DB '  Black $' 
        20 24			
- 079F  4D 6F 75 73 65 20 20	MSG_MOUSE   DB 'Mouse      : $' 
+ 08AB  4D 6F 75 73 65 20 20	MSG_MOUSE   DB 'Mouse      : $' 
        20 20 20 20 3A 20 24	
- 07AD  49 4E 54 20 33 33 48	MSG_M_YES   DB 'INT 33H driver found, the board
+ 08B9  49 4E 54 20 33 33 48	MSG_M_YES   DB 'INT 33H driver found, the board
 				 takes mouse clicks',13,10,'$' 
        20 64 72 69 76 65 72	
        20 66 6F 75 6E 64 2C	
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-11
-
-
        20 74 68 65 20 62 6F	
        61 72 64 20 74 61 6B	
        65 73 20 6D 6F 75 73	
        65 20 63 6C 69 63 6B	
        73 0D 0A 24		
- 07E2  6E 6F 20 49 4E 54 20	MSG_M_NO    DB 'no INT 33H driver, keyboard onl
+ 08EE  6E 6F 20 49 4E 54 20	MSG_M_NO    DB 'no INT 33H driver, keyboard onl
 				y',13,10,'$' 
        33 33 48 20 64 72 69	
        76 65 72 2C 20 6B 65	
        79 62 6F 61 72 64 20	
        6F 6E 6C 79 0D 0A 24	
- 0805  46 45 4E 20 20 20 20	MSG_FEN     DB 'FEN        : $' 
+ 0911  46 45 4E 20 20 20 20	MSG_FEN     DB 'FEN        : $' 
        20 20 20 20 3A 20 24	
- 0813  0D 0A 24			MSG_CRLF    DB 13,10,'$' 
+ 091F  0D 0A 24			MSG_CRLF    DB 13,10,'$' 
 				 
- 0816				START: 
- 0816  B8 ---- R		    MOV AX,CODESEG 
- 0819  8E D8			    MOV DS,AX 
- 081B  8C 06 0000 R		    MOV PSP_SEG,ES 
- 081F  FC			    CLD 
- 0820  E8 0B5D R		    CALL READ_OPTION 
- 0823  3C 00			    CMP AL,0 
- 0825  74 39			    JE INSTALL 
- 0827  3C 55			    CMP AL,'U' 
- 0829  75 03			    JNE NOT_U 
- 082B  E9 091C R		    JMP UNINSTALL 
- 082E				NOT_U: 
- 082E  3C 53			    CMP AL,'S' 
- 0830  75 03			    JNE NOT_S 
- 0832  E9 0995 R		    JMP STATUS 
- 0835				NOT_S: 
- 0835  3C 50			    CMP AL,'P' 
- 0837  75 07			    JNE NOT_P 
- 0839  C6 06 0008 R 01		    MOV POP_AT_ONCE,1 
- 083E  EB 20			    JMP SHORT INSTALL 
- 0840				NOT_P: 
- 0840  3C 3F			    CMP AL,'?' 
- 0842  75 11			    JNE BAD_OPTION 
- 0844  BA 007E R		    MOV DX,OFFSET MSG_BANNER 
- 0847  E8 0C22 R		    CALL PRINT 
- 084A  BA 0332 R		    MOV DX,OFFSET MSG_HELP 
- 084D  E8 0C22 R		    CALL PRINT 
- 0850  B0 00			    MOV AL,0 
- 0852  E9 0B59 R		    JMP EXIT_CODE 
- 0855				BAD_OPTION: 
- 0855  BA 0437 R		    MOV DX,OFFSET MSG_BADOPT 
- 0858  E8 0C22 R		    CALL PRINT 
- 085B  B0 02			    MOV AL,2 
- 085D  E9 0B59 R		    JMP EXIT_CODE 
-				 
-				; ---------------------------------------------
-				--------------------- 
- 0860				INSTALL: 
- 0860  E8 0BB8 R		    CALL FIND_RESIDENT 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-12
-
-
- 0863  83 3E 0002 R 00		    CMP RES_SEG,0 
- 0868  74 0B			    JE INS_GO 
- 086A  BA 0462 R		    MOV DX,OFFSET MSG_ALREADY 
- 086D  E8 0C22 R		    CALL PRINT 
- 0870  B0 01			    MOV AL,1 
- 0872  E9 0B59 R		    JMP EXIT_CODE 
- 0875				INS_GO: 
- 0875  B8 1130			    MOV AX,1130H                    ; ES:BP = 8
-				x16 character font 
- 0878  B7 06			    MOV BH,06H 
- 087A  CD 10			    INT 10H 
- 087C  8C C1			    MOV CX,ES 
- 087E  B8 ---- R		    MOV AX,RESSEG 
- 0881  8E C0			    MOV ES,AX 
- 0883  26: 89 2E 0000 E		    MOV WORD PTR ES:FONT16,BP 
- 0888  26: 89 0E 0002 E		    MOV WORD PTR ES:FONT16+2,CX 
- 088D  B4 07			    MOV AH,7 
- 088F  9A 0000 ---- E		    CALL RES_API                    ; rules tab
-				les and the opening position 
- 0894  80 3E 0008 R 00		    CMP POP_AT_ONCE,0 
- 0899  74 0B			    JE INS_HOOK 
- 089B  B8 ---- R		    MOV AX,RESSEG                   ; the timer
-				 opens the menu a moment 
- 089E  8E C0			    MOV ES,AX                       ; after we 
-				are back at the prompt 
- 08A0  26: C6 06 0000 E 09	    MOV BYTE PTR ES:POP_TICKS,POP_DELAY 
- 08A6				INS_HOOK: 
- 08A6  B8 3509			    MOV AX,3509H 
- 08A9  CD 21			    INT 21H 
- 08AB  8C C1			    MOV CX,ES 
- 08AD  B8 ---- R		    MOV AX,RESSEG 
- 08B0  8E C0			    MOV ES,AX 
- 08B2  26: 89 1E 0000 E		    MOV WORD PTR ES:OLD_INT9,BX 
- 08B7  26: 89 0E 0002 E		    MOV WORD PTR ES:OLD_INT9+2,CX 
- 08BC  B8 351C			    MOV AX,351CH 
- 08BF  CD 21			    INT 21H 
- 08C1  8C C1			    MOV CX,ES 
- 08C3  B8 ---- R		    MOV AX,RESSEG 
- 08C6  8E C0			    MOV ES,AX 
- 08C8  26: 89 1E 0000 E		    MOV WORD PTR ES:OLD_INT1C,BX 
- 08CD  26: 89 0E 0002 E		    MOV WORD PTR ES:OLD_INT1C+2,CX 
- 08D2  1E			    PUSH DS 
- 08D3  B8 ---- R		    MOV AX,RESSEG 
- 08D6  8E D8			    MOV DS,AX 
- 08D8  BA 0000 E		    MOV DX,OFFSET NEW_INT9 
- 08DB  B8 2509			    MOV AX,2509H 
- 08DE  CD 21			    INT 21H 
- 08E0  BA 0000 E		    MOV DX,OFFSET NEW_INT1C 
- 08E3  B8 251C			    MOV AX,251CH 
- 08E6  CD 21			    INT 21H 
- 08E8  1F			    POP DS 
- 08E9  BA 007E R		    MOV DX,OFFSET MSG_BANNER 
- 08EC  E8 0C22 R		    CALL PRINT 
- 08EF  BA 00C3 R		    MOV DX,OFFSET MSG_INSTALL 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+ 0922				START: 
+ 0922  B8 ---- R		    MOV AX,CODESEG 
+ 0925  8E D8			    MOV DS,AX 
+ 0927  8C 06 0000 R		    MOV PSP_SEG,ES 
+ 092B  FC			    CLD 
+ 092C  E8 0CD3 R		    CALL READ_OPTION 
+ 092F  3C 00			    CMP AL,0 
+ 0931  74 44			    JE INSTALL 
+ 0933  3C 55			    CMP AL,'U' 
+ 0935  75 03			    JNE NOT_U 
+ 0937  E9 0A36 R		    JMP UNINSTALL 
+ 093A				NOT_U: 
+ 093A  3C 53			    CMP AL,'S' 
+ 093C  75 03			    JNE NOT_S 
+ 093E  E9 0AB7 R		    JMP STATUS 
+ 0941				NOT_S: 
+ 0941  3C 50			    CMP AL,'P' 
+ 0943  75 07			    JNE NOT_P 
+ 0945  C6 06 0008 R 01		    MOV POP_AT_ONCE,1 
+ 094A  EB 2B			    JMP SHORT INSTALL 
+ 094C				NOT_P: 
+ 094C  3C 41			    CMP AL,'A' 
+ 094E  74 04			    JE DO_WRITER 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-13
 
 
- 08F2  E8 0C22 R		    CALL PRINT 
- 08F5  8E 06 0000 R		    MOV ES,PSP_SEG                  ; the envir
-				onment is not needed any more 
- 08F9  26: A1 002C		    MOV AX,ES:[2CH] 
- 08FD  0B C0			    OR AX,AX 
- 08FF  74 0F			    JZ INS_NO_ENV 
- 0901  06			    PUSH ES 
- 0902  8E C0			    MOV ES,AX 
- 0904  B4 49			    MOV AH,49H 
- 0906  CD 21			    INT 21H 
- 0908  07			    POP ES 
- 0909  26: C7 06 002C 0000	    MOV WORD PTR ES:[2CH],0 
- 0910				INS_NO_ENV: 
- 0910  BA ---- R		    MOV DX,RESEND                   ; keep PSP 
-				.. end of the resident part 
- 0913  2B 16 0000 R		    SUB DX,PSP_SEG 
- 0917  B8 3100			    MOV AX,3100H 
- 091A  CD 21			    INT 21H 
+ 0950  3C 57			    CMP AL,'W' 
+ 0952  75 03			    JNE CHECK_HELP 
+ 0954				DO_WRITER: 
+ 0954  E9 19F5 R		    JMP BOOK_WRITER 
+ 0957				CHECK_HELP: 
+ 0957  3C 3F			    CMP AL,'?' 
+ 0959  75 11			    JNE BAD_OPTION 
+ 095B  BA 0080 R		    MOV DX,OFFSET MSG_BANNER 
+ 095E  E8 0DA0 R		    CALL PRINT 
+ 0961  BA 0340 R		    MOV DX,OFFSET MSG_HELP 
+ 0964  E8 0DA0 R		    CALL PRINT 
+ 0967  B0 00			    MOV AL,0 
+ 0969  E9 0CCF R		    JMP EXIT_CODE 
+ 096C				BAD_OPTION: 
+ 096C  BA 047E R		    MOV DX,OFFSET MSG_BADOPT 
+ 096F  E8 0DA0 R		    CALL PRINT 
+ 0972  B0 02			    MOV AL,2 
+ 0974  E9 0CCF R		    JMP EXIT_CODE 
 				 
 				; ---------------------------------------------
 				--------------------- 
- 091C				UNINSTALL: 
- 091C  E8 0BB8 R		    CALL FIND_RESIDENT 
- 091F  83 3E 0002 R 00		    CMP RES_SEG,0 
- 0924  75 0B			    JNE UN_FOUND 
- 0926  BA 04AF R		    MOV DX,OFFSET MSG_NOTINST 
- 0929  E8 0C22 R		    CALL PRINT 
- 092C  B0 01			    MOV AL,1 
- 092E  E9 0B59 R		    JMP EXIT_CODE 
- 0931				UN_FOUND: 
- 0931  B8 351C			    MOV AX,351CH 
- 0934  CD 21			    INT 21H 
- 0936  8C C0			    MOV AX,ES 
- 0938  3B 06 0002 R		    CMP AX,RES_SEG 
- 093C  75 06			    JNE UN_BLOCKED 
- 093E  81 FB 0000 E		    CMP BX,OFFSET NEW_INT1C 
- 0942  74 0B			    JE UN_GO 
- 0944				UN_BLOCKED: 
- 0944  BA 04F7 R		    MOV DX,OFFSET MSG_BLOCKED 
- 0947  E8 0C22 R		    CALL PRINT 
- 094A  B0 02			    MOV AL,2 
- 094C  E9 0B59 R		    JMP EXIT_CODE 
- 094F				UN_GO: 
- 094F  B4 00			    MOV AH,0 
- 0951  FF 1E 0004 R		    CALL DWORD PTR API_PTR          ; hide the 
-				board, silence the speaker 
- 0955  FA			    CLI 
- 0956  8E 06 0002 R		    MOV ES,RES_SEG 
- 095A  1E			    PUSH DS 
- 095B  26: C5 16 0000 E		    LDS DX,DWORD PTR ES:OLD_INT9 
- 0960  B8 2509			    MOV AX,2509H 
- 0963  CD 21			    INT 21H 
- 0965  26: C5 16 0000 E		    LDS DX,DWORD PTR ES:OLD_INT1C 
- 096A  B8 251C			    MOV AX,251CH 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+ 0977				INSTALL: 
+ 0977  E8 0D36 R		    CALL FIND_RESIDENT 
+ 097A  83 3E 0002 R 00		    CMP RES_SEG,0 
+ 097F  74 0B			    JE INS_GO 
+ 0981  BA 04A9 R		    MOV DX,OFFSET MSG_ALREADY 
+ 0984  E8 0DA0 R		    CALL PRINT 
+ 0987  B0 01			    MOV AL,1 
+ 0989  E9 0CCF R		    JMP EXIT_CODE 
+ 098C				INS_GO: 
+ 098C  E8 186E R		    CALL BOOK_READ 
+ 098F  B8 1130			    MOV AX,1130H                    ; ES:BP = 8
+				x16 character font 
+ 0992  B7 06			    MOV BH,06H 
+ 0994  CD 10			    INT 10H 
+ 0996  8C C1			    MOV CX,ES 
+ 0998  B8 ---- R		    MOV AX,RESSEG 
+ 099B  8E C0			    MOV ES,AX 
+ 099D  26: 89 2E 0000 E		    MOV WORD PTR ES:FONT16,BP 
+ 09A2  26: 89 0E 0002 E		    MOV WORD PTR ES:FONT16+2,CX 
+ 09A7  B4 07			    MOV AH,7 
+ 09A9  9A 0000 ---- E		    CALL RES_API                    ; rules tab
+				les and the opening position 
+ 09AE  80 3E 0008 R 00		    CMP POP_AT_ONCE,0 
+ 09B3  74 0B			    JE INS_HOOK 
+ 09B5  B8 ---- R		    MOV AX,RESSEG                   ; the timer
+				 opens the menu a moment 
+ 09B8  8E C0			    MOV ES,AX                       ; after we 
+				are back at the prompt 
+ 09BA  26: C6 06 0000 E 09	    MOV BYTE PTR ES:POP_TICKS,POP_DELAY 
+ 09C0				INS_HOOK: 
+ 09C0  B8 3509			    MOV AX,3509H 
+ 09C3  CD 21			    INT 21H 
+ 09C5  8C C1			    MOV CX,ES 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-14
 
 
- 096D  CD 21			    INT 21H 
- 096F  1F			    POP DS 
- 0970  FB			    STI 
- 0971  A1 0002 R		    MOV AX,RES_SEG 
- 0974  2D 0010			    SUB AX,10H                      ; its PSP s
-				its just below RESSEG 
- 0977  8E C0			    MOV ES,AX 
- 0979  B4 49			    MOV AH,49H 
- 097B  CD 21			    INT 21H 
- 097D  72 0B			    JC UN_NOFREE 
- 097F  BA 0543 R		    MOV DX,OFFSET MSG_REMOVED 
- 0982  E8 0C22 R		    CALL PRINT 
- 0985  B0 00			    MOV AL,0 
- 0987  E9 0B59 R		    JMP EXIT_CODE 
- 098A				UN_NOFREE: 
- 098A  BA 0584 R		    MOV DX,OFFSET MSG_NOFREE 
- 098D  E8 0C22 R		    CALL PRINT 
- 0990  B0 02			    MOV AL,2 
- 0992  E9 0B59 R		    JMP EXIT_CODE 
+ 09C7  B8 ---- R		    MOV AX,RESSEG 
+ 09CA  8E C0			    MOV ES,AX 
+ 09CC  26: 89 1E 0000 E		    MOV WORD PTR ES:OLD_INT9,BX 
+ 09D1  26: 89 0E 0002 E		    MOV WORD PTR ES:OLD_INT9+2,CX 
+ 09D6  B8 351C			    MOV AX,351CH 
+ 09D9  CD 21			    INT 21H 
+ 09DB  8C C1			    MOV CX,ES 
+ 09DD  B8 ---- R		    MOV AX,RESSEG 
+ 09E0  8E C0			    MOV ES,AX 
+ 09E2  26: 89 1E 0000 E		    MOV WORD PTR ES:OLD_INT1C,BX 
+ 09E7  26: 89 0E 0002 E		    MOV WORD PTR ES:OLD_INT1C+2,CX 
+ 09EC  1E			    PUSH DS 
+ 09ED  B8 ---- R		    MOV AX,RESSEG 
+ 09F0  8E D8			    MOV DS,AX 
+ 09F2  BA 0000 E		    MOV DX,OFFSET NEW_INT9 
+ 09F5  B8 2509			    MOV AX,2509H 
+ 09F8  CD 21			    INT 21H 
+ 09FA  BA 0000 E		    MOV DX,OFFSET NEW_INT1C 
+ 09FD  B8 251C			    MOV AX,251CH 
+ 0A00  CD 21			    INT 21H 
+ 0A02  1F			    POP DS 
+ 0A03  BA 0080 R		    MOV DX,OFFSET MSG_BANNER 
+ 0A06  E8 0DA0 R		    CALL PRINT 
+ 0A09  BA 00C5 R		    MOV DX,OFFSET MSG_INSTALL 
+ 0A0C  E8 0DA0 R		    CALL PRINT 
+ 0A0F  8E 06 0000 R		    MOV ES,PSP_SEG                  ; the envir
+				onment is not needed any more 
+ 0A13  26: A1 002C		    MOV AX,ES:[2CH] 
+ 0A17  0B C0			    OR AX,AX 
+ 0A19  74 0F			    JZ INS_NO_ENV 
+ 0A1B  06			    PUSH ES 
+ 0A1C  8E C0			    MOV ES,AX 
+ 0A1E  B4 49			    MOV AH,49H 
+ 0A20  CD 21			    INT 21H 
+ 0A22  07			    POP ES 
+ 0A23  26: C7 06 002C 0000	    MOV WORD PTR ES:[2CH],0 
+ 0A2A				INS_NO_ENV: 
+ 0A2A  BA ---- R		    MOV DX,RESEND                   ; keep PSP 
+				.. end of the resident part 
+ 0A2D  2B 16 0000 R		    SUB DX,PSP_SEG 
+ 0A31  B8 3100			    MOV AX,3100H 
+ 0A34  CD 21			    INT 21H 
 				 
 				; ---------------------------------------------
 				--------------------- 
- 0995				STATUS: 
- 0995  E8 0BB8 R		    CALL FIND_RESIDENT 
- 0998  83 3E 0002 R 00		    CMP RES_SEG,0 
- 099D  75 0B			    JNE ST_FOUND 
- 099F  BA 04AF R		    MOV DX,OFFSET MSG_NOTINST 
- 09A2  E8 0C22 R		    CALL PRINT 
- 09A5  B0 01			    MOV AL,1 
- 09A7  E9 0B59 R		    JMP EXIT_CODE 
- 09AA				ST_FOUND: 
- 09AA  8E 06 0002 R		    MOV ES,RES_SEG 
- 09AE  FA			    CLI                             ; one consi
-				stent snapshot 
- 09AF  26: A0 0000 E		    MOV AL,ES:VISIBLE 
- 09B3  A2 0009 R		    MOV ST_VISIBLE,AL 
- 09B6  26: A0 0000 E		    MOV AL,ES:SCREEN 
- 09BA  A2 000A R		    MOV ST_SCREEN,AL 
- 09BD  26: A0 0000 E		    MOV AL,ES:GAME_ON 
- 09C1  A2 000B R		    MOV ST_GAME_ON,AL 
- 09C4  26: A0 0000 E		    MOV AL,ES:GAME_MODE 
- 09C8  A2 000C R		    MOV ST_MODE,AL 
- 09CB  26: A0 0000 E		    MOV AL,ES:SANDBOX 
- 09CF  A2 000D R		    MOV ST_SANDBOX,AL 
- 09D2  26: A1 0000 E		    MOV AX,ES:PLY 
- 09D6  26: 2B 06 0000 E		    SUB AX,ES:SB_START 
- 09DB  A3 000E R		    MOV ST_TRIED,AX 
- 09DE  26: A0 0000 E		    MOV AL,ES:SIDE 
- 09E2  A2 0010 R		    MOV ST_SIDE,AL 
- 09E5  26: A0 0000 E		    MOV AL,ES:GAME_STATE 
- 09E9  A2 0011 R		    MOV ST_STATE,AL 
- 09EC  26: A0 0000 E		    MOV AL,ES:LAST_FROM 
- 09F0  A2 0012 R		    MOV ST_FROM,AL 
- 09F3  26: A0 0000 E		    MOV AL,ES:LAST_TO 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+ 0A36				UNINSTALL: 
+ 0A36  E8 0D36 R		    CALL FIND_RESIDENT 
+ 0A39  83 3E 0002 R 00		    CMP RES_SEG,0 
+ 0A3E  75 0B			    JNE UN_FOUND 
+ 0A40  BA 04F6 R		    MOV DX,OFFSET MSG_NOTINST 
+ 0A43  E8 0DA0 R		    CALL PRINT 
+ 0A46  B0 01			    MOV AL,1 
+ 0A48  E9 0CCF R		    JMP EXIT_CODE 
+ 0A4B				UN_FOUND: 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-15
 
 
- 09F7  A2 0013 R		    MOV ST_TO,AL 
- 09FA  26: A1 0000 E		    MOV AX,ES:PLY 
- 09FE  A3 0014 R		    MOV ST_PLY,AX 
- 0A01  26: A1 0000 E		    MOV AX,ES:CLOCK 
- 0A05  A3 0016 R		    MOV ST_CLOCK,AX 
- 0A08  26: A1 0002 E		    MOV AX,ES:CLOCK+2 
- 0A0C  A3 0018 R		    MOV ST_CLOCK+2,AX 
- 0A0F  1E			    PUSH DS 
- 0A10  07			    POP ES 
- 0A11  BF 001A R		    MOV DI,OFFSET FEN_OUT 
- 0A14  B4 02			    MOV AH,2 
- 0A16  FF 1E 0004 R		    CALL DWORD PTR API_PTR 
- 0A1A  FB			    STI 
- 0A1B  BA 05BE R		    MOV DX,OFFSET MSG_AT 
- 0A1E  E8 0C22 R		    CALL PRINT 
- 0A21  A1 0002 R		    MOV AX,RES_SEG 
- 0A24  E8 0C54 R		    CALL PRINT_HEX4 
- 0A27  BA 0813 R		    MOV DX,OFFSET MSG_CRLF 
- 0A2A  E8 0C22 R		    CALL PRINT 
- 0A2D  BA 05DE R		    MOV DX,OFFSET MSG_BOARD 
- 0A30  E8 0C22 R		    CALL PRINT 
- 0A33  BA 05F4 R		    MOV DX,OFFSET MSG_HIDDEN 
- 0A36  80 3E 0009 R 00		    CMP ST_VISIBLE,0 
- 0A3B  74 12			    JE ST_P1 
- 0A3D  BA 05EC R		    MOV DX,OFFSET MSG_SHOWN         ; shown, an
-				d which screen 
- 0A40  E8 0C22 R		    CALL PRINT 
- 0A43  8A 1E 000A R		    MOV BL,ST_SCREEN 
- 0A47  32 FF			    XOR BH,BH 
- 0A49  D1 E3			    SHL BX,1 
- 0A4B  8B 97 05FD R		    MOV DX,SCREEN_NAME[BX] 
- 0A4F				ST_P1: 
- 0A4F  E8 0C22 R		    CALL PRINT 
- 0A52  BA 0630 R		    MOV DX,OFFSET MSG_MODE 
- 0A55  E8 0C22 R		    CALL PRINT 
- 0A58  BA 063E R		    MOV DX,OFFSET MSG_NOGAME 
- 0A5B  80 3E 000B R 00		    CMP ST_GAME_ON,0 
- 0A60  74 0C			    JE ST_P1M 
- 0A62  8A 1E 000C R		    MOV BL,ST_MODE 
- 0A66  32 FF			    XOR BH,BH 
- 0A68  D1 E3			    SHL BX,1 
- 0A6A  8B 97 066D R		    MOV DX,MODE_NAME[BX] 
- 0A6E				ST_P1M: 
- 0A6E  E8 0C22 R		    CALL PRINT 
- 0A71  BA 06D7 R		    MOV DX,OFFSET MSG_SANDBOX 
- 0A74  E8 0C22 R		    CALL PRINT 
- 0A77  BA 06E5 R		    MOV DX,OFFSET MSG_SB_NO 
- 0A7A  80 3E 000D R 00		    CMP ST_SANDBOX,0 
- 0A7F  74 0F			    JE ST_P1S 
- 0A81  BA 06EA R		    MOV DX,OFFSET MSG_SB_YES 
- 0A84  E8 0C22 R		    CALL PRINT 
- 0A87  A1 000E R		    MOV AX,ST_TRIED 
- 0A8A  E8 0C34 R		    CALL PRINT_DEC 
- 0A8D  BA 0813 R		    MOV DX,OFFSET MSG_CRLF 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+ 0A4B  B8 351C			    MOV AX,351CH 
+ 0A4E  CD 21			    INT 21H 
+ 0A50  8C C0			    MOV AX,ES 
+ 0A52  3B 06 0002 R		    CMP AX,RES_SEG 
+ 0A56  75 06			    JNE UN_BLOCKED 
+ 0A58  81 FB 0000 E		    CMP BX,OFFSET NEW_INT1C 
+ 0A5C  74 0B			    JE UN_GO 
+ 0A5E				UN_BLOCKED: 
+ 0A5E  BA 053E R		    MOV DX,OFFSET MSG_BLOCKED 
+ 0A61  E8 0DA0 R		    CALL PRINT 
+ 0A64  B0 02			    MOV AL,2 
+ 0A66  E9 0CCF R		    JMP EXIT_CODE 
+ 0A69				UN_GO: 
+ 0A69  E8 1960 R		    CALL BOOK_FLUSH 
+ 0A6C  73 03			    JNC UN_SAVED 
+ 0A6E  E9 1A4C R		    JMP BOOK_ERROR 
+ 0A71				UN_SAVED: 
+ 0A71  B4 00			    MOV AH,0 
+ 0A73  FF 1E 0004 R		    CALL DWORD PTR API_PTR          ; hide the 
+				board, silence the speaker 
+ 0A77  FA			    CLI 
+ 0A78  8E 06 0002 R		    MOV ES,RES_SEG 
+ 0A7C  1E			    PUSH DS 
+ 0A7D  26: C5 16 0000 E		    LDS DX,DWORD PTR ES:OLD_INT9 
+ 0A82  B8 2509			    MOV AX,2509H 
+ 0A85  CD 21			    INT 21H 
+ 0A87  26: C5 16 0000 E		    LDS DX,DWORD PTR ES:OLD_INT1C 
+ 0A8C  B8 251C			    MOV AX,251CH 
+ 0A8F  CD 21			    INT 21H 
+ 0A91  1F			    POP DS 
+ 0A92  FB			    STI 
+ 0A93  A1 0002 R		    MOV AX,RES_SEG 
+ 0A96  2D 0010			    SUB AX,10H                      ; its PSP s
+				its just below RESSEG 
+ 0A99  8E C0			    MOV ES,AX 
+ 0A9B  B4 49			    MOV AH,49H 
+ 0A9D  CD 21			    INT 21H 
+ 0A9F  72 0B			    JC UN_NOFREE 
+ 0AA1  BA 058A R		    MOV DX,OFFSET MSG_REMOVED 
+ 0AA4  E8 0DA0 R		    CALL PRINT 
+ 0AA7  B0 00			    MOV AL,0 
+ 0AA9  E9 0CCF R		    JMP EXIT_CODE 
+ 0AAC				UN_NOFREE: 
+ 0AAC  BA 05CB R		    MOV DX,OFFSET MSG_NOFREE 
+ 0AAF  E8 0DA0 R		    CALL PRINT 
+ 0AB2  B0 02			    MOV AL,2 
+ 0AB4  E9 0CCF R		    JMP EXIT_CODE 
+				 
+				; ---------------------------------------------
+				--------------------- 
+ 0AB7				STATUS: 
+ 0AB7  E8 0D36 R		    CALL FIND_RESIDENT 
+ 0ABA  83 3E 0002 R 00		    CMP RES_SEG,0 
+ 0ABF  75 0B			    JNE ST_FOUND 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-16
 
 
- 0A90				ST_P1S: 
- 0A90  E8 0C22 R		    CALL PRINT 
- 0A93  BA 06FD R		    MOV DX,OFFSET MSG_TOMOVE 
- 0A96  E8 0C22 R		    CALL PRINT 
- 0A99  BA 070B R		    MOV DX,OFFSET MSG_RED 
- 0A9C  80 3E 0010 R 00		    CMP ST_SIDE,0 
- 0AA1  74 03			    JE ST_P2 
- 0AA3  BA 0711 R		    MOV DX,OFFSET MSG_BLACK 
- 0AA6				ST_P2: 
- 0AA6  E8 0C22 R		    CALL PRINT 
- 0AA9  BA 0719 R		    MOV DX,OFFSET MSG_MOVES 
- 0AAC  E8 0C22 R		    CALL PRINT 
- 0AAF  A1 0014 R		    MOV AX,ST_PLY 
- 0AB2  E8 0C34 R		    CALL PRINT_DEC 
- 0AB5  BA 0813 R		    MOV DX,OFFSET MSG_CRLF 
- 0AB8  E8 0C22 R		    CALL PRINT 
- 0ABB  BA 0727 R		    MOV DX,OFFSET MSG_STATE 
- 0ABE  E8 0C22 R		    CALL PRINT 
- 0AC1  A0 0011 R		    MOV AL,ST_STATE 
- 0AC4  BA 0735 R		    MOV DX,OFFSET MSG_S_PLAY 
- 0AC7  3C 01			    CMP AL,ST_CHECK 
- 0AC9  75 03			    JNE ST_P3 
- 0ACB  BA 073F R		    MOV DX,OFFSET MSG_S_CHECK 
- 0ACE				ST_P3: 
- 0ACE  3C 02			    CMP AL,ST_MATE 
- 0AD0  75 03			    JNE ST_P4 
- 0AD2  BA 0747 R		    MOV DX,OFFSET MSG_S_MATE 
- 0AD5				ST_P4: 
- 0AD5  3C 03			    CMP AL,ST_STALE 
- 0AD7  75 03			    JNE ST_P5 
- 0AD9  BA 0753 R		    MOV DX,OFFSET MSG_S_STALE 
- 0ADC				ST_P5: 
- 0ADC  E8 0C22 R		    CALL PRINT 
- 0ADF  BA 076F R		    MOV DX,OFFSET MSG_LAST 
- 0AE2  E8 0C22 R		    CALL PRINT 
- 0AE5  80 3E 0012 R 00		    CMP ST_FROM,NO_SQ 
- 0AEA  75 08			    JNE ST_P6 
- 0AEC  BA 077D R		    MOV DX,OFFSET MSG_NONE 
- 0AEF  E8 0C22 R		    CALL PRINT 
- 0AF2  EB 12			    JMP SHORT ST_P7 
- 0AF4				ST_P6: 
- 0AF4  A0 0012 R		    MOV AL,ST_FROM 
- 0AF7  E8 0C77 R		    CALL PRINT_SQUARE 
- 0AFA  A0 0013 R		    MOV AL,ST_TO 
- 0AFD  E8 0C77 R		    CALL PRINT_SQUARE 
- 0B00  BA 0813 R		    MOV DX,OFFSET MSG_CRLF 
- 0B03  E8 0C22 R		    CALL PRINT 
- 0B06				ST_P7: 
- 0B06  BA 0784 R		    MOV DX,OFFSET MSG_CLOCKS 
- 0B09  E8 0C22 R		    CALL PRINT 
- 0B0C  A1 0016 R		    MOV AX,ST_CLOCK 
- 0B0F  E8 0C92 R		    CALL PRINT_CLOCK 
- 0B12  BA 0796 R		    MOV DX,OFFSET MSG_CLOCKB 
- 0B15  E8 0C22 R		    CALL PRINT 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+ 0AC1  BA 04F6 R		    MOV DX,OFFSET MSG_NOTINST 
+ 0AC4  E8 0DA0 R		    CALL PRINT 
+ 0AC7  B0 01			    MOV AL,1 
+ 0AC9  E9 0CCF R		    JMP EXIT_CODE 
+ 0ACC				ST_FOUND: 
+ 0ACC  8E 06 0002 R		    MOV ES,RES_SEG 
+ 0AD0  FA			    CLI                             ; one consi
+				stent snapshot 
+ 0AD1  26: A0 0000 E		    MOV AL,ES:VISIBLE 
+ 0AD5  A2 0009 R		    MOV ST_VISIBLE,AL 
+ 0AD8  26: A0 0000 E		    MOV AL,ES:SCREEN 
+ 0ADC  A2 000A R		    MOV ST_SCREEN,AL 
+ 0ADF  26: A0 0000 E		    MOV AL,ES:GAME_ON 
+ 0AE3  A2 000B R		    MOV ST_GAME_ON,AL 
+ 0AE6  26: A0 0000 E		    MOV AL,ES:GAME_MODE 
+ 0AEA  A2 000C R		    MOV ST_MODE,AL 
+ 0AED  26: A0 0000 E		    MOV AL,ES:SANDBOX 
+ 0AF1  A2 000D R		    MOV ST_SANDBOX,AL 
+ 0AF4  26: A0 0000 E		    MOV AL,ES:AI_LEVEL 
+ 0AF8  A2 000E R		    MOV ST_LEVEL,AL 
+ 0AFB  26: A0 0000 E		    MOV AL,ES:AI_SIDE 
+ 0AFF  A2 000F R		    MOV ST_AISIDE,AL 
+ 0B02  26: A1 0000 E		    MOV AX,ES:PLY 
+ 0B06  26: 2B 06 0000 E		    SUB AX,ES:SB_START 
+ 0B0B  A3 0010 R		    MOV ST_TRIED,AX 
+ 0B0E  26: A0 0000 E		    MOV AL,ES:SIDE 
+ 0B12  A2 0012 R		    MOV ST_SIDE,AL 
+ 0B15  26: A0 0000 E		    MOV AL,ES:GAME_STATE 
+ 0B19  A2 0013 R		    MOV ST_STATE,AL 
+ 0B1C  26: A0 0000 E		    MOV AL,ES:LAST_FROM 
+ 0B20  A2 0014 R		    MOV ST_FROM,AL 
+ 0B23  26: A0 0000 E		    MOV AL,ES:LAST_TO 
+ 0B27  A2 0015 R		    MOV ST_TO,AL 
+ 0B2A  26: A1 0000 E		    MOV AX,ES:PLY 
+ 0B2E  A3 0016 R		    MOV ST_PLY,AX 
+ 0B31  26: A1 0000 E		    MOV AX,ES:CLOCK 
+ 0B35  A3 0018 R		    MOV ST_CLOCK,AX 
+ 0B38  26: A1 0002 E		    MOV AX,ES:CLOCK+2 
+ 0B3C  A3 001A R		    MOV ST_CLOCK+2,AX 
+ 0B3F  1E			    PUSH DS 
+ 0B40  07			    POP ES 
+ 0B41  BF 001C R		    MOV DI,OFFSET FEN_OUT 
+ 0B44  B4 02			    MOV AH,2 
+ 0B46  FF 1E 0004 R		    CALL DWORD PTR API_PTR 
+ 0B4A  FB			    STI 
+ 0B4B  BA 0605 R		    MOV DX,OFFSET MSG_AT 
+ 0B4E  E8 0DA0 R		    CALL PRINT 
+ 0B51  A1 0002 R		    MOV AX,RES_SEG 
+ 0B54  E8 0DD2 R		    CALL PRINT_HEX4 
+ 0B57  BA 091F R		    MOV DX,OFFSET MSG_CRLF 
+ 0B5A  E8 0DA0 R		    CALL PRINT 
+ 0B5D  BA 0625 R		    MOV DX,OFFSET MSG_BOARD 
+ 0B60  E8 0DA0 R		    CALL PRINT 
+ 0B63  BA 063B R		    MOV DX,OFFSET MSG_HIDDEN 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-17
 
 
- 0B18  A1 0018 R		    MOV AX,ST_CLOCK+2 
- 0B1B  E8 0C92 R		    CALL PRINT_CLOCK 
- 0B1E  BA 0813 R		    MOV DX,OFFSET MSG_CRLF 
- 0B21  E8 0C22 R		    CALL PRINT 
- 0B24  BA 079F R		    MOV DX,OFFSET MSG_MOUSE 
- 0B27  E8 0C22 R		    CALL PRINT 
- 0B2A  BA 07AD R		    MOV DX,OFFSET MSG_M_YES 
- 0B2D  E8 0BF7 R		    CALL HAS_MOUSE 
- 0B30  73 03			    JNC ST_P8 
- 0B32  BA 07E2 R		    MOV DX,OFFSET MSG_M_NO 
- 0B35				ST_P8: 
- 0B35  E8 0C22 R		    CALL PRINT 
- 0B38  BA 0805 R		    MOV DX,OFFSET MSG_FEN 
- 0B3B  E8 0C22 R		    CALL PRINT 
- 0B3E  BE 001A R		    MOV SI,OFFSET FEN_OUT 
- 0B41				ST_FEN: 
- 0B41  AC			    LODSB 
- 0B42  0A C0			    OR AL,AL 
- 0B44  74 08			    JZ ST_FEN_END 
- 0B46  8A D0			    MOV DL,AL 
- 0B48  B4 02			    MOV AH,02H 
- 0B4A  CD 21			    INT 21H 
- 0B4C  EB F3			    JMP ST_FEN 
- 0B4E				ST_FEN_END: 
- 0B4E  BA 0813 R		    MOV DX,OFFSET MSG_CRLF 
- 0B51  E8 0C22 R		    CALL PRINT 
- 0B54  B0 00			    MOV AL,0 
- 0B56  EB 01 90			    JMP EXIT_CODE 
+ 0B66  80 3E 0009 R 00		    CMP ST_VISIBLE,0 
+ 0B6B  74 12			    JE ST_P1 
+ 0B6D  BA 0633 R		    MOV DX,OFFSET MSG_SHOWN         ; shown, an
+				d which screen 
+ 0B70  E8 0DA0 R		    CALL PRINT 
+ 0B73  8A 1E 000A R		    MOV BL,ST_SCREEN 
+ 0B77  32 FF			    XOR BH,BH 
+ 0B79  D1 E3			    SHL BX,1 
+ 0B7B  8B 97 0644 R		    MOV DX,SCREEN_NAME[BX] 
+ 0B7F				ST_P1: 
+ 0B7F  E8 0DA0 R		    CALL PRINT 
+ 0B82  BA 06A9 R		    MOV DX,OFFSET MSG_MODE 
+ 0B85  E8 0DA0 R		    CALL PRINT 
+ 0B88  BA 06B7 R		    MOV DX,OFFSET MSG_NOGAME 
+ 0B8B  80 3E 000B R 00		    CMP ST_GAME_ON,0 
+ 0B90  74 0C			    JE ST_P1M 
+ 0B92  8A 1E 000C R		    MOV BL,ST_MODE 
+ 0B96  32 FF			    XOR BH,BH 
+ 0B98  D1 E3			    SHL BX,1 
+ 0B9A  8B 97 06E6 R		    MOV DX,MODE_NAME[BX] 
+ 0B9E				ST_P1M: 
+ 0B9E  E8 0DA0 R		    CALL PRINT 
+ 0BA1  80 3E 000B R 00		    CMP ST_GAME_ON,0 
+ 0BA6  74 31			    JE ST_P1A 
+ 0BA8  80 3E 000C R 01		    CMP ST_MODE,MODE_AI 
+ 0BAD  75 2A			    JNE ST_P1A 
+ 0BAF  BA 0721 R		    MOV DX,OFFSET MSG_LV_BEG        ; against t
+				he computer: level and side 
+ 0BB2  80 3E 000E R 00		    CMP ST_LEVEL,0 
+ 0BB7  74 0D			    JE ST_P1L 
+ 0BB9  BA 072C R		    MOV DX,OFFSET MSG_LV_INT 
+ 0BBC  80 3E 000E R 01		    CMP ST_LEVEL,1 
+ 0BC1  74 03			    JE ST_P1L 
+ 0BC3  BA 073B R		    MOV DX,OFFSET MSG_LV_ADV 
+ 0BC6				ST_P1L: 
+ 0BC6  E8 0DA0 R		    CALL PRINT 
+ 0BC9  BA 0746 R		    MOV DX,OFFSET MSG_AI_RED 
+ 0BCC  80 3E 000F R 00		    CMP ST_AISIDE,0 
+ 0BD1  74 03			    JE ST_P1C 
+ 0BD3  BA 075D R		    MOV DX,OFFSET MSG_AI_BLACK 
+ 0BD6				ST_P1C: 
+ 0BD6  E8 0DA0 R		    CALL PRINT 
+ 0BD9				ST_P1A: 
+ 0BD9  BA 07A3 R		    MOV DX,OFFSET MSG_SANDBOX 
+ 0BDC  E8 0DA0 R		    CALL PRINT 
+ 0BDF  BA 07B1 R		    MOV DX,OFFSET MSG_SB_NO 
+ 0BE2  80 3E 000D R 00		    CMP ST_SANDBOX,0 
+ 0BE7  74 0F			    JE ST_P1S 
+ 0BE9  BA 07B6 R		    MOV DX,OFFSET MSG_SB_YES 
+ 0BEC  E8 0DA0 R		    CALL PRINT 
+ 0BEF  A1 0010 R		    MOV AX,ST_TRIED 
+ 0BF2  E8 0DB2 R		    CALL PRINT_DEC 
+ 0BF5  BA 091F R		    MOV DX,OFFSET MSG_CRLF 
+ 0BF8				ST_P1S: 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-18
+
+
+ 0BF8  E8 0DA0 R		    CALL PRINT 
+ 0BFB  BA 07C9 R		    MOV DX,OFFSET MSG_TOMOVE 
+ 0BFE  E8 0DA0 R		    CALL PRINT 
+ 0C01  BA 07D7 R		    MOV DX,OFFSET MSG_RED 
+ 0C04  80 3E 0012 R 00		    CMP ST_SIDE,0 
+ 0C09  74 03			    JE ST_P2 
+ 0C0B  BA 07DD R		    MOV DX,OFFSET MSG_BLACK 
+ 0C0E				ST_P2: 
+ 0C0E  E8 0DA0 R		    CALL PRINT 
+ 0C11  BA 07E5 R		    MOV DX,OFFSET MSG_MOVES 
+ 0C14  E8 0DA0 R		    CALL PRINT 
+ 0C17  A1 0016 R		    MOV AX,ST_PLY 
+ 0C1A  E8 0DB2 R		    CALL PRINT_DEC 
+ 0C1D  BA 091F R		    MOV DX,OFFSET MSG_CRLF 
+ 0C20  E8 0DA0 R		    CALL PRINT 
+ 0C23  BA 07F3 R		    MOV DX,OFFSET MSG_STATE 
+ 0C26  E8 0DA0 R		    CALL PRINT 
+ 0C29  A0 0013 R		    MOV AL,ST_STATE 
+ 0C2C  BA 0801 R		    MOV DX,OFFSET MSG_S_PLAY 
+ 0C2F  3C 01			    CMP AL,ST_CHECK 
+ 0C31  75 03			    JNE ST_P3 
+ 0C33  BA 080B R		    MOV DX,OFFSET MSG_S_CHECK 
+ 0C36				ST_P3: 
+ 0C36  3C 02			    CMP AL,ST_MATE 
+ 0C38  75 03			    JNE ST_P4 
+ 0C3A  BA 0813 R		    MOV DX,OFFSET MSG_S_MATE 
+ 0C3D				ST_P4: 
+ 0C3D  3C 03			    CMP AL,ST_STALE 
+ 0C3F  75 03			    JNE ST_P5 
+ 0C41  BA 085F R		    MOV DX,OFFSET MSG_S_STALE 
+ 0C44				ST_P5: 
+ 0C44  3C 04			    CMP AL,ST_RED_LONG 
+ 0C46  75 03			    JNE ST_NOT_RED 
+ 0C48  BA 081F R		    MOV DX,OFFSET MSG_S_RLONG 
+ 0C4B				ST_NOT_RED: 
+ 0C4B  3C 05			    CMP AL,ST_BLK_LONG 
+ 0C4D  75 03			    JNE ST_PRINT_STATE 
+ 0C4F  BA 083E R		    MOV DX,OFFSET MSG_S_BLONG 
+ 0C52				ST_PRINT_STATE: 
+ 0C52  E8 0DA0 R		    CALL PRINT 
+ 0C55  BA 087B R		    MOV DX,OFFSET MSG_LAST 
+ 0C58  E8 0DA0 R		    CALL PRINT 
+ 0C5B  80 3E 0014 R 00		    CMP ST_FROM,NO_SQ 
+ 0C60  75 08			    JNE ST_P6 
+ 0C62  BA 0889 R		    MOV DX,OFFSET MSG_NONE 
+ 0C65  E8 0DA0 R		    CALL PRINT 
+ 0C68  EB 12			    JMP SHORT ST_P7 
+ 0C6A				ST_P6: 
+ 0C6A  A0 0014 R		    MOV AL,ST_FROM 
+ 0C6D  E8 0DF5 R		    CALL PRINT_SQUARE 
+ 0C70  A0 0015 R		    MOV AL,ST_TO 
+ 0C73  E8 0DF5 R		    CALL PRINT_SQUARE 
+ 0C76  BA 091F R		    MOV DX,OFFSET MSG_CRLF 
+ 0C79  E8 0DA0 R		    CALL PRINT 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-19
+
+
+ 0C7C				ST_P7: 
+ 0C7C  BA 0890 R		    MOV DX,OFFSET MSG_CLOCKS 
+ 0C7F  E8 0DA0 R		    CALL PRINT 
+ 0C82  A1 0018 R		    MOV AX,ST_CLOCK 
+ 0C85  E8 0E10 R		    CALL PRINT_CLOCK 
+ 0C88  BA 08A2 R		    MOV DX,OFFSET MSG_CLOCKB 
+ 0C8B  E8 0DA0 R		    CALL PRINT 
+ 0C8E  A1 001A R		    MOV AX,ST_CLOCK+2 
+ 0C91  E8 0E10 R		    CALL PRINT_CLOCK 
+ 0C94  BA 091F R		    MOV DX,OFFSET MSG_CRLF 
+ 0C97  E8 0DA0 R		    CALL PRINT 
+ 0C9A  BA 08AB R		    MOV DX,OFFSET MSG_MOUSE 
+ 0C9D  E8 0DA0 R		    CALL PRINT 
+ 0CA0  BA 08B9 R		    MOV DX,OFFSET MSG_M_YES 
+ 0CA3  E8 0D75 R		    CALL HAS_MOUSE 
+ 0CA6  73 03			    JNC ST_P8 
+ 0CA8  BA 08EE R		    MOV DX,OFFSET MSG_M_NO 
+ 0CAB				ST_P8: 
+ 0CAB  E8 0DA0 R		    CALL PRINT 
+ 0CAE  BA 0911 R		    MOV DX,OFFSET MSG_FEN 
+ 0CB1  E8 0DA0 R		    CALL PRINT 
+ 0CB4  BE 001C R		    MOV SI,OFFSET FEN_OUT 
+ 0CB7				ST_FEN: 
+ 0CB7  AC			    LODSB 
+ 0CB8  0A C0			    OR AL,AL 
+ 0CBA  74 08			    JZ ST_FEN_END 
+ 0CBC  8A D0			    MOV DL,AL 
+ 0CBE  B4 02			    MOV AH,02H 
+ 0CC0  CD 21			    INT 21H 
+ 0CC2  EB F3			    JMP ST_FEN 
+ 0CC4				ST_FEN_END: 
+ 0CC4  BA 091F R		    MOV DX,OFFSET MSG_CRLF 
+ 0CC7  E8 0DA0 R		    CALL PRINT 
+ 0CCA  B0 00			    MOV AL,0 
+ 0CCC  EB 01 90			    JMP EXIT_CODE 
 				 
- 0B59				EXIT_CODE: 
- 0B59  B4 4C			    MOV AH,4CH 
- 0B5B  CD 21			    INT 21H 
+ 0CCF				EXIT_CODE: 
+ 0CCF  B4 4C			    MOV AH,4CH 
+ 0CD1  CD 21			    INT 21H 
 				 
 				; ---------------------------------------------
 				--------------------- 
@@ -971,289 +1094,586 @@
 				 
 				; AL = 0 (no option), 'U', 'S', '?' or 'X' (unk
 				nown) 
- 0B5D				READ_OPTION PROC NEAR 
- 0B5D  51			    PUSH CX 
- 0B5E  56			    PUSH SI 
- 0B5F  06			    PUSH ES 
- 0B60  8E 06 0000 R		    MOV ES,PSP_SEG 
- 0B64  BE 0081			    MOV SI,81H 
- 0B67  26: 8A 0E 0080		    MOV CL,ES:[80H] 
- 0B6C  32 ED			    XOR CH,CH 
- 0B6E				RO_SKIP: 
- 0B6E  E3 42			    JCXZ RO_NONE 
- 0B70  26: 8A 04		    MOV AL,ES:[SI] 
- 0B73  46			    INC SI 
- 0B74  49			    DEC CX 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-18
-
-
- 0B75  3C 20			    CMP AL,' ' 
- 0B77  74 F5			    JE RO_SKIP 
- 0B79  3C 09			    CMP AL,9 
- 0B7B  74 F1			    JE RO_SKIP 
- 0B7D  3C 2F			    CMP AL,'/' 
- 0B7F  74 06			    JE RO_LETTER 
- 0B81  3C 2D			    CMP AL,'-' 
- 0B83  74 02			    JE RO_LETTER 
- 0B85  EB 27			    JMP SHORT RO_BAD 
- 0B87				RO_LETTER: 
- 0B87  E3 25			    JCXZ RO_BAD 
- 0B89  26: 8A 04		    MOV AL,ES:[SI] 
- 0B8C  3C 61			    CMP AL,'a' 
- 0B8E  72 06			    JB RO_UPPER 
- 0B90  3C 7A			    CMP AL,'z' 
- 0B92  77 02			    JA RO_UPPER 
- 0B94  2C 20			    SUB AL,20H 
- 0B96				RO_UPPER: 
- 0B96  3C 55			    CMP AL,'U' 
- 0B98  74 1A			    JE RO_DONE 
- 0B9A  3C 53			    CMP AL,'S' 
- 0B9C  74 16			    JE RO_DONE 
- 0B9E  3C 50			    CMP AL,'P' 
- 0BA0  74 12			    JE RO_DONE 
- 0BA2  3C 3F			    CMP AL,'?' 
- 0BA4  74 0E			    JE RO_DONE 
- 0BA6  3C 48			    CMP AL,'H' 
- 0BA8  75 04			    JNE RO_BAD 
- 0BAA  B0 3F			    MOV AL,'?' 
- 0BAC  EB 06			    JMP SHORT RO_DONE 
- 0BAE				RO_BAD: 
- 0BAE  B0 58			    MOV AL,'X' 
- 0BB0  EB 02			    JMP SHORT RO_DONE 
- 0BB2				RO_NONE: 
- 0BB2  32 C0			    XOR AL,AL 
- 0BB4				RO_DONE: 
- 0BB4  07			    POP ES 
- 0BB5  5E			    POP SI 
- 0BB6  59			    POP CX 
- 0BB7  C3			    RET 
- 0BB8				READ_OPTION ENDP 
-				 
-				; RES_SEG / API_PTR of an installed copy, found
-				 through the INT 09H 
-				; vector and the signature.  RES_SEG = 0 when t
-				here is none. 
- 0BB8				FIND_RESIDENT PROC NEAR 
- 0BB8  50			    PUSH AX 
- 0BB9  53			    PUSH BX 
- 0BBA  51			    PUSH CX 
- 0BBB  56			    PUSH SI 
- 0BBC  57			    PUSH DI 
- 0BBD  06			    PUSH ES 
- 0BBE  C7 06 0002 R 0000	    MOV RES_SEG,0 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Page     1-19
-
-
- 0BC4  B8 3509			    MOV AX,3509H 
- 0BC7  CD 21			    INT 21H 
- 0BC9  81 FB 0000 E		    CMP BX,OFFSET NEW_INT9 
- 0BCD  75 21			    JNE FR_DONE 
- 0BCF  BF 0000 E		    MOV DI,OFFSET SIGNATURE 
- 0BD2  8B F7			    MOV SI,DI 
- 0BD4  B9 0008			    MOV CX,8 
- 0BD7  1E			    PUSH DS 
- 0BD8  B8 ---- R		    MOV AX,RESSEG 
- 0BDB  8E D8			    MOV DS,AX 
- 0BDD  F3/ A6			    REPE CMPSB                      ; our signa
-				ture against the one in memory 
- 0BDF  1F			    POP DS 
- 0BE0  75 0E			    JNE FR_DONE 
- 0BE2  8C 06 0002 R		    MOV RES_SEG,ES 
- 0BE6  C7 06 0004 R 0000 E	    MOV WORD PTR API_PTR,OFFSET RES_API 
- 0BEC  8C 06 0006 R		    MOV WORD PTR API_PTR+2,ES 
- 0BF0				FR_DONE: 
- 0BF0  07			    POP ES 
- 0BF1  5F			    POP DI 
- 0BF2  5E			    POP SI 
- 0BF3  59			    POP CX 
- 0BF4  5B			    POP BX 
- 0BF5  58			    POP AX 
- 0BF6  C3			    RET 
- 0BF7				FIND_RESIDENT ENDP 
-				 
-				; CF = 0 when an INT 33H mouse driver answers f
-				unction 24H (version). 
- 0BF7				HAS_MOUSE PROC NEAR 
- 0BF7  50			    PUSH AX 
- 0BF8  53			    PUSH BX 
- 0BF9  51			    PUSH CX 
- 0BFA  52			    PUSH DX 
- 0BFB  06			    PUSH ES 
- 0BFC  B8 3533			    MOV AX,3533H 
- 0BFF  CD 21			    INT 21H                         ; ES:BX = I
-				NT 33H vector 
- 0C01  8C C0			    MOV AX,ES 
- 0C03  0B C3			    OR AX,BX 
- 0C05  74 14			    JZ HM_NO 
- 0C07  26: 80 3F CF		    CMP BYTE PTR ES:[BX],0CFH       ; a bare IR
-				ET is no driver 
- 0C0B  74 0E			    JE HM_NO 
- 0C0D  B8 0024			    MOV AX,0024H 
- 0C10  33 DB			    XOR BX,BX 
- 0C12  CD 33			    INT 33H 
- 0C14  0B DB			    OR BX,BX 
- 0C16  74 03			    JZ HM_NO 
- 0C18  F8			    CLC 
- 0C19  EB 01			    JMP SHORT HM_DONE 
- 0C1B				HM_NO: 
- 0C1B  F9			    STC 
- 0C1C				HM_DONE: 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+ 0CD3				READ_OPTION PROC NEAR 
+ 0CD3  51			    PUSH CX 
+ 0CD4  56			    PUSH SI 
+ 0CD5  06			    PUSH ES 
+ 0CD6  8E 06 0000 R		    MOV ES,PSP_SEG 
+ 0CDA  BE 0081			    MOV SI,81H 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-20
 
 
- 0C1C  07			    POP ES 
- 0C1D  5A			    POP DX 
- 0C1E  59			    POP CX 
- 0C1F  5B			    POP BX 
- 0C20  58			    POP AX 
- 0C21  C3			    RET 
- 0C22				HAS_MOUSE ENDP 
+ 0CDD  26: 8A 0E 0080		    MOV CL,ES:[80H] 
+ 0CE2  32 ED			    XOR CH,CH 
+ 0CE4				RO_SKIP: 
+ 0CE4  E3 4A			    JCXZ RO_NONE 
+ 0CE6  26: 8A 04		    MOV AL,ES:[SI] 
+ 0CE9  46			    INC SI 
+ 0CEA  49			    DEC CX 
+ 0CEB  3C 20			    CMP AL,' ' 
+ 0CED  74 F5			    JE RO_SKIP 
+ 0CEF  3C 09			    CMP AL,9 
+ 0CF1  74 F1			    JE RO_SKIP 
+ 0CF3  3C 2F			    CMP AL,'/' 
+ 0CF5  74 06			    JE RO_LETTER 
+ 0CF7  3C 2D			    CMP AL,'-' 
+ 0CF9  74 02			    JE RO_LETTER 
+ 0CFB  EB 2F			    JMP SHORT RO_BAD 
+ 0CFD				RO_LETTER: 
+ 0CFD  E3 2D			    JCXZ RO_BAD 
+ 0CFF  26: 8A 04		    MOV AL,ES:[SI] 
+ 0D02  3C 61			    CMP AL,'a' 
+ 0D04  72 06			    JB RO_UPPER 
+ 0D06  3C 7A			    CMP AL,'z' 
+ 0D08  77 02			    JA RO_UPPER 
+ 0D0A  2C 20			    SUB AL,20H 
+ 0D0C				RO_UPPER: 
+ 0D0C  3C 57			    CMP AL,'W' 
+ 0D0E  74 22			    JE RO_DONE 
+ 0D10  3C 41			    CMP AL,'A' 
+ 0D12  74 1E			    JE RO_DONE 
+ 0D14  3C 55			    CMP AL,'U' 
+ 0D16  74 1A			    JE RO_DONE 
+ 0D18  3C 53			    CMP AL,'S' 
+ 0D1A  74 16			    JE RO_DONE 
+ 0D1C  3C 50			    CMP AL,'P' 
+ 0D1E  74 12			    JE RO_DONE 
+ 0D20  3C 3F			    CMP AL,'?' 
+ 0D22  74 0E			    JE RO_DONE 
+ 0D24  3C 48			    CMP AL,'H' 
+ 0D26  75 04			    JNE RO_BAD 
+ 0D28  B0 3F			    MOV AL,'?' 
+ 0D2A  EB 06			    JMP SHORT RO_DONE 
+ 0D2C				RO_BAD: 
+ 0D2C  B0 58			    MOV AL,'X' 
+ 0D2E  EB 02			    JMP SHORT RO_DONE 
+ 0D30				RO_NONE: 
+ 0D30  32 C0			    XOR AL,AL 
+ 0D32				RO_DONE: 
+ 0D32  07			    POP ES 
+ 0D33  5E			    POP SI 
+ 0D34  59			    POP CX 
+ 0D35  C3			    RET 
+ 0D36				READ_OPTION ENDP 
 				 
- 0C22				PRINT PROC NEAR                     ; DX -> '$'
-				 string 
- 0C22  50			    PUSH AX 
- 0C23  B4 09			    MOV AH,09H 
- 0C25  CD 21			    INT 21H 
- 0C27  58			    POP AX 
- 0C28  C3			    RET 
- 0C29				PRINT ENDP 
-				 
- 0C29				PRINT_CHAR PROC NEAR                ; AL = char
-				acter 
- 0C29  50			    PUSH AX 
- 0C2A  52			    PUSH DX 
- 0C2B  8A D0			    MOV DL,AL 
- 0C2D  B4 02			    MOV AH,02H 
- 0C2F  CD 21			    INT 21H 
- 0C31  5A			    POP DX 
- 0C32  58			    POP AX 
- 0C33  C3			    RET 
- 0C34				PRINT_CHAR ENDP 
-				 
- 0C34				PRINT_DEC PROC NEAR                 ; AX = unsi
-				gned number 
- 0C34  50			    PUSH AX 
- 0C35  53			    PUSH BX 
- 0C36  51			    PUSH CX 
- 0C37  52			    PUSH DX 
- 0C38  BB 000A			    MOV BX,10 
- 0C3B  33 C9			    XOR CX,CX 
- 0C3D				PD_DIVIDE: 
- 0C3D  33 D2			    XOR DX,DX 
- 0C3F  F7 F3			    DIV BX 
- 0C41  52			    PUSH DX 
- 0C42  41			    INC CX 
- 0C43  0B C0			    OR AX,AX 
- 0C45  75 F6			    JNZ PD_DIVIDE 
- 0C47				PD_DIGIT: 
- 0C47  58			    POP AX 
- 0C48  04 30			    ADD AL,'0' 
- 0C4A  E8 0C29 R		    CALL PRINT_CHAR 
- 0C4D  E2 F8			    LOOP PD_DIGIT 
- 0C4F  5A			    POP DX 
- 0C50  59			    POP CX 
- 0C51  5B			    POP BX 
- 0C52  58			    POP AX 
- 0C53  C3			    RET 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+				; RES_SEG / API_PTR of an installed copy, found
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-21
 
 
- 0C54				PRINT_DEC ENDP 
+				 through the INT 09H 
+				; vector and the signature.  RES_SEG = 0 when t
+				here is none. 
+ 0D36				FIND_RESIDENT PROC NEAR 
+ 0D36  50			    PUSH AX 
+ 0D37  53			    PUSH BX 
+ 0D38  51			    PUSH CX 
+ 0D39  56			    PUSH SI 
+ 0D3A  57			    PUSH DI 
+ 0D3B  06			    PUSH ES 
+ 0D3C  C7 06 0002 R 0000	    MOV RES_SEG,0 
+ 0D42  B8 3509			    MOV AX,3509H 
+ 0D45  CD 21			    INT 21H 
+ 0D47  81 FB 0000 E		    CMP BX,OFFSET NEW_INT9 
+ 0D4B  75 21			    JNE FR_DONE 
+ 0D4D  BF 0000 E		    MOV DI,OFFSET SIGNATURE 
+ 0D50  8B F7			    MOV SI,DI 
+ 0D52  B9 0008			    MOV CX,8 
+ 0D55  1E			    PUSH DS 
+ 0D56  B8 ---- R		    MOV AX,RESSEG 
+ 0D59  8E D8			    MOV DS,AX 
+ 0D5B  F3/ A6			    REPE CMPSB                      ; our signa
+				ture against the one in memory 
+ 0D5D  1F			    POP DS 
+ 0D5E  75 0E			    JNE FR_DONE 
+ 0D60  8C 06 0002 R		    MOV RES_SEG,ES 
+ 0D64  C7 06 0004 R 0000 E	    MOV WORD PTR API_PTR,OFFSET RES_API 
+ 0D6A  8C 06 0006 R		    MOV WORD PTR API_PTR+2,ES 
+ 0D6E				FR_DONE: 
+ 0D6E  07			    POP ES 
+ 0D6F  5F			    POP DI 
+ 0D70  5E			    POP SI 
+ 0D71  59			    POP CX 
+ 0D72  5B			    POP BX 
+ 0D73  58			    POP AX 
+ 0D74  C3			    RET 
+ 0D75				FIND_RESIDENT ENDP 
 				 
- 0C54				PRINT_HEX4 PROC NEAR                ; AX as fou
-				r hex digits 
- 0C54  50			    PUSH AX 
- 0C55  53			    PUSH BX 
- 0C56  51			    PUSH CX 
- 0C57  8B D8			    MOV BX,AX 
- 0C59  B9 0004			    MOV CX,4 
- 0C5C				PH_NEXT: 
- 0C5C  51			    PUSH CX 
- 0C5D  B1 04			    MOV CL,4 
- 0C5F  D3 C3			    ROL BX,CL 
- 0C61  59			    POP CX 
- 0C62  8A C3			    MOV AL,BL 
- 0C64  24 0F			    AND AL,0FH 
- 0C66  04 30			    ADD AL,'0' 
- 0C68  3C 39			    CMP AL,'9' 
- 0C6A  76 02			    JBE PH_OUT 
- 0C6C  04 07			    ADD AL,7 
- 0C6E				PH_OUT: 
- 0C6E  E8 0C29 R		    CALL PRINT_CHAR 
- 0C71  E2 E9			    LOOP PH_NEXT 
- 0C73  59			    POP CX 
- 0C74  5B			    POP BX 
- 0C75  58			    POP AX 
- 0C76  C3			    RET 
- 0C77				PRINT_HEX4 ENDP 
-				 
-				; AL = square -> ICCS coordinate, e.g. h2 
- 0C77				PRINT_SQUARE PROC NEAR 
- 0C77  50			    PUSH AX 
- 0C78  53			    PUSH BX 
- 0C79  32 E4			    XOR AH,AH 
- 0C7B  B3 10			    MOV BL,16 
- 0C7D  F6 F3			    DIV BL                          ; AL = rank
-				 + 2, AH = file + 2 
- 0C7F  8A D8			    MOV BL,AL 
- 0C81  8A C4			    MOV AL,AH 
- 0C83  04 5F			    ADD AL,'a'-2 
- 0C85  E8 0C29 R		    CALL PRINT_CHAR 
- 0C88  8A C3			    MOV AL,BL 
- 0C8A  04 2E			    ADD AL,'0'-2 
- 0C8C  E8 0C29 R		    CALL PRINT_CHAR 
- 0C8F  5B			    POP BX 
- 0C90  58			    POP AX 
- 0C91  C3			    RET 
- 0C92				PRINT_SQUARE ENDP 
-				 
-				; AX = timer ticks -> mm:ss 
- 0C92				PRINT_CLOCK PROC NEAR 
- 0C92  50			    PUSH AX 
- 0C93  53			    PUSH BX 
- 0C94  51			    PUSH CX 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+				; CF = 0 when an INT 33H mouse driver answers f
+				unction 24H (version). 
+ 0D75				HAS_MOUSE PROC NEAR 
+ 0D75  50			    PUSH AX 
+ 0D76  53			    PUSH BX 
+ 0D77  51			    PUSH CX 
+ 0D78  52			    PUSH DX 
+ 0D79  06			    PUSH ES 
+ 0D7A  B8 3533			    MOV AX,3533H 
+ 0D7D  CD 21			    INT 21H                         ; ES:BX = I
+				NT 33H vector 
+ 0D7F  8C C0			    MOV AX,ES 
+ 0D81  0B C3			    OR AX,BX 
+ 0D83  74 14			    JZ HM_NO 
+ 0D85  26: 80 3F CF		    CMP BYTE PTR ES:[BX],0CFH       ; a bare IR
+				ET is no driver 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Page     1-22
 
 
- 0C95  52			    PUSH DX 
- 0C96  B9 000A			    MOV CX,10 
- 0C99  F7 E1			    MUL CX 
- 0C9B  B9 00B6			    MOV CX,182 
- 0C9E  F7 F1			    DIV CX                          ; seconds 
- 0CA0  33 D2			    XOR DX,DX 
- 0CA2  B9 003C			    MOV CX,60 
- 0CA5  F7 F1			    DIV CX                          ; AX = minu
-				tes, DX = seconds 
- 0CA7  8B DA			    MOV BX,DX 
- 0CA9  B1 0A			    MOV CL,10 
- 0CAB  F6 F1			    DIV CL 
- 0CAD  05 3030			    ADD AX,3030H 
- 0CB0  E8 0C29 R		    CALL PRINT_CHAR 
- 0CB3  8A C4			    MOV AL,AH 
- 0CB5  E8 0C29 R		    CALL PRINT_CHAR 
- 0CB8  B0 3A			    MOV AL,':' 
- 0CBA  E8 0C29 R		    CALL PRINT_CHAR 
- 0CBD  8B C3			    MOV AX,BX 
- 0CBF  F6 F1			    DIV CL 
- 0CC1  05 3030			    ADD AX,3030H 
- 0CC4  E8 0C29 R		    CALL PRINT_CHAR 
- 0CC7  8A C4			    MOV AL,AH 
- 0CC9  E8 0C29 R		    CALL PRINT_CHAR 
- 0CCC  5A			    POP DX 
- 0CCD  59			    POP CX 
- 0CCE  5B			    POP BX 
- 0CCF  58			    POP AX 
- 0CD0  C3			    RET 
- 0CD1				PRINT_CLOCK ENDP 
+ 0D89  74 0E			    JE HM_NO 
+ 0D8B  B8 0024			    MOV AX,0024H 
+ 0D8E  33 DB			    XOR BX,BX 
+ 0D90  CD 33			    INT 33H 
+ 0D92  0B DB			    OR BX,BX 
+ 0D94  74 03			    JZ HM_NO 
+ 0D96  F8			    CLC 
+ 0D97  EB 01			    JMP SHORT HM_DONE 
+ 0D99				HM_NO: 
+ 0D99  F9			    STC 
+ 0D9A				HM_DONE: 
+ 0D9A  07			    POP ES 
+ 0D9B  5A			    POP DX 
+ 0D9C  59			    POP CX 
+ 0D9D  5B			    POP BX 
+ 0D9E  58			    POP AX 
+ 0D9F  C3			    RET 
+ 0DA0				HAS_MOUSE ENDP 
 				 
- 0CD1				CODESEG ENDS 
+ 0DA0				PRINT PROC NEAR                     ; DX -> '$'
+				 string 
+ 0DA0  50			    PUSH AX 
+ 0DA1  B4 09			    MOV AH,09H 
+ 0DA3  CD 21			    INT 21H 
+ 0DA5  58			    POP AX 
+ 0DA6  C3			    RET 
+ 0DA7				PRINT ENDP 
+				 
+ 0DA7				PRINT_CHAR PROC NEAR                ; AL = char
+				acter 
+ 0DA7  50			    PUSH AX 
+ 0DA8  52			    PUSH DX 
+ 0DA9  8A D0			    MOV DL,AL 
+ 0DAB  B4 02			    MOV AH,02H 
+ 0DAD  CD 21			    INT 21H 
+ 0DAF  5A			    POP DX 
+ 0DB0  58			    POP AX 
+ 0DB1  C3			    RET 
+ 0DB2				PRINT_CHAR ENDP 
+				 
+ 0DB2				PRINT_DEC PROC NEAR                 ; AX = unsi
+				gned number 
+ 0DB2  50			    PUSH AX 
+ 0DB3  53			    PUSH BX 
+ 0DB4  51			    PUSH CX 
+ 0DB5  52			    PUSH DX 
+ 0DB6  BB 000A			    MOV BX,10 
+ 0DB9  33 C9			    XOR CX,CX 
+ 0DBB				PD_DIVIDE: 
+ 0DBB  33 D2			    XOR DX,DX 
+ 0DBD  F7 F3			    DIV BX 
+ 0DBF  52			    PUSH DX 
+ 0DC0  41			    INC CX 
+ 0DC1  0B C0			    OR AX,AX 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-23
+
+
+ 0DC3  75 F6			    JNZ PD_DIVIDE 
+ 0DC5				PD_DIGIT: 
+ 0DC5  58			    POP AX 
+ 0DC6  04 30			    ADD AL,'0' 
+ 0DC8  E8 0DA7 R		    CALL PRINT_CHAR 
+ 0DCB  E2 F8			    LOOP PD_DIGIT 
+ 0DCD  5A			    POP DX 
+ 0DCE  59			    POP CX 
+ 0DCF  5B			    POP BX 
+ 0DD0  58			    POP AX 
+ 0DD1  C3			    RET 
+ 0DD2				PRINT_DEC ENDP 
+				 
+ 0DD2				PRINT_HEX4 PROC NEAR                ; AX as fou
+				r hex digits 
+ 0DD2  50			    PUSH AX 
+ 0DD3  53			    PUSH BX 
+ 0DD4  51			    PUSH CX 
+ 0DD5  8B D8			    MOV BX,AX 
+ 0DD7  B9 0004			    MOV CX,4 
+ 0DDA				PH_NEXT: 
+ 0DDA  51			    PUSH CX 
+ 0DDB  B1 04			    MOV CL,4 
+ 0DDD  D3 C3			    ROL BX,CL 
+ 0DDF  59			    POP CX 
+ 0DE0  8A C3			    MOV AL,BL 
+ 0DE2  24 0F			    AND AL,0FH 
+ 0DE4  04 30			    ADD AL,'0' 
+ 0DE6  3C 39			    CMP AL,'9' 
+ 0DE8  76 02			    JBE PH_OUT 
+ 0DEA  04 07			    ADD AL,7 
+ 0DEC				PH_OUT: 
+ 0DEC  E8 0DA7 R		    CALL PRINT_CHAR 
+ 0DEF  E2 E9			    LOOP PH_NEXT 
+ 0DF1  59			    POP CX 
+ 0DF2  5B			    POP BX 
+ 0DF3  58			    POP AX 
+ 0DF4  C3			    RET 
+ 0DF5				PRINT_HEX4 ENDP 
+				 
+				; AL = square -> ICCS coordinate, e.g. h2 
+ 0DF5				PRINT_SQUARE PROC NEAR 
+ 0DF5  50			    PUSH AX 
+ 0DF6  53			    PUSH BX 
+ 0DF7  32 E4			    XOR AH,AH 
+ 0DF9  B3 10			    MOV BL,16 
+ 0DFB  F6 F3			    DIV BL                          ; AL = rank
+				 + 2, AH = file + 2 
+ 0DFD  8A D8			    MOV BL,AL 
+ 0DFF  8A C4			    MOV AL,AH 
+ 0E01  04 5F			    ADD AL,'a'-2 
+ 0E03  E8 0DA7 R		    CALL PRINT_CHAR 
+ 0E06  8A C3			    MOV AL,BL 
+ 0E08  04 2E			    ADD AL,'0'-2 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-24
+
+
+ 0E0A  E8 0DA7 R		    CALL PRINT_CHAR 
+ 0E0D  5B			    POP BX 
+ 0E0E  58			    POP AX 
+ 0E0F  C3			    RET 
+ 0E10				PRINT_SQUARE ENDP 
+				 
+				; AX = timer ticks -> mm:ss 
+ 0E10				PRINT_CLOCK PROC NEAR 
+ 0E10  50			    PUSH AX 
+ 0E11  53			    PUSH BX 
+ 0E12  51			    PUSH CX 
+ 0E13  52			    PUSH DX 
+ 0E14  B9 000A			    MOV CX,10 
+ 0E17  F7 E1			    MUL CX 
+ 0E19  B9 00B6			    MOV CX,182 
+ 0E1C  F7 F1			    DIV CX                          ; seconds 
+ 0E1E  33 D2			    XOR DX,DX 
+ 0E20  B9 003C			    MOV CX,60 
+ 0E23  F7 F1			    DIV CX                          ; AX = minu
+				tes, DX = seconds 
+ 0E25  8B DA			    MOV BX,DX 
+ 0E27  B1 0A			    MOV CL,10 
+ 0E29  F6 F1			    DIV CL 
+ 0E2B  05 3030			    ADD AX,3030H 
+ 0E2E  E8 0DA7 R		    CALL PRINT_CHAR 
+ 0E31  8A C4			    MOV AL,AH 
+ 0E33  E8 0DA7 R		    CALL PRINT_CHAR 
+ 0E36  B0 3A			    MOV AL,':' 
+ 0E38  E8 0DA7 R		    CALL PRINT_CHAR 
+ 0E3B  8B C3			    MOV AX,BX 
+ 0E3D  F6 F1			    DIV CL 
+ 0E3F  05 3030			    ADD AX,3030H 
+ 0E42  E8 0DA7 R		    CALL PRINT_CHAR 
+ 0E45  8A C4			    MOV AL,AH 
+ 0E47  E8 0DA7 R		    CALL PRINT_CHAR 
+ 0E4A  5A			    POP DX 
+ 0E4B  59			    POP CX 
+ 0E4C  5B			    POP BX 
+ 0E4D  58			    POP AX 
+ 0E4E  C3			    RET 
+ 0E4F				PRINT_CLOCK ENDP 
+				 
+				    INCLUDE YJFILES.INC 
+			     C	; Foreground-only DOS file operations. Two gene
+				rations: interruption of 
+			     C	; one write leaves the previously selected gene
+				ration intact. 
+ 0E4F  59 4A 52 31           C	BOOK_HDR    DB 'YJR1' 
+ 0E53  0000                  C	FILE_GEN    DW 0 
+ 0E55  0000                  C	FILE_SUM    DW 0 
+ 0E57  0966[                 C	FILE_DATA   DB BOOK_BYTES DUP(0) 
+	   00                C	
+			 ]   C	
+			     C	
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-25
+
+
+ 17BD  00                    C	FILE_EXTRA  DB 0 
+ = 096E                      C	FILE_SIZE   EQU 8+BOOK_BYTES 
+ 17BE  0050[                 C	FILE_PATH   DB 80 DUP(0) 
+	   00                C	
+			 ]   C	
+			     C	
+ 180E  59 49 4A 49 41 4E 30  C	FILE_NAME   DB 'YIJIAN0.YJR',0 
+       2E 59 4A 52 00        C	
+ 181A  00                    C	FILE_WATCH  DB 0 
+ 181B  43 61 6E 6E 6F 74 20  C	FILE_BAD    DB 'Cannot save records. Check disk
+				 space and run YIJIAN /W.',13,10,'$' 
+       73 61 76 65 20 72 65  C	
+       63 6F 72 64 73 2E 20  C	
+       43 68 65 63 6B 20 64  C	
+       69 73 6B 20 73 70 61  C	
+       63 65 20 61 6E 64 20  C	
+       72 75 6E 20 59 49 4A  C	
+       49 41 4E 20 2F 57 2E  C	
+       0D 0A 24              C	
+ 1856  52 65 63 6F 72 64 73  C	FILE_OK     DB 'Records synchronized.',13,10,'$
+				' 
+       20 73 79 6E 63 68 72  C	
+       6F 6E 69 7A 65 64 2E  C	
+       0D 0A 24              C	
+			     C	 
+			     C	; At install remember the current directory, ev
+				en if DOS later changes it. 
+ 186E                        C	BOOK_READ PROC NEAR 
+ 186E  B4 19                 C	    MOV AH,19H 
+ 1870  CD 21                 C	    INT 21H 
+ 1872  04 41                 C	    ADD AL,'A' 
+ 1874  A2 17BE R             C	    MOV FILE_PATH,AL 
+ 1877  C7 06 17BF R 5C3A     C	    MOV WORD PTR FILE_PATH+1,5C3AH 
+ 187D  BE 17C1 R             C	    MOV SI,OFFSET FILE_PATH+3 
+ 1880  32 D2                 C	    XOR DL,DL 
+ 1882  B4 47                 C	    MOV AH,47H 
+ 1884  CD 21                 C	    INT 21H 
+ 1886  BF 17C1 R             C	    MOV DI,OFFSET FILE_PATH+3 
+ 1889  80 3D 00              C	    CMP BYTE PTR [DI],0 
+ 188C  74 0A                 C	    JE BR_PATH 
+ 188E                        C	BR_END: 
+ 188E  47                    C	    INC DI 
+ 188F  80 3D 00              C	    CMP BYTE PTR [DI],0 
+ 1892  75 FA                 C	    JNE BR_END 
+ 1894  C6 05 5C              C	    MOV BYTE PTR [DI],5CH 
+ 1897  47                    C	    INC DI 
+ 1898                        C	BR_PATH: 
+ 1898  1E                    C	    PUSH DS 
+ 1899  07                    C	    POP ES 
+ 189A  BE 180E R             C	    MOV SI,OFFSET FILE_NAME 
+ 189D  B9 000C               C	    MOV CX,12 
+ 18A0  F3/ A4                C	    REP MOVSB 
+ 18A2  B8 ---- R             C	    MOV AX,RESSEG 
+ 18A5  8E C0                 C	    MOV ES,AX 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-26
+
+
+ 18A7  BE 17BE R             C	    MOV SI,OFFSET FILE_PATH 
+ 18AA  BF 0000 E             C	    MOV DI,OFFSET BOOK_PATH 
+ 18AD  B9 0050               C	    MOV CX,80 
+ 18B0  F3/ A4                C	    REP MOVSB 
+ 18B2  B0 30                 C	    MOV AL,'0' 
+ 18B4  E8 18DD R             C	    CALL FILE_LOAD 
+ 18B7  B0 31                 C	    MOV AL,'1' 
+ 18B9  E8 18DD R             C	    CALL FILE_LOAD 
+ 18BC  C3                    C	    RET 
+ 18BD                        C	BOOK_READ ENDP 
+			     C	 
+ 18BD                        C	FILE_SLOT PROC NEAR 
+ 18BD  BE 17BE R             C	    MOV SI,OFFSET FILE_PATH 
+ 18C0                        C	FS_FIND: 
+ 18C0  80 3C 00              C	    CMP BYTE PTR [SI],0 
+ 18C3  74 03                 C	    JE FS_SET 
+ 18C5  46                    C	    INC SI 
+ 18C6  EB F8                 C	    JMP FS_FIND 
+ 18C8                        C	FS_SET: 
+ 18C8  88 44 FB              C	    MOV [SI-5],AL 
+ 18CB  C3                    C	    RET 
+ 18CC                        C	FILE_SLOT ENDP 
+			     C	 
+ 18CC                        C	FILE_CHECK PROC NEAR 
+ 18CC  A1 0E53 R             C	    MOV AX,FILE_GEN 
+ 18CF  BE 0E57 R             C	    MOV SI,OFFSET FILE_DATA 
+ 18D2  B9 0966               C	    MOV CX,BOOK_BYTES 
+ 18D5                        C	FC_LOOP: 
+ 18D5  D1 C0                 C	    ROL AX,1 
+ 18D7  32 04                 C	    XOR AL,[SI] 
+ 18D9  46                    C	    INC SI 
+ 18DA  E2 F9                 C	    LOOP FC_LOOP 
+ 18DC  C3                    C	    RET 
+ 18DD                        C	FILE_CHECK ENDP 
+			     C	 
+ 18DD                        C	FILE_LOAD PROC NEAR 
+ 18DD  E8 18BD R             C	    CALL FILE_SLOT 
+ 18E0  BA 17BE R             C	    MOV DX,OFFSET FILE_PATH 
+ 18E3  B8 3D00               C	    MOV AX,3D00H 
+ 18E6  CD 21                 C	    INT 21H 
+ 18E8  72 75                 C	    JC FL_RET 
+ 18EA  8B D8                 C	    MOV BX,AX 
+ 18EC  B4 3F                 C	    MOV AH,3FH 
+ 18EE  BA 0E4F R             C	    MOV DX,OFFSET BOOK_HDR 
+ 18F1  B9 096F               C	    MOV CX,FILE_SIZE+1 
+ 18F4  CD 21                 C	    INT 21H 
+ 18F6  9C                    C	    PUSHF 
+ 18F7  50                    C	    PUSH AX 
+ 18F8  B4 3E                 C	    MOV AH,3EH 
+ 18FA  CD 21                 C	    INT 21H 
+ 18FC  58                    C	    POP AX 
+ 18FD  9D                    C	    POPF 
+ 18FE  72 5F                 C	    JC FL_RET 
+ 1900  3D 096E               C	    CMP AX,FILE_SIZE 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-27
+
+
+ 1903  75 5A                 C	    JNE FL_RET 
+ 1905  81 3E 0E4F R 4A59     C	    CMP WORD PTR BOOK_HDR,4A59H 
+ 190B  75 52                 C	    JNE FL_RET 
+ 190D  81 3E 0E51 R 3152     C	    CMP WORD PTR BOOK_HDR+2,3152H 
+ 1913  75 4A                 C	    JNE FL_RET 
+ 1915  E8 18CC R             C	    CALL FILE_CHECK 
+ 1918  3B 06 0E55 R          C	    CMP AX,FILE_SUM 
+ 191C  75 41                 C	    JNE FL_RET 
+ 191E  BE 0E57 R             C	    MOV SI,OFFSET FILE_DATA 
+ 1921  B9 0003               C	    MOV CX,3 
+ 1924                        C	FL_BOUNDS: 
+ 1924  81 3C 0190            C	    CMP WORD PTR [SI],MAX_PLY 
+ 1928  77 35                 C	    JA FL_RET 
+ 192A  81 C6 0322            C	    ADD SI,SLOT_BYTES 
+ 192E  E2 F4                 C	    LOOP FL_BOUNDS 
+ 1930  B8 ---- R             C	    MOV AX,RESSEG 
+ 1933  8E C0                 C	    MOV ES,AX 
+ 1935  A1 0E53 R             C	    MOV AX,FILE_GEN 
+ 1938  26: 80 3E 0000 E 00   C	    CMP ES:BOOK_VALID,0 
+ 193E  74 07                 C	    JE FL_COPY 
+ 1940  26: 2B 06 0000 E      C	    SUB AX,ES:BOOK_GEN 
+ 1945  7E 18                 C	    JLE FL_RET 
+ 1947                        C	FL_COPY: 
+ 1947  A1 0E53 R             C	    MOV AX,FILE_GEN 
+ 194A  26: A3 0000 E         C	    MOV ES:BOOK_GEN,AX 
+ 194E  26: C6 06 0000 E 01   C	    MOV ES:BOOK_VALID,1 
+ 1954  BE 0E57 R             C	    MOV SI,OFFSET FILE_DATA 
+ 1957  BF 0000 E             C	    MOV DI,OFFSET BOOK_DATA 
+ 195A  B9 0966               C	    MOV CX,BOOK_BYTES 
+ 195D  F3/ A4                C	    REP MOVSB 
+ 195F                        C	FL_RET: 
+ 195F  C3                    C	    RET 
+ 1960                        C	FILE_LOAD ENDP 
+			     C	 
+			     C	; Copy with interrupts off, then write with int
+				errupts enabled. An edit 
+			     C	; during DOS I/O sets BOOK_DIRTY again and gets
+				 its own snapshot. 
+ 1960                        C	BOOK_FLUSH PROC NEAR 
+ 1960  8E 06 0002 R          C	    MOV ES,RES_SEG 
+ 1964  26: 80 3E 0000 E 00   C	    CMP ES:BOOK_DIRTY,0 
+ 196A  75 02                 C	    JNE BF_COPY 
+ 196C  F8                    C	    CLC 
+ 196D  C3                    C	    RET 
+ 196E                        C	BF_COPY: 
+ 196E  FA                    C	    CLI 
+ 196F  26: C6 06 0000 E 00   C	    MOV ES:BOOK_DIRTY,0 
+ 1975  26: A1 0000 E         C	    MOV AX,ES:BOOK_GEN 
+ 1979  40                    C	    INC AX 
+ 197A  A3 0E53 R             C	    MOV FILE_GEN,AX 
+ 197D  1E                    C	    PUSH DS 
+ 197E  06                    C	    PUSH ES 
+ 197F  1E                    C	    PUSH DS 
+ 1980  07                    C	    POP ES 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-28
+
+
+ 1981  1F                    C	    POP DS 
+ 1982  BE 0000 E             C	    MOV SI,OFFSET BOOK_DATA 
+ 1985  BF 0E57 R             C	    MOV DI,OFFSET FILE_DATA 
+ 1988  B9 0966               C	    MOV CX,BOOK_BYTES 
+ 198B  F3/ A4                C	    REP MOVSB 
+ 198D  BE 0000 E             C	    MOV SI,OFFSET BOOK_PATH 
+ 1990  BF 17BE R             C	    MOV DI,OFFSET FILE_PATH 
+ 1993  B9 0050               C	    MOV CX,80 
+ 1996  F3/ A4                C	    REP MOVSB 
+ 1998  1F                    C	    POP DS 
+ 1999  FB                    C	    STI 
+ 199A  24 01                 C	    AND AL,1 
+ 199C  04 30                 C	    ADD AL,'0' 
+ 199E  E8 18BD R             C	    CALL FILE_SLOT 
+ 19A1  E8 18CC R             C	    CALL FILE_CHECK 
+ 19A4  A3 0E55 R             C	    MOV FILE_SUM,AX 
+ 19A7  BA 17BE R             C	    MOV DX,OFFSET FILE_PATH 
+ 19AA  33 C9                 C	    XOR CX,CX 
+ 19AC  B4 3C                 C	    MOV AH,3CH 
+ 19AE  CD 21                 C	    INT 21H 
+ 19B0  72 31                 C	    JC BF_ERROR 
+ 19B2  8B D8                 C	    MOV BX,AX 
+ 19B4  B4 40                 C	    MOV AH,40H 
+ 19B6  B9 096E               C	    MOV CX,FILE_SIZE 
+ 19B9  BA 0E4F R             C	    MOV DX,OFFSET BOOK_HDR 
+ 19BC  CD 21                 C	    INT 21H 
+ 19BE  9C                    C	    PUSHF 
+ 19BF  50                    C	    PUSH AX 
+ 19C0  B4 3E                 C	    MOV AH,3EH 
+ 19C2  CD 21                 C	    INT 21H 
+ 19C4  58                    C	    POP AX 
+ 19C5  72 1B                 C	    JC BF_CLOSE 
+ 19C7  9D                    C	    POPF 
+ 19C8  72 19                 C	    JC BF_ERROR 
+ 19CA  3D 096E               C	    CMP AX,FILE_SIZE 
+ 19CD  75 14                 C	    JNE BF_ERROR 
+ 19CF  8E 06 0002 R          C	    MOV ES,RES_SEG 
+ 19D3  A1 0E53 R             C	    MOV AX,FILE_GEN 
+ 19D6  26: A3 0000 E         C	    MOV ES:BOOK_GEN,AX 
+ 19DA  26: C6 06 0000 E 01   C	    MOV ES:BOOK_VALID,1 
+ 19E0  F8                    C	    CLC 
+ 19E1  C3                    C	    RET 
+ 19E2                        C	BF_CLOSE: 
+ 19E2  9D                    C	    POPF 
+ 19E3                        C	BF_ERROR: 
+ 19E3  8E 06 0002 R          C	    MOV ES,RES_SEG 
+ 19E7  26: C6 06 0000 E 01   C	    MOV ES:BOOK_DIRTY,1 
+ 19ED  26: C6 06 0000 E 02   C	    MOV ES:BOOK_IO,2 
+ 19F3  F9                    C	    STC 
+ 19F4  C3                    C	    RET 
+ 19F5                        C	BOOK_FLUSH ENDP 
+			     C	 
+			     C	; /A is started by the launcher after /P. Retur
+				n to DOS on first hide. 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Page     1-29
+
+
+			     C	; /W flushes subsequent changes immediately. /U
+				 also flushes before removal. 
+ 19F5                        C	BOOK_WRITER: 
+ 19F5  A2 181A R             C	    MOV FILE_WATCH,AL 
+ 19F8  E8 0D36 R             C	    CALL FIND_RESIDENT 
+ 19FB  83 3E 0002 R 00       C	    CMP RES_SEG,0 
+ 1A00  75 0B                 C	    JNE BW_FOUND 
+ 1A02  BA 04F6 R             C	    MOV DX,OFFSET MSG_NOTINST 
+ 1A05  E8 0DA0 R             C	    CALL PRINT 
+ 1A08  B0 01                 C	    MOV AL,1 
+ 1A0A  E9 0CCF R             C	    JMP EXIT_CODE 
+ 1A0D                        C	BW_FOUND: 
+ 1A0D  8E 06 0002 R          C	    MOV ES,RES_SEG 
+ 1A11  26: C6 06 0000 E 01   C	    MOV ES:BOOK_IO,1 
+ 1A17                        C	BW_LOOP: 
+ 1A17  E8 1960 R             C	    CALL BOOK_FLUSH 
+ 1A1A  72 30                 C	    JC BOOK_ERROR 
+ 1A1C  80 3E 181A R 41       C	    CMP FILE_WATCH,'A' 
+ 1A21  75 14                 C	    JNE BW_REPORT 
+ 1A23  26: 80 3E 0000 E 00   C	    CMP ES:POP_TICKS,0 
+ 1A29  75 08                 C	    JNE BW_WAIT 
+ 1A2B  26: 80 3E 0000 E 00   C	    CMP ES:VISIBLE,0 
+ 1A31  74 0A                 C	    JE BW_END 
+ 1A33                        C	BW_WAIT: 
+ 1A33  FB                    C	    STI 
+ 1A34  F4                    C	    HLT 
+ 1A35  EB E0                 C	    JMP BW_LOOP 
+ 1A37                        C	BW_REPORT: 
+ 1A37  BA 1856 R             C	    MOV DX,OFFSET FILE_OK 
+ 1A3A  E8 0DA0 R             C	    CALL PRINT 
+ 1A3D                        C	BW_END: 
+ 1A3D  8E 06 0002 R          C	    MOV ES,RES_SEG 
+ 1A41  26: C6 06 0000 E 00   C	    MOV ES:BOOK_IO,0 
+ 1A47  32 C0                 C	    XOR AL,AL 
+ 1A49  E9 0CCF R             C	    JMP EXIT_CODE 
+ 1A4C                        C	BOOK_ERROR: 
+ 1A4C  8E 06 0002 R          C	    MOV ES,RES_SEG 
+ 1A50  26: 80 3E 0000 E 00   C	    CMP ES:VISIBLE,0 
+ 1A56  75 06                 C	    JNE BW_FAIL 
+ 1A58  BA 181B R             C	    MOV DX,OFFSET FILE_BAD 
+ 1A5B  E8 0DA0 R             C	    CALL PRINT 
+ 1A5E                        C	BW_FAIL: 
+ 1A5E  B0 02                 C	    MOV AL,2 
+ 1A60  E9 0CCF R             C	    JMP EXIT_CODE 
+				 
+ 1A63				CODESEG ENDS 
 				    END START 
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
                                                              Symbols-1
 
 
@@ -1261,7 +1681,7 @@ Segments and Groups:
 
                 N a m e         	Length	 Align	Combine Class
 
-CODESEG  . . . . . . . . . . . .  	0CD1	PARA	PUBLIC	'CODE'
+CODESEG  . . . . . . . . . . . .  	1A63	PARA	PUBLIC	'CODE'
 RESEND . . . . . . . . . . . . .  	0000	PARA	PUBLIC	'RES'
 RESSEG . . . . . . . . . . . . .  	0000	PARA	PUBLIC	'RES'
 STACKSEG . . . . . . . . . . . .  	0200	PARA	STACK	'STACK'
@@ -1270,14 +1690,40 @@ Symbols:
 
                 N a m e         	Type	 Value	 Attr
 
+AI_LEVEL . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
+AI_SIDE  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 API_PTR  . . . . . . . . . . . .  	L DWORD	0004	CODESEG
 
-BAD_OPTION . . . . . . . . . . .  	L NEAR	0855	CODESEG
+BAD_OPTION . . . . . . . . . . .  	L NEAR	096C	CODESEG
+BF_CLOSE . . . . . . . . . . . .  	L NEAR	19E2	CODESEG
+BF_COPY  . . . . . . . . . . . .  	L NEAR	196E	CODESEG
+BF_ERROR . . . . . . . . . . . .  	L NEAR	19E3	CODESEG
 BLACK  . . . . . . . . . . . . .  	NUMBER	0008	
 BOARD_BYTES  . . . . . . . . . .  	NUMBER	00E0	
+BOOK_BYTES . . . . . . . . . . .  	NUMBER	0966	
+BOOK_DATA  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
+BOOK_DIRTY . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
+BOOK_ERROR . . . . . . . . . . .  	L NEAR	1A4C	CODESEG
+BOOK_FLUSH . . . . . . . . . . .  	N PROC	1960	CODESEG	Length = 0095
+BOOK_GEN . . . . . . . . . . . .  	V WORD	0000	RESSEG	External
+BOOK_HDR . . . . . . . . . . . .  	L BYTE	0E4F	CODESEG
+BOOK_IO  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
+BOOK_PATH  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
+BOOK_READ  . . . . . . . . . . .  	N PROC	186E	CODESEG	Length = 004F
+BOOK_VALID . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
+BOOK_WRITER  . . . . . . . . . .  	L NEAR	19F5	CODESEG
+BR_END . . . . . . . . . . . . .  	L NEAR	188E	CODESEG
+BR_PATH  . . . . . . . . . . . .  	L NEAR	1898	CODESEG
 BTN_COUNT  . . . . . . . . . . .  	NUMBER	0005	
 BTN_SANDBOX  . . . . . . . . . .  	NUMBER	0003	
+BW_END . . . . . . . . . . . . .  	L NEAR	1A3D	CODESEG
+BW_FAIL  . . . . . . . . . . . .  	L NEAR	1A5E	CODESEG
+BW_FOUND . . . . . . . . . . . .  	L NEAR	1A0D	CODESEG
+BW_LOOP  . . . . . . . . . . . .  	L NEAR	1A17	CODESEG
+BW_REPORT  . . . . . . . . . . .  	L NEAR	1A37	CODESEG
+BW_WAIT  . . . . . . . . . . . .  	L NEAR	1A33	CODESEG
 
+CHECK_HELP . . . . . . . . . . .  	L NEAR	0957	CODESEG
 CLOCK  . . . . . . . . . . . . .  	V WORD	0000	RESSEG	External
 C_BTN  . . . . . . . . . . . . .  	NUMBER	0013	
 C_BTN_HOT  . . . . . . . . . . .  	NUMBER	0014	
@@ -1285,6 +1731,10 @@ C_CHECK  . . . . . . . . . . . .  	NUMBER	000D
 C_DIM  . . . . . . . . . . . . .  	NUMBER	000C	
 C_EDGE . . . . . . . . . . . . .  	NUMBER	0006	
 C_FACE . . . . . . . . . . . . .  	NUMBER	0003	
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Symbols-2
+
+
 C_FACE_CHK . . . . . . . . . . .  	NUMBER	0012	
 C_FACE_HIT . . . . . . . . . . .  	NUMBER	0011	
 C_FACE_SEL . . . . . . . . . . .  	NUMBER	0010	
@@ -1304,38 +1754,60 @@ C_TEXT . . . . . . . . . . . . .  	NUMBER	000B
 C_TRY  . . . . . . . . . . . . .  	NUMBER	0018	
 C_WOOD . . . . . . . . . . . . .  	NUMBER	0001	
 
+DO_WRITER  . . . . . . . . . . .  	L NEAR	0954	CODESEG
+
 END_SQ . . . . . . . . . . . . .  	NUMBER	00BB	
 EV_LEFT  . . . . . . . . . . . .  	NUMBER	0002	
 EV_MOVE  . . . . . . . . . . . .  	NUMBER	0001	
 EV_RIGHT . . . . . . . . . . . .  	NUMBER	0008	
-EXIT_CODE  . . . . . . . . . . .  	L NEAR	0B59	CODESEG
+EXIT_CODE  . . . . . . . . . . .  	L NEAR	0CCF	CODESEG
 
-FEN_OUT  . . . . . . . . . . . .  	L BYTE	001A	CODESEG	Length = 0064
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Symbols-2
-
-
-FIND_RESIDENT  . . . . . . . . .  	N PROC	0BB8	CODESEG	Length = 003F
+FC_LOOP  . . . . . . . . . . . .  	L NEAR	18D5	CODESEG
+FEN_OUT  . . . . . . . . . . . .  	L BYTE	001C	CODESEG	Length = 0064
+FILE_BAD . . . . . . . . . . . .  	L BYTE	181B	CODESEG
+FILE_CHECK . . . . . . . . . . .  	N PROC	18CC	CODESEG	Length = 0011
+FILE_DATA  . . . . . . . . . . .  	L BYTE	0E57	CODESEG	Length = 0966
+FILE_EXTRA . . . . . . . . . . .  	L BYTE	17BD	CODESEG
+FILE_GEN . . . . . . . . . . . .  	L WORD	0E53	CODESEG
+FILE_LOAD  . . . . . . . . . . .  	N PROC	18DD	CODESEG	Length = 0083
+FILE_NAME  . . . . . . . . . . .  	L BYTE	180E	CODESEG
+FILE_OK  . . . . . . . . . . . .  	L BYTE	1856	CODESEG
+FILE_PATH  . . . . . . . . . . .  	L BYTE	17BE	CODESEG	Length = 0050
+FILE_SIZE  . . . . . . . . . . .  	NUMBER	096E	
+FILE_SLOT  . . . . . . . . . . .  	N PROC	18BD	CODESEG	Length = 000F
+FILE_SUM . . . . . . . . . . . .  	L WORD	0E55	CODESEG
+FILE_WATCH . . . . . . . . . . .  	L BYTE	181A	CODESEG
+FIND_RESIDENT  . . . . . . . . .  	N PROC	0D36	CODESEG	Length = 003F
 FIRST_SQ . . . . . . . . . . . .  	NUMBER	0022	
+FL_BOUNDS  . . . . . . . . . . .  	L NEAR	1924	CODESEG
+FL_COPY  . . . . . . . . . . . .  	L NEAR	1947	CODESEG
+FL_RET . . . . . . . . . . . . .  	L NEAR	195F	CODESEG
 FONT16 . . . . . . . . . . . . .  	V DWORD	0000	RESSEG	External
-FR_DONE  . . . . . . . . . . . .  	L NEAR	0BF0	CODESEG
+FR_DONE  . . . . . . . . . . . .  	L NEAR	0D6E	CODESEG
+FS_FIND  . . . . . . . . . . . .  	L NEAR	18C0	CODESEG
+FS_SET . . . . . . . . . . . . .  	L NEAR	18C8	CODESEG
 
 GAME_MODE  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 GAME_ON  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Symbols-3
+
+
 GAME_STATE . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 GLYPH_TAG  . . . . . . . . . . .  	NUMBER	0080	
 
-HAS_MOUSE  . . . . . . . . . . .  	N PROC	0BF7	CODESEG	Length = 002B
-HM_DONE  . . . . . . . . . . . .  	L NEAR	0C1C	CODESEG
-HM_NO  . . . . . . . . . . . . .  	L NEAR	0C1B	CODESEG
+HAS_MOUSE  . . . . . . . . . . .  	N PROC	0D75	CODESEG	Length = 002B
+HM_DONE  . . . . . . . . . . . .  	L NEAR	0D9A	CODESEG
+HM_NO  . . . . . . . . . . . . .  	L NEAR	0D99	CODESEG
 HOTKEY . . . . . . . . . . . . .  	NUMBER	0058	
 
-INSTALL  . . . . . . . . . . . .  	L NEAR	0860	CODESEG
-INS_GO . . . . . . . . . . . . .  	L NEAR	0875	CODESEG
-INS_HOOK . . . . . . . . . . . .  	L NEAR	08A6	CODESEG
-INS_NO_ENV . . . . . . . . . . .  	L NEAR	0910	CODESEG
+INSTALL  . . . . . . . . . . . .  	L NEAR	0977	CODESEG
+INS_GO . . . . . . . . . . . . .  	L NEAR	098C	CODESEG
+INS_HOOK . . . . . . . . . . . .  	L NEAR	09C0	CODESEG
+INS_NO_ENV . . . . . . . . . . .  	L NEAR	0A2A	CODESEG
 
 K_BACKSPACE  . . . . . . . . . .  	NUMBER	000E	
+K_D  . . . . . . . . . . . . . .  	NUMBER	0020	
 K_DOWN . . . . . . . . . . . . .  	NUMBER	0050	
 K_ENTER  . . . . . . . . . . . .  	NUMBER	001C	
 K_ESC  . . . . . . . . . . . . .  	NUMBER	0001	
@@ -1344,6 +1816,7 @@ K_M  . . . . . . . . . . . . . .  	NUMBER	0032
 K_N  . . . . . . . . . . . . . .  	NUMBER	0031	
 K_R  . . . . . . . . . . . . . .  	NUMBER	0013	
 K_RIGHT  . . . . . . . . . . . .  	NUMBER	004D	
+K_S  . . . . . . . . . . . . . .  	NUMBER	001F	
 K_SPACE  . . . . . . . . . . . .  	NUMBER	0039	
 K_T  . . . . . . . . . . . . . .  	NUMBER	0014	
 K_U  . . . . . . . . . . . . . .  	NUMBER	0016	
@@ -1355,88 +1828,97 @@ LAST_TO  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 MAX_PLY  . . . . . . . . . . . .  	NUMBER	0190	
 MODE_AI  . . . . . . . . . . . .  	NUMBER	0001	
 MODE_COUNT . . . . . . . . . . .  	NUMBER	0004	
-MODE_NAME  . . . . . . . . . . .  	L WORD	066D	CODESEG
+MODE_NAME  . . . . . . . . . . .  	L WORD	06E6	CODESEG
 MODE_PUZZLE  . . . . . . . . . .  	NUMBER	0003	
 MODE_REPLAY  . . . . . . . . . .  	NUMBER	0002	
 MODE_TWO . . . . . . . . . . . .  	NUMBER	0000	
-MSG_ALREADY  . . . . . . . . . .  	L BYTE	0462	CODESEG
-MSG_AT . . . . . . . . . . . . .  	L BYTE	05BE	CODESEG
-MSG_BADOPT . . . . . . . . . . .  	L BYTE	0437	CODESEG
-MSG_BANNER . . . . . . . . . . .  	L BYTE	007E	CODESEG
-MSG_BLACK  . . . . . . . . . . .  	L BYTE	0711	CODESEG
-MSG_BLOCKED  . . . . . . . . . .  	L BYTE	04F7	CODESEG
-MSG_BOARD  . . . . . . . . . . .  	L BYTE	05DE	CODESEG
-MSG_CLOCKB . . . . . . . . . . .  	L BYTE	0796	CODESEG
-MSG_CLOCKS . . . . . . . . . . .  	L BYTE	0784	CODESEG
-MSG_CRLF . . . . . . . . . . . .  	L BYTE	0813	CODESEG
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Symbols-3
+MSG_AI_BLACK . . . . . . . . . .  	L BYTE	075D	CODESEG
+MSG_AI_RED . . . . . . . . . . .  	L BYTE	0746	CODESEG
+MSG_ALREADY  . . . . . . . . . .  	L BYTE	04A9	CODESEG
+MSG_AT . . . . . . . . . . . . .  	L BYTE	0605	CODESEG
+MSG_BADOPT . . . . . . . . . . .  	L BYTE	047E	CODESEG
+MSG_BANNER . . . . . . . . . . .  	L BYTE	0080	CODESEG
+MSG_BLACK  . . . . . . . . . . .  	L BYTE	07DD	CODESEG
+MSG_BLOCKED  . . . . . . . . . .  	L BYTE	053E	CODESEG
+MSG_BOARD  . . . . . . . . . . .  	L BYTE	0625	CODESEG
+MSG_CLOCKB . . . . . . . . . . .  	L BYTE	08A2	CODESEG
+MSG_CLOCKS . . . . . . . . . . .  	L BYTE	0890	CODESEG
+MSG_CRLF . . . . . . . . . . . .  	L BYTE	091F	CODESEG
+MSG_FEN  . . . . . . . . . . . .  	L BYTE	0911	CODESEG
+MSG_HELP . . . . . . . . . . . .  	L BYTE	0340	CODESEG
+MSG_HIDDEN . . . . . . . . . . .  	L BYTE	063B	CODESEG
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Symbols-4
 
 
-MSG_FEN  . . . . . . . . . . . .  	L BYTE	0805	CODESEG
-MSG_HELP . . . . . . . . . . . .  	L BYTE	0332	CODESEG
-MSG_HIDDEN . . . . . . . . . . .  	L BYTE	05F4	CODESEG
-MSG_INSTALL  . . . . . . . . . .  	L BYTE	00C3	CODESEG
-MSG_LAST . . . . . . . . . . . .  	L BYTE	076F	CODESEG
-MSG_MD_AI  . . . . . . . . . . .  	L BYTE	0693	CODESEG
-MSG_MD_PUZZLE  . . . . . . . . .  	L BYTE	06C3	CODESEG
-MSG_MD_REPLAY  . . . . . . . . .  	L BYTE	06AA	CODESEG
-MSG_MD_TWO . . . . . . . . . . .  	L BYTE	0675	CODESEG
-MSG_MODE . . . . . . . . . . . .  	L BYTE	0630	CODESEG
-MSG_MOUSE  . . . . . . . . . . .  	L BYTE	079F	CODESEG
-MSG_MOVES  . . . . . . . . . . .  	L BYTE	0719	CODESEG
-MSG_M_NO . . . . . . . . . . . .  	L BYTE	07E2	CODESEG
-MSG_M_YES  . . . . . . . . . . .  	L BYTE	07AD	CODESEG
-MSG_NOFREE . . . . . . . . . . .  	L BYTE	0584	CODESEG
-MSG_NOGAME . . . . . . . . . . .  	L BYTE	063E	CODESEG
-MSG_NONE . . . . . . . . . . . .  	L BYTE	077D	CODESEG
-MSG_NOTINST  . . . . . . . . . .  	L BYTE	04AF	CODESEG
-MSG_RED  . . . . . . . . . . . .  	L BYTE	070B	CODESEG
-MSG_REMOVED  . . . . . . . . . .  	L BYTE	0543	CODESEG
-MSG_SANDBOX  . . . . . . . . . .  	L BYTE	06D7	CODESEG
-MSG_SB_NO  . . . . . . . . . . .  	L BYTE	06E5	CODESEG
-MSG_SB_YES . . . . . . . . . . .  	L BYTE	06EA	CODESEG
-MSG_SC_GAME  . . . . . . . . . .  	L BYTE	0605	CODESEG
-MSG_SC_HELP  . . . . . . . . . .  	L BYTE	0624	CODESEG
-MSG_SC_MENU  . . . . . . . . . .  	L BYTE	060C	CODESEG
-MSG_SC_MODES . . . . . . . . . .  	L BYTE	0618	CODESEG
-MSG_SHOWN  . . . . . . . . . . .  	L BYTE	05EC	CODESEG
-MSG_STATE  . . . . . . . . . . .  	L BYTE	0727	CODESEG
-MSG_S_CHECK  . . . . . . . . . .  	L BYTE	073F	CODESEG
-MSG_S_MATE . . . . . . . . . . .  	L BYTE	0747	CODESEG
-MSG_S_PLAY . . . . . . . . . . .  	L BYTE	0735	CODESEG
-MSG_S_STALE  . . . . . . . . . .  	L BYTE	0753	CODESEG
-MSG_TOMOVE . . . . . . . . . . .  	L BYTE	06FD	CODESEG
+MSG_INSTALL  . . . . . . . . . .  	L BYTE	00C5	CODESEG
+MSG_LAST . . . . . . . . . . . .  	L BYTE	087B	CODESEG
+MSG_LV_ADV . . . . . . . . . . .  	L BYTE	073B	CODESEG
+MSG_LV_BEG . . . . . . . . . . .  	L BYTE	0721	CODESEG
+MSG_LV_INT . . . . . . . . . . .  	L BYTE	072C	CODESEG
+MSG_MD_AI  . . . . . . . . . . .  	L BYTE	070C	CODESEG
+MSG_MD_PUZZLE  . . . . . . . . .  	L BYTE	078F	CODESEG
+MSG_MD_REPLAY  . . . . . . . . .  	L BYTE	0776	CODESEG
+MSG_MD_TWO . . . . . . . . . . .  	L BYTE	06EE	CODESEG
+MSG_MODE . . . . . . . . . . . .  	L BYTE	06A9	CODESEG
+MSG_MOUSE  . . . . . . . . . . .  	L BYTE	08AB	CODESEG
+MSG_MOVES  . . . . . . . . . . .  	L BYTE	07E5	CODESEG
+MSG_M_NO . . . . . . . . . . . .  	L BYTE	08EE	CODESEG
+MSG_M_YES  . . . . . . . . . . .  	L BYTE	08B9	CODESEG
+MSG_NOFREE . . . . . . . . . . .  	L BYTE	05CB	CODESEG
+MSG_NOGAME . . . . . . . . . . .  	L BYTE	06B7	CODESEG
+MSG_NONE . . . . . . . . . . . .  	L BYTE	0889	CODESEG
+MSG_NOTINST  . . . . . . . . . .  	L BYTE	04F6	CODESEG
+MSG_RED  . . . . . . . . . . . .  	L BYTE	07D7	CODESEG
+MSG_REMOVED  . . . . . . . . . .  	L BYTE	058A	CODESEG
+MSG_SANDBOX  . . . . . . . . . .  	L BYTE	07A3	CODESEG
+MSG_SB_NO  . . . . . . . . . . .  	L BYTE	07B1	CODESEG
+MSG_SB_YES . . . . . . . . . . .  	L BYTE	07B6	CODESEG
+MSG_SC_AI  . . . . . . . . . . .  	L BYTE	068B	CODESEG
+MSG_SC_BOOK  . . . . . . . . . .  	L BYTE	0652	CODESEG
+MSG_SC_GAME  . . . . . . . . . .  	L BYTE	0660	CODESEG
+MSG_SC_HELP  . . . . . . . . . .  	L BYTE	067F	CODESEG
+MSG_SC_MENU  . . . . . . . . . .  	L BYTE	0667	CODESEG
+MSG_SC_MODES . . . . . . . . . .  	L BYTE	0673	CODESEG
+MSG_SHOWN  . . . . . . . . . . .  	L BYTE	0633	CODESEG
+MSG_STATE  . . . . . . . . . . .  	L BYTE	07F3	CODESEG
+MSG_S_BLONG  . . . . . . . . . .  	L BYTE	083E	CODESEG
+MSG_S_CHECK  . . . . . . . . . .  	L BYTE	080B	CODESEG
+MSG_S_MATE . . . . . . . . . . .  	L BYTE	0813	CODESEG
+MSG_S_PLAY . . . . . . . . . . .  	L BYTE	0801	CODESEG
+MSG_S_RLONG  . . . . . . . . . .  	L BYTE	081F	CODESEG
+MSG_S_STALE  . . . . . . . . . .  	L BYTE	085F	CODESEG
+MSG_TOMOVE . . . . . . . . . . .  	L BYTE	07C9	CODESEG
 
 NEW_INT1C  . . . . . . . . . . .  	L FAR 	0000	RESSEG	External
 NEW_INT9 . . . . . . . . . . . .  	L FAR 	0000	RESSEG	External
-NOT_P  . . . . . . . . . . . . .  	L NEAR	0840	CODESEG
-NOT_S  . . . . . . . . . . . . .  	L NEAR	0835	CODESEG
-NOT_U  . . . . . . . . . . . . .  	L NEAR	082E	CODESEG
+NOT_P  . . . . . . . . . . . . .  	L NEAR	094C	CODESEG
+NOT_S  . . . . . . . . . . . . .  	L NEAR	0941	CODESEG
+NOT_U  . . . . . . . . . . . . .  	L NEAR	093A	CODESEG
 NO_SQ  . . . . . . . . . . . . .  	NUMBER	0000	
 
 OFFBOARD . . . . . . . . . . . .  	NUMBER	00FF	
 OLD_INT1C  . . . . . . . . . . .  	V DWORD	0000	RESSEG	External
 OLD_INT9 . . . . . . . . . . . .  	V DWORD	0000	RESSEG	External
 
-PD_DIGIT . . . . . . . . . . . .  	L NEAR	0C47	CODESEG
-PD_DIVIDE  . . . . . . . . . . .  	L NEAR	0C3D	CODESEG
-PH_NEXT  . . . . . . . . . . . .  	L NEAR	0C5C	CODESEG
-PH_OUT . . . . . . . . . . . . .  	L NEAR	0C6E	CODESEG
+PD_DIGIT . . . . . . . . . . . .  	L NEAR	0DC5	CODESEG
+PD_DIVIDE  . . . . . . . . . . .  	L NEAR	0DBB	CODESEG
+PH_NEXT  . . . . . . . . . . . .  	L NEAR	0DDA	CODESEG
+PH_OUT . . . . . . . . . . . . .  	L NEAR	0DEC	CODESEG
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Symbols-5
+
+
 PLY  . . . . . . . . . . . . . .  	V WORD	0000	RESSEG	External
 POP_AT_ONCE  . . . . . . . . . .  	L BYTE	0008	CODESEG
 POP_DELAY  . . . . . . . . . . .  	NUMBER	0009	
 POP_TICKS  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Symbols-4
-
-
-PRINT  . . . . . . . . . . . . .  	N PROC	0C22	CODESEG	Length = 0007
-PRINT_CHAR . . . . . . . . . . .  	N PROC	0C29	CODESEG	Length = 000B
-PRINT_CLOCK  . . . . . . . . . .  	N PROC	0C92	CODESEG	Length = 003F
-PRINT_DEC  . . . . . . . . . . .  	N PROC	0C34	CODESEG	Length = 0020
-PRINT_HEX4 . . . . . . . . . . .  	N PROC	0C54	CODESEG	Length = 0023
-PRINT_SQUARE . . . . . . . . . .  	N PROC	0C77	CODESEG	Length = 001B
+PRINT  . . . . . . . . . . . . .  	N PROC	0DA0	CODESEG	Length = 0007
+PRINT_CHAR . . . . . . . . . . .  	N PROC	0DA7	CODESEG	Length = 000B
+PRINT_CLOCK  . . . . . . . . . .  	N PROC	0E10	CODESEG	Length = 003F
+PRINT_DEC  . . . . . . . . . . .  	N PROC	0DB2	CODESEG	Length = 0020
+PRINT_HEX4 . . . . . . . . . . .  	N PROC	0DD2	CODESEG	Length = 0023
+PRINT_SQUARE . . . . . . . . . .  	N PROC	0DF5	CODESEG	Length = 001B
 PSP_SEG  . . . . . . . . . . . .  	L WORD	0000	CODESEG
 P_ADVISOR  . . . . . . . . . . .  	NUMBER	0002	
 P_CANNON . . . . . . . . . . . .  	NUMBER	0006	
@@ -1446,83 +1928,101 @@ P_KING . . . . . . . . . . . . .  	NUMBER	0001
 P_PAWN . . . . . . . . . . . . .  	NUMBER	0007	
 P_ROOK . . . . . . . . . . . . .  	NUMBER	0005	
 
-READ_OPTION  . . . . . . . . . .  	N PROC	0B5D	CODESEG	Length = 005B
+READ_OPTION  . . . . . . . . . .  	N PROC	0CD3	CODESEG	Length = 0063
 RES_API  . . . . . . . . . . . .  	L FAR 	0000	RESSEG	External
 RES_SEG  . . . . . . . . . . . .  	L WORD	0002	CODESEG
-RO_BAD . . . . . . . . . . . . .  	L NEAR	0BAE	CODESEG
-RO_DONE  . . . . . . . . . . . .  	L NEAR	0BB4	CODESEG
-RO_LETTER  . . . . . . . . . . .  	L NEAR	0B87	CODESEG
-RO_NONE  . . . . . . . . . . . .  	L NEAR	0BB2	CODESEG
-RO_SKIP  . . . . . . . . . . . .  	L NEAR	0B6E	CODESEG
-RO_UPPER . . . . . . . . . . . .  	L NEAR	0B96	CODESEG
+RO_BAD . . . . . . . . . . . . .  	L NEAR	0D2C	CODESEG
+RO_DONE  . . . . . . . . . . . .  	L NEAR	0D32	CODESEG
+RO_LETTER  . . . . . . . . . . .  	L NEAR	0CFD	CODESEG
+RO_NONE  . . . . . . . . . . . .  	L NEAR	0D30	CODESEG
+RO_SKIP  . . . . . . . . . . . .  	L NEAR	0CE4	CODESEG
+RO_UPPER . . . . . . . . . . . .  	L NEAR	0D0C	CODESEG
 
 SANDBOX  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 SB_START . . . . . . . . . . . .  	V WORD	0000	RESSEG	External
 SCREEN . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
-SCREEN_NAME  . . . . . . . . . .  	L WORD	05FD	CODESEG
+SCREEN_NAME  . . . . . . . . . .  	L WORD	0644	CODESEG
+SCR_AI . . . . . . . . . . . . .  	NUMBER	0004	
+SCR_BOOK . . . . . . . . . . . .  	NUMBER	0005	
 SCR_GAME . . . . . . . . . . . .  	NUMBER	0000	
 SCR_HELP . . . . . . . . . . . .  	NUMBER	0003	
 SCR_MENU . . . . . . . . . . . .  	NUMBER	0001	
 SCR_MODES  . . . . . . . . . . .  	NUMBER	0002	
+SCR_SLOT . . . . . . . . . . . .  	NUMBER	0006	
 SIDE . . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 SIGNATURE  . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
+SLOT_BYTES . . . . . . . . . . .  	NUMBER	0322	
 SQ_BHALF . . . . . . . . . . . .  	NUMBER	0010	
 SQ_BPALACE . . . . . . . . . . .  	NUMBER	0004	
 SQ_ON  . . . . . . . . . . . . .  	NUMBER	0001	
 SQ_RHALF . . . . . . . . . . . .  	NUMBER	0008	
 SQ_RPALACE . . . . . . . . . . .  	NUMBER	0002	
-START  . . . . . . . . . . . . .  	L NEAR	0816	CODESEG
-STATUS . . . . . . . . . . . . .  	L NEAR	0995	CODESEG
+START  . . . . . . . . . . . . .  	L NEAR	0922	CODESEG
+STATUS . . . . . . . . . . . . .  	L NEAR	0AB7	CODESEG
+ST_AISIDE  . . . . . . . . . . .  	L BYTE	000F	CODESEG
+ST_BLK_LONG  . . . . . . . . . .  	NUMBER	0005	
 ST_CHECK . . . . . . . . . . . .  	NUMBER	0001	
-ST_CLOCK . . . . . . . . . . . .  	L WORD	0016	CODESEG
-ST_FEN . . . . . . . . . . . . .  	L NEAR	0B41	CODESEG
-ST_FEN_END . . . . . . . . . . .  	L NEAR	0B4E	CODESEG
-ST_FOUND . . . . . . . . . . . .  	L NEAR	09AA	CODESEG
-ST_FROM  . . . . . . . . . . . .  	L BYTE	0012	CODESEG
+ST_CLOCK . . . . . . . . . . . .  	L WORD	0018	CODESEG
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Symbols-6
+
+
+ST_FEN . . . . . . . . . . . . .  	L NEAR	0CB7	CODESEG
+ST_FEN_END . . . . . . . . . . .  	L NEAR	0CC4	CODESEG
+ST_FOUND . . . . . . . . . . . .  	L NEAR	0ACC	CODESEG
+ST_FROM  . . . . . . . . . . . .  	L BYTE	0014	CODESEG
 ST_GAME_ON . . . . . . . . . . .  	L BYTE	000B	CODESEG
+ST_LEVEL . . . . . . . . . . . .  	L BYTE	000E	CODESEG
 ST_MATE  . . . . . . . . . . . .  	NUMBER	0002	
 ST_MODE  . . . . . . . . . . . .  	L BYTE	000C	CODESEG
-ST_P1  . . . . . . . . . . . . .  	L NEAR	0A4F	CODESEG
-ST_P1M . . . . . . . . . . . . .  	L NEAR	0A6E	CODESEG
-ST_P1S . . . . . . . . . . . . .  	L NEAR	0A90	CODESEG
-Microsoft (R) Macro Assembler Version 5.00                  12/9/26 18:26:38
-                                                             Symbols-5
-
-
-ST_P2  . . . . . . . . . . . . .  	L NEAR	0AA6	CODESEG
-ST_P3  . . . . . . . . . . . . .  	L NEAR	0ACE	CODESEG
-ST_P4  . . . . . . . . . . . . .  	L NEAR	0AD5	CODESEG
-ST_P5  . . . . . . . . . . . . .  	L NEAR	0ADC	CODESEG
-ST_P6  . . . . . . . . . . . . .  	L NEAR	0AF4	CODESEG
-ST_P7  . . . . . . . . . . . . .  	L NEAR	0B06	CODESEG
-ST_P8  . . . . . . . . . . . . .  	L NEAR	0B35	CODESEG
+ST_NOT_RED . . . . . . . . . . .  	L NEAR	0C4B	CODESEG
+ST_P1  . . . . . . . . . . . . .  	L NEAR	0B7F	CODESEG
+ST_P1A . . . . . . . . . . . . .  	L NEAR	0BD9	CODESEG
+ST_P1C . . . . . . . . . . . . .  	L NEAR	0BD6	CODESEG
+ST_P1L . . . . . . . . . . . . .  	L NEAR	0BC6	CODESEG
+ST_P1M . . . . . . . . . . . . .  	L NEAR	0B9E	CODESEG
+ST_P1S . . . . . . . . . . . . .  	L NEAR	0BF8	CODESEG
+ST_P2  . . . . . . . . . . . . .  	L NEAR	0C0E	CODESEG
+ST_P3  . . . . . . . . . . . . .  	L NEAR	0C36	CODESEG
+ST_P4  . . . . . . . . . . . . .  	L NEAR	0C3D	CODESEG
+ST_P5  . . . . . . . . . . . . .  	L NEAR	0C44	CODESEG
+ST_P6  . . . . . . . . . . . . .  	L NEAR	0C6A	CODESEG
+ST_P7  . . . . . . . . . . . . .  	L NEAR	0C7C	CODESEG
+ST_P8  . . . . . . . . . . . . .  	L NEAR	0CAB	CODESEG
 ST_PLAY  . . . . . . . . . . . .  	NUMBER	0000	
-ST_PLY . . . . . . . . . . . . .  	L WORD	0014	CODESEG
+ST_PLY . . . . . . . . . . . . .  	L WORD	0016	CODESEG
+ST_PRINT_STATE . . . . . . . . .  	L NEAR	0C52	CODESEG
+ST_RED_LONG  . . . . . . . . . .  	NUMBER	0004	
 ST_SANDBOX . . . . . . . . . . .  	L BYTE	000D	CODESEG
 ST_SCREEN  . . . . . . . . . . .  	L BYTE	000A	CODESEG
-ST_SIDE  . . . . . . . . . . . .  	L BYTE	0010	CODESEG
+ST_SIDE  . . . . . . . . . . . .  	L BYTE	0012	CODESEG
 ST_STALE . . . . . . . . . . . .  	NUMBER	0003	
-ST_STATE . . . . . . . . . . . .  	L BYTE	0011	CODESEG
-ST_TO  . . . . . . . . . . . . .  	L BYTE	0013	CODESEG
-ST_TRIED . . . . . . . . . . . .  	L WORD	000E	CODESEG
+ST_STATE . . . . . . . . . . . .  	L BYTE	0013	CODESEG
+ST_TO  . . . . . . . . . . . . .  	L BYTE	0015	CODESEG
+ST_TRIED . . . . . . . . . . . .  	L WORD	0010	CODESEG
 ST_VISIBLE . . . . . . . . . . .  	L BYTE	0009	CODESEG
 
-UNINSTALL  . . . . . . . . . . .  	L NEAR	091C	CODESEG
-UN_BLOCKED . . . . . . . . . . .  	L NEAR	0944	CODESEG
-UN_FOUND . . . . . . . . . . . .  	L NEAR	0931	CODESEG
-UN_GO  . . . . . . . . . . . . .  	L NEAR	094F	CODESEG
-UN_NOFREE  . . . . . . . . . . .  	L NEAR	098A	CODESEG
+UNINSTALL  . . . . . . . . . . .  	L NEAR	0A36	CODESEG
+UN_BLOCKED . . . . . . . . . . .  	L NEAR	0A5E	CODESEG
+UN_FOUND . . . . . . . . . . . .  	L NEAR	0A4B	CODESEG
+UN_GO  . . . . . . . . . . . . .  	L NEAR	0A69	CODESEG
+UN_NOFREE  . . . . . . . . . . .  	L NEAR	0AAC	CODESEG
+UN_SAVED . . . . . . . . . . . .  	L NEAR	0A71	CODESEG
 
 VISIBLE  . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 
 @FILENAME  . . . . . . . . . . .  	TEXT  YJMAIN		
 
+Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:54:57
+                                                             Symbols-7
 
-    801 Source  Lines
-    802 Total   Lines
-    220 Symbols
 
-  50920 + 389816 Bytes symbol space free
+
+   1120 Source  Lines
+   1122 Total   Lines
+    291 Symbols
+
+  50918 + 389818 Bytes symbol space free
 
       0 Warning Errors
       0 Severe  Errors

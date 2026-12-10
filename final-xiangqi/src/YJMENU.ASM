@@ -1,9 +1,10 @@
-; YJMENU.ASM - the screens around the game: main menu, mode list and help
-; page.  Each fills the whole mode 13H screen and works by keyboard and
-; mouse like the board does.
+; YJMENU.ASM - the screens around the game: main menu, mode list, levels
+; against the computer and help page.  Each fills the whole mode 13H
+; screen and works by keyboard and mouse like the board does.
 ;
 ;   main menu   Continue, New game, Help, Hide
 ;   mode list   Two players, Computer, Replay, Endgames, Back
+;   computer    Difficulty, side, Start, Back
 ;   help page   keys and mouse buttons, Back
 ;
 ; The first F12 after installing opens the main menu.  Once a game has
@@ -12,11 +13,12 @@
 ; a menu is up.
 ;
 ; Every game mode has a fixed number (MODE_ in YJDEFS.INC) and its own
-; line in MODE_ITEMS.  So far only two players at one keyboard can be
-; played.  The other lines are reserved: their start routine is 0, so they
-; are drawn dimmed with the tag "coming" and choosing one only says so.  A
-; new mode needs its start routine in its line, nothing else here.  The
-; sandbox is no mode of its own: it is opened from the board (YJKEY.ASM).
+; line in MODE_ITEMS.  Two players, the computer and saved games (the
+; shelf in YJSHELF.INC) can be played.  The endgame line is reserved: its
+; start routine is 0, so it is drawn dimmed with the tag "coming" and
+; choosing it only says so.  A new mode needs its start routine in its
+; line, nothing else here.  The sandbox is no mode of its own: it is
+; opened from the board (YJKEY.ASM).
     INCLUDE YJDEFS.INC
     INCLUDE YJGLYPH.INC
 
@@ -39,6 +41,7 @@ RESSEG SEGMENT PARA PUBLIC 'RES'
     EXTRN DRAW_TEXT:NEAR,TEXT_WIDTH:NEAR,GLYPH:NEAR,BIG_GLYPH:NEAR
     EXTRN DISC:NEAR,DISC_RIM:BYTE,DISC_FACE:BYTE
     EXTRN SANDBOX:BYTE,SB_START:WORD
+    EXTRN AI_LEVEL:BYTE,AI_SIDE:BYTE
     PUBLIC SCREEN,GAME_ON,GAME_MODE,LIST_SEL,MENU_MSG,MENU_CONFIRM
     PUBLIC POPUP_SCREEN,OPEN_MENU,REDRAW_SCREEN,MENU_KEY,MENU_MOUSE
 
@@ -65,6 +68,19 @@ T_PUZZLE    DB GLYPH_TAG+G_CAN,GLYPH_TAG+G_JU,GLYPH_TAG+G_CHUANG,GLYPH_TAG+G_GUA
 T_SANDBOX   DB GLYPH_TAG+G_TUI_P,GLYPH_TAG+G_YAN,GLYPH_TAG+G_SHA_S,GLYPH_TAG+G_PAN,0
 T_BACK      DB GLYPH_TAG+G_FAN,GLYPH_TAG+G_HUI_B,0
 T_SOON      DB GLYPH_TAG+G_DAI,GLYPH_TAG+G_KAI,GLYPH_TAG+G_FANG_F,0
+ ; Settings use item numbers, separate from the live game until Start.
+PICK_LEVEL  DB 2
+PICK_SIDE   DB 4
+T_DIFFICULT DB GLYPH_TAG+G_NAN,GLYPH_TAG+G_DU,0
+T_COLOUR    DB GLYPH_TAG+G_ZHI,GLYPH_TAG+G_ZI,0
+T_AS_RED    DB GLYPH_TAG+G_HONG,GLYPH_TAG+G_FANG,' ',GLYPH_TAG+G_XIAN,GLYPH_TAG+G_ZOU,0
+T_AS_BLACK  DB GLYPH_TAG+G_HEI,GLYPH_TAG+G_FANG,' ',GLYPH_TAG+G_HOU,GLYPH_TAG+G_ZOU,0
+T_START     DB GLYPH_TAG+G_KAI,GLYPH_TAG+G_SHI,GLYPH_TAG+G_DUI,GLYPH_TAG+G_YI,0
+T_AIHINT    DB 18H,19H,' ',GLYPH_TAG+G_XUAN,GLYPH_TAG+G_ZE,'   ',1BH,1AH,' ',GLYPH_TAG+G_YI_M,GLYPH_TAG+G_DONG,'   Enter ',GLYPH_TAG+G_KAI,GLYPH_TAG+G_JU,0
+T_LEVEL     DW T_BEGINNER,T_INTERMED,T_ADVANCED
+T_ADVANCED  DB ' ',GLYPH_TAG+G_GAO,GLYPH_TAG+G_JI_J,0
+T_BEGINNER  DB ' ',GLYPH_TAG+G_CHU_B,GLYPH_TAG+G_JI_J,0
+T_INTERMED  DB ' ',GLYPH_TAG+G_ZHONG,GLYPH_TAG+G_JI_J,0
 T_ESC       DB 'Esc',0
 T_F12       DB 'F12',0
 T_ARROW     DB 10H,0
@@ -109,17 +125,27 @@ MAIN_ITEMS  DW 90,88,229,105,   T_CONTINUE,T_ESC,ACT_RESUME,IT_GAME
             DW 90,154,229,171,  T_HIDE,T_F12,BOARD_HIDE,0
 ; One line per game mode, in MODE_ order, then Back.
 MODE_ITEMS  DW 90,52,229,69,    T_TWO,0,START_TWO,0         ; MODE_TWO
-            DW 90,74,229,91,    T_AI,T_SOON,0,0             ; MODE_AI
-            DW 90,96,229,113,   T_REPLAY,T_SOON,0,0         ; MODE_REPLAY
+            DW 90,74,229,91,    T_AI,0,ACT_AI,0             ; MODE_AI
+            DW 90,96,229,113,   T_REPLAY,0,OPEN_BOOK,0         ; MODE_REPLAY
             DW 90,118,229,135,  T_PUZZLE,T_SOON,0,0         ; MODE_PUZZLE
             DW 90,140,229,157,  T_BACK,T_ESC,ACT_MAIN,0
 HELP_ITEMS  DW 112,176,207,193, T_BACK,T_ESC,ACT_MAIN,0
+AI_ITEMS    DW 82,49,145,70,    T_BEGINNER+1,0,AI_PICK,0
+            DW 151,49,214,70,   T_INTERMED+1,0,AI_PICK,0
+            DW 220,49,283,70,   T_ADVANCED+1,0,AI_PICK,0
+            DW 82,86,179,107,   T_AS_RED,0,AI_PICK,0
+            DW 186,86,283,107,  T_AS_BLACK,0,AI_PICK,0
+            DW 36,134,178,155,  T_START,T_ENTER,START_AI,0
+            DW 186,134,283,155, T_BACK,T_ESC,ACT_TO_MODES,0
 
 ; Per list screen, SCR_MENU first: items, number of items, the routine
 ; that draws the rest of the screen, what Esc and the right button do.
 LISTS       DW MAIN_ITEMS,4,DRAW_MAIN_BG,ACT_RESUME
             DW MODE_ITEMS,MODE_COUNT+1,DRAW_MODES_BG,ACT_MAIN
             DW HELP_ITEMS,1,DRAW_HELP_BG,ACT_MAIN
+            DW AI_ITEMS,7,DRAW_AI_BG,ACT_TO_MODES
+            DW BOOK_ITEMS,4,BOOK_BG,BOOK_BACK
+            DW SLOT_ITEMS,4,SLOT_BG,OPEN_BOOK
 
 ; Help page text: x, y, colour, string; 0 ends.
 HELP_TEXT   DW 28,36,C_RTEXT,T_KEYBOARD,    184,36,C_RTEXT,T_MOUSE
@@ -182,6 +208,44 @@ REDRAW_SCREEN ENDP
 ; round the list, Enter and Space run the item, Esc goes back.  On the
 ; help page every key goes back.
 MENU_KEY PROC NEAR
+    CMP SCREEN,SCR_SLOT
+    JNE MK_READ_BOOK
+    MOV BL,2
+    CMP AL,K_S
+    JE MK_DIRECT
+    INC BL
+    CMP AL,K_D
+    JNE MK_NOT_BOOK
+MK_DIRECT:
+    MOV AL,BL
+    CALL SELECT_ITEM
+    JMP RUN_ITEM
+MK_READ_BOOK:
+    CMP SCREEN,SCR_BOOK
+    JNE MK_NOT_BOOK
+    CMP AL,K_S
+    JE MK_SAVE
+    CMP AL,K_D
+    JNE MK_NOT_BOOK
+    MOV AH,3
+    JMP SHORT MK_SHORTCUT
+MK_SAVE:
+    MOV AH,2
+MK_SHORTCUT:
+    CMP LIST_SEL,3
+    JA MK_NOT_BOOK
+    MOV AL,LIST_SEL
+    MOV BOOK_ID,AL
+    MOV SCREEN,SCR_SLOT
+    MOV AL,AH
+    CALL SHOW_LIST
+    MOV AL,LIST_SEL
+    JMP RUN_ITEM
+MK_NOT_BOOK:
+    CMP SCREEN,SCR_AI
+    JNE MK_LIST
+    JMP AI_KEY
+MK_LIST:
     CMP SCREEN,SCR_HELP
     JE MK_ESC
     CALL LIST_INFO
@@ -431,21 +495,148 @@ SHOW_LIST PROC NEAR
     JMP DRAW_LIST
 SHOW_LIST ENDP
 
+ACT_AI PROC NEAR                    ; Computer: levels and sides
+    MOV SCREEN,SCR_AI
+    MOV AL,PICK_LEVEL
+    JMP SHOW_LIST
+ACT_AI ENDP
+
+ACT_TO_MODES PROC NEAR              ; Back from there: the mode list
+    MOV SCREEN,SCR_MODES
+    MOV AL,MODE_AI+1
+    JMP SHOW_LIST
+ACT_TO_MODES ENDP
+
 ; Two players.  During an unfinished game the first choice only asks.
 START_TWO PROC NEAR
+    CALL ASK_FIRST
+    JC STW_RET
+    MOV AL,MODE_TWO
+    JMP BEGIN_GAME
+STW_RET:
+    RET
+START_TWO ENDP
+
+ ; Arrow keys change a choice immediately. Hover alone only moves focus.
+AI_KEY PROC NEAR
+    MOV BL,LIST_SEL
+    CMP AL,K_ESC
+    JNE AK_TEST
+    JMP ACT_TO_MODES
+AK_TEST:
+    CMP AL,K_ENTER
+    JE AK_GO
+    CMP AL,K_SPACE
+    JE AK_GO
+    CMP AL,K_UP
+    JE AK_UP
+    CMP AL,K_DOWN
+    JE AK_DOWN
+    CMP AL,K_LEFT
+    JE AK_LEFT
+    CMP AL,K_RIGHT
+    JNE AK_RET
+    MOV AL,BL
+    XOR AH,AH
+    MOV SI,AX
+    MOV AL,NEXT_OPTION[SI-1]
+    JMP SHORT AK_CHOOSE
+AK_LEFT:
+    MOV AL,BL
+    XOR AH,AH
+    MOV SI,AX
+    MOV AL,PREV_OPTION[SI-1]
+AK_CHOOSE:
+    CALL SELECT_ITEM
+    CMP AL,5
+    JA AK_RET
+    JMP AI_PICK
+AK_GO:
+    CMP BL,7
+    JNE AK_START
+    JMP ACT_TO_MODES
+AK_START:
+    JMP START_AI
+AK_UP:
+    MOV AL,7
+    CMP BL,3
+    JBE AK_FOCUS
+    MOV AL,PICK_LEVEL
+    CMP BL,5
+    JBE AK_FOCUS
+    MOV AL,PICK_SIDE
+    JMP SHORT AK_FOCUS
+AK_DOWN:
+    MOV AL,PICK_SIDE
+    CMP BL,3
+    JBE AK_FOCUS
+    MOV AL,6
+    CMP BL,5
+    JBE AK_FOCUS
+    MOV AL,PICK_LEVEL
+AK_FOCUS:
+    JMP SELECT_ITEM
+AK_RET:
+    RET
+AI_KEY ENDP
+NEXT_OPTION DB 2,3,1,5,4,7,6
+PREV_OPTION DB 3,1,2,5,4,7,6
+
+AI_PICK PROC NEAR
+    CMP AL,3
+    JA AP_SIDE
+    XCHG AL,PICK_LEVEL
+    JMP SHORT AP_PAINT
+AP_SIDE:
+    XCHG AL,PICK_SIDE
+AP_PAINT:
+    CALL DRAW_ITEM
+    MOV AL,LIST_SEL
+    CALL DRAW_ITEM
+    RET
+AI_PICK ENDP
+
+START_AI PROC NEAR
+    CALL ASK_FIRST
+    JC SAI_RET
+    MOV AL,PICK_LEVEL
+    DEC AL
+    MOV AI_LEVEL,AL
+    MOV AI_SIDE,BLACK
+    CMP PICK_SIDE,4
+    JE SAI_SIDE
+    MOV AI_SIDE,0
+SAI_SIDE:
+    MOV AL,MODE_AI
+    JMP BEGIN_GAME
+SAI_RET:
+    RET
+START_AI ENDP
+
+; CF = 1 when a new game would end an unfinished one and this is the
+; first time it was chosen: the footer asks for a second choice.
+ASK_FIRST PROC NEAR
     CMP MENU_CONFIRM,0
-    JNE STW_GO
+    JNE AF_GO
     CMP GAME_ON,0
-    JE STW_GO
+    JE AF_GO
     CMP PLY,0
-    JE STW_GO
+    JE AF_GO
     CMP GAME_STATE,ST_MATE
-    JAE STW_GO
+    JAE AF_GO
     MOV MENU_CONFIRM,1
     MOV MENU_MSG,MSG_CONFIRM
-    JMP DRAW_FOOTER
-STW_GO:
-    MOV GAME_MODE,MODE_TWO
+    CALL DRAW_FOOTER
+    STC
+    RET
+AF_GO:
+    CLC
+    RET
+ASK_FIRST ENDP
+
+; AL = mode: a new game in that mode, on the board.
+BEGIN_GAME PROC NEAR
+    MOV GAME_MODE,AL
     MOV GAME_ON,1
     MOV SCREEN,SCR_GAME
     MOV MENU_CONFIRM,0
@@ -454,7 +645,7 @@ STW_GO:
     CALL DRAW_ALL
     MOV SI,OFFSET SND_POP
     JMP SOUND_START
-START_TWO ENDP
+BEGIN_GAME ENDP
 
 BAD_SOUND PROC NEAR
     MOV SI,OFFSET SND_BAD
@@ -616,27 +807,55 @@ TITLE_PIECE PROC NEAR
 TITLE_PIECE ENDP
 
 DRAW_MODES_BG PROC NEAR             ; "choose a mode" and a line
+    PUSH SI
+    MOV SI,OFFSET T_MODES
+    CALL LIST_TITLE
+    POP SI
+    RET
+DRAW_MODES_BG ENDP
+
+DRAW_AI_BG PROC NEAR                ; "against the computer" and a line
+    PUSH SI
+    MOV SI,OFFSET T_AI
+    CALL LIST_TITLE
+    MOV AX,36
+    MOV DX,52
+    MOV CL,C_TEXT
+    MOV SI,OFFSET T_DIFFICULT
+    CALL DRAW_TEXT
+    MOV AX,36
+    MOV DX,89
+    MOV SI,OFFSET T_COLOUR
+    CALL DRAW_TEXT
+    MOV AX,36
+    MOV BX,283
+    MOV DX,120
+    MOV CL,C_DIM
+    CALL HLINE
+    POP SI
+    RET
+DRAW_AI_BG ENDP
+
+; SI -> title of a list screen: centred in gold, a line below it.
+LIST_TITLE PROC NEAR
     PUSH AX
     PUSH BX
     PUSH CX
     PUSH DX
-    PUSH SI
     MOV DX,10
     MOV CL,C_GOLD
-    MOV SI,OFFSET T_MODES
     CALL CENTRE_X
     MOV AX,40
     MOV BX,279
     MOV DX,30
     MOV CL,C_DIM
     CALL HLINE
-    POP SI
     POP DX
     POP CX
     POP BX
     POP AX
     RET
-DRAW_MODES_BG ENDP
+LIST_TITLE ENDP
 
 ; Help: keyboard on the left, mouse and menu keys on the right.
 DRAW_HELP_BG PROC NEAR
@@ -720,6 +939,45 @@ DIT_FACE:
     CALL HLINE
     MOV DX,[DI+2]
     INC DX                          ; text row
+    CMP SCREEN,SCR_AI
+    JNE DIT_GENERIC
+    ADD DX,2
+    MOV AX,BP
+    CMP AL,5
+    JA DIT_GENERIC
+    MOV CL,C_TEXT
+    CMP AL,PICK_LEVEL
+    JE DIT_ACTIVE
+    CMP AL,PICK_SIDE
+    JNE DIT_FOCUS
+DIT_ACTIVE:
+    PUSH DX
+    MOV CL,C_GOLD
+    MOV AX,[DI]
+    INC AX
+    MOV BX,[DI+4]
+    DEC BX
+    MOV DX,[DI+6]
+    CALL HLINE
+    POP DX
+DIT_FOCUS:
+    MOV AX,BP
+    CMP AL,LIST_SEL
+    JNE DIT_CENTER
+    MOV AX,[DI]
+    ADD AX,3
+    MOV SI,OFFSET T_ARROW
+    CALL DRAW_TEXT
+DIT_CENTER:
+    MOV SI,[DI+8]
+    CALL TEXT_WIDTH
+    MOV AX,[DI]
+    ADD AX,[DI+4]
+    SUB AX,BX
+    SHR AX,1
+    CALL DRAW_TEXT
+    JMP SHORT DIT_DONE
+DIT_GENERIC:
     MOV AX,BP
     CMP AL,LIST_SEL
     JNE DIT_LABEL
@@ -793,6 +1051,11 @@ DF_GO:
     MOV CL,C_PANEL
     CALL FILL_RECT
     MOV CL,C_GOLD
+    CMP SCREEN,SCR_BOOK
+    JB DF_NORMAL
+    CALL BOOK_FOOT
+    JMP SHORT DF_SHOW
+DF_NORMAL:
     MOV SI,OFFSET T_CONFIRM
     CMP MENU_MSG,MSG_CONFIRM
     JE DF_SHOW
@@ -802,6 +1065,9 @@ DF_GO:
     JMP SHORT DF_SHOW
 DF_STATE:
     MOV CL,C_DIM
+    MOV SI,OFFSET T_AIHINT
+    CMP SCREEN,SCR_AI
+    JE DF_SHOW
     MOV SI,OFFSET T_HINT
     CMP SCREEN,SCR_MENU
     JNE DF_SHOW
@@ -859,6 +1125,16 @@ FOOT_GAME PROC NEAR
     MOV SI,OFFSET T_SANDBOX         ; or the sandbox opened from it
 FG_MODE:
     CALL APPEND
+    CMP SANDBOX,0
+    JNE FG_MOVES
+    CMP GAME_MODE,MODE_AI
+    JNE FG_MOVES
+    MOV BL,AI_LEVEL                 ; and the computer's level
+    XOR BH,BH
+    SHL BX,1
+    MOV SI,T_LEVEL[BX]
+    CALL APPEND
+FG_MOVES:
     MOV SI,OFFSET T_MOVED           ; moves played,
     MOV AX,PLY
     CMP SANDBOX,0
@@ -878,9 +1154,14 @@ FG_COUNT:
     MOV SI,OFFSET T_BTURN
     JMP SHORT FG_TURN
 FG_OVER:
-    MOV SI,OFFSET T_BWIN            ; the side to move has lost
+    MOV SI,OFFSET T_BWIN
+    CMP GAME_STATE,ST_RED_LONG
+    JE FG_TURN
+    CMP GAME_STATE,ST_BLK_LONG
+    JE FG_RED_WIN
     CMP SIDE,0
     JE FG_TURN
+FG_RED_WIN:
     MOV SI,OFFSET T_RWIN
 FG_TURN:
     CALL APPEND
@@ -953,5 +1234,6 @@ AN_DIGIT:
     RET
 APPEND_NUM ENDP
 
+    INCLUDE YJSHELF.INC
 RESSEG ENDS
     END

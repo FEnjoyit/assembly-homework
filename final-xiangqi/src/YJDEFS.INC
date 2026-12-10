@@ -32,6 +32,8 @@ MAX_PLY     EQU 400             ; moves kept for undo
 ST_PLAY     EQU 0
 ST_CHECK    EQU 1
 ST_MATE     EQU 2               ; checkmated
+ST_RED_LONG EQU 4               ; Red loses by perpetual check
+ST_BLK_LONG EQU 5               ; Black loses by perpetual check
 ST_STALE    EQU 3               ; no legal move while not in check
 
 ; Scan codes of the board keys (make codes; release = code OR 80H)
@@ -40,6 +42,12 @@ K_ESC       EQU 01H
 K_BACKSPACE EQU 0EH
 K_ENTER     EQU 1CH
 K_SPACE     EQU 39H
+K_S         EQU 1FH
+K_D         EQU 20H
+SCR_BOOK    EQU 5
+SCR_SLOT    EQU 6
+SLOT_BYTES  EQU 2+2*MAX_PLY
+BOOK_BYTES  EQU 3*SLOT_BYTES
 K_U         EQU 16H
 K_N         EQU 31H
 K_M         EQU 32H
@@ -65,12 +73,14 @@ SCR_GAME    EQU 0                   ; board and side panel
 SCR_MENU    EQU 1                   ; main menu
 SCR_MODES   EQU 2                   ; list of game modes
 SCR_HELP    EQU 3                   ; keys and mouse buttons
+SCR_AI      EQU 4                   ; level and side against the computer
 
-; Game modes, one line each in the mode list.  Only MODE_TWO can be
-; played so far; the numbers and menu lines of the others are reserved.
-; The sandbox is not a mode: it is entered from the board of any mode.
+; Game modes, one line each in the mode list.  Two players and the
+; computer can be played; the numbers and menu lines of the others are
+; reserved.  The sandbox is not a mode: it is entered from the board of
+; any mode.
 MODE_TWO    EQU 0                   ; two players at one keyboard
-MODE_AI     EQU 1                   ; against the computer
+MODE_AI     EQU 1                   ; against the computer (YJAI.ASM)
 MODE_REPLAY EQU 2                   ; replay a saved game
 MODE_PUZZLE EQU 3                   ; endgame challenges
 MODE_COUNT  EQU 4

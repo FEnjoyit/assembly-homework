@@ -14,9 +14,12 @@
 RESSEG SEGMENT PARA PUBLIC 'RES'
     EXTRN SIGNATURE:BYTE,OLD_INT9:DWORD,OLD_INT1C:DWORD
     EXTRN NEW_INT9:FAR,NEW_INT1C:FAR,RES_API:FAR,FONT16:DWORD
+    EXTRN BOOK_PATH:BYTE,BOOK_GEN:WORD,BOOK_VALID:BYTE
+    EXTRN BOOK_DATA:BYTE,BOOK_DIRTY:BYTE,BOOK_IO:BYTE
     EXTRN VISIBLE:BYTE,SIDE:BYTE,PLY:WORD,GAME_STATE:BYTE
     EXTRN LAST_FROM:BYTE,LAST_TO:BYTE,CLOCK:WORD,POP_TICKS:BYTE
     EXTRN SCREEN:BYTE,GAME_ON:BYTE,GAME_MODE:BYTE,SANDBOX:BYTE,SB_START:WORD
+    EXTRN AI_LEVEL:BYTE,AI_SIDE:BYTE
 RESSEG ENDS
 
 POP_DELAY   EQU 9                   ; YIJIAN /P: half a second, the DOS
@@ -41,6 +44,8 @@ ST_SCREEN   DB 0
 ST_GAME_ON  DB 0
 ST_MODE     DB 0
 ST_SANDBOX  DB 0
+ST_LEVEL    DB 0
+ST_AISIDE   DB 0
 ST_TRIED    DW 0
 ST_SIDE     DB 0
 ST_STATE    DB 0
@@ -52,7 +57,7 @@ FEN_OUT     DB 100 DUP(0)
 
 MSG_BANNER  DB 'YIJIAN 1.0 - pop-up Chinese chess (xiangqi) for DOS, 8086 assembly',13,10,'$'
 MSG_INSTALL DB 'Installed. Press F12 at the DOS prompt to open YIJIAN, F12 again to hide it.',13,10
-            DB 'The main menu comes first: New game, then Two players.',13,10
+            DB 'The main menu comes first: New game, then Two players or Computer.',13,10
             DB '  Arrows   move the cursor        Enter/Space  select a piece, then its target',13,10
             DB '  Esc      cancel the selection   U/Backspace  take back a move',13,10
             DB '  M        main menu              N            new game (press twice)',13,10
@@ -60,7 +65,8 @@ MSG_INSTALL DB 'Installed. Press F12 at the DOS prompt to open YIJIAN, F12 again
             DB '  Mouse    click a piece, then its target; right button cancels;',13,10
             DB '           the buttons on the right do U, M, T, Esc and F12',13,10
             DB 'YIJIAN /S shows the game status, YIJIAN /U removes the program.',13,10,'$'
-MSG_HELP    DB 'Usage: YIJIAN      install; then F12 shows and hides the board',13,10
+MSG_HELP    DB 'YIJIAN /W writes pending records. /A watches until F12.',13,10
+            DB 'Usage: YIJIAN      install; then F12 shows and hides the board',13,10
             DB '       YIJIAN /P   install and open the main menu at once',13,10
             DB '       YIJIAN /S   status of the installed copy',13,10
             DB '       YIJIAN /U   remove the installed copy from memory',13,10
@@ -76,15 +82,23 @@ MSG_BOARD   DB 'Board      : $'
 MSG_SHOWN   DB 'shown, $'
 MSG_HIDDEN  DB 'hidden',13,10,'$'
 SCREEN_NAME DW MSG_SC_GAME,MSG_SC_MENU,MSG_SC_MODES,MSG_SC_HELP     ; SCR_ order
+            DW MSG_SC_AI,MSG_SC_BOOK,MSG_SC_BOOK
+MSG_SC_BOOK DB 'saved games',13,10,'$'
 MSG_SC_GAME DB 'game',13,10,'$'
 MSG_SC_MENU DB 'main menu',13,10,'$'
 MSG_SC_MODES DB 'mode list',13,10,'$'
 MSG_SC_HELP DB 'help page',13,10,'$'
+MSG_SC_AI   DB 'levels against the computer',13,10,'$'
 MSG_MODE    DB 'Mode       : $'
 MSG_NOGAME  DB 'no game started yet, F12 opens the main menu',13,10,'$'
 MODE_NAME   DW MSG_MD_TWO,MSG_MD_AI,MSG_MD_REPLAY,MSG_MD_PUZZLE     ; MODE_ order
 MSG_MD_TWO  DB 'two players at one keyboard',13,10,'$'
-MSG_MD_AI   DB 'against the computer',13,10,'$'
+MSG_MD_AI   DB 'against the computer$'          ; level and side follow
+MSG_LV_BEG  DB ', beginner$'
+MSG_LV_INT  DB ', intermediate$'
+MSG_LV_ADV  DB ', advanced$'
+MSG_AI_RED  DB ', computer plays Red',13,10,'$'
+MSG_AI_BLACK DB ', computer plays Black',13,10,'$'
 MSG_MD_REPLAY DB 'replay of a saved game',13,10,'$'
 MSG_MD_PUZZLE DB 'endgame challenge',13,10,'$'
 MSG_SANDBOX DB 'Sandbox    : $'
@@ -98,6 +112,8 @@ MSG_STATE   DB 'State      : $'
 MSG_S_PLAY  DB 'playing',13,10,'$'
 MSG_S_CHECK DB 'check',13,10,'$'
 MSG_S_MATE  DB 'checkmate',13,10,'$'
+MSG_S_RLONG DB 'Red loses by perpetual check',13,10,'$'
+MSG_S_BLONG DB 'Black loses by perpetual check',13,10,'$'
 MSG_S_STALE DB 'stalemate (no legal move)',13,10,'$'
 MSG_LAST    DB 'Last move  : $'
 MSG_NONE    DB 'none',13,10,'$'
@@ -130,6 +146,13 @@ NOT_S:
     MOV POP_AT_ONCE,1
     JMP SHORT INSTALL
 NOT_P:
+    CMP AL,'A'
+    JE DO_WRITER
+    CMP AL,'W'
+    JNE CHECK_HELP
+DO_WRITER:
+    JMP BOOK_WRITER
+CHECK_HELP:
     CMP AL,'?'
     JNE BAD_OPTION
     MOV DX,OFFSET MSG_BANNER
@@ -154,6 +177,7 @@ INSTALL:
     MOV AL,1
     JMP EXIT_CODE
 INS_GO:
+    CALL BOOK_READ
     MOV AX,1130H                    ; ES:BP = 8x16 character font
     MOV BH,06H
     INT 10H
@@ -237,6 +261,10 @@ UN_BLOCKED:
     MOV AL,2
     JMP EXIT_CODE
 UN_GO:
+    CALL BOOK_FLUSH
+    JNC UN_SAVED
+    JMP BOOK_ERROR
+UN_SAVED:
     MOV AH,0
     CALL DWORD PTR API_PTR          ; hide the board, silence the speaker
     CLI
@@ -288,6 +316,10 @@ ST_FOUND:
     MOV ST_MODE,AL
     MOV AL,ES:SANDBOX
     MOV ST_SANDBOX,AL
+    MOV AL,ES:AI_LEVEL
+    MOV ST_LEVEL,AL
+    MOV AL,ES:AI_SIDE
+    MOV ST_AISIDE,AL
     MOV AX,ES:PLY
     SUB AX,ES:SB_START
     MOV ST_TRIED,AX
@@ -341,6 +373,26 @@ ST_P1:
     MOV DX,MODE_NAME[BX]
 ST_P1M:
     CALL PRINT
+    CMP ST_GAME_ON,0
+    JE ST_P1A
+    CMP ST_MODE,MODE_AI
+    JNE ST_P1A
+    MOV DX,OFFSET MSG_LV_BEG        ; against the computer: level and side
+    CMP ST_LEVEL,0
+    JE ST_P1L
+    MOV DX,OFFSET MSG_LV_INT
+    CMP ST_LEVEL,1
+    JE ST_P1L
+    MOV DX,OFFSET MSG_LV_ADV
+ST_P1L:
+    CALL PRINT
+    MOV DX,OFFSET MSG_AI_RED
+    CMP ST_AISIDE,0
+    JE ST_P1C
+    MOV DX,OFFSET MSG_AI_BLACK
+ST_P1C:
+    CALL PRINT
+ST_P1A:
     MOV DX,OFFSET MSG_SANDBOX
     CALL PRINT
     MOV DX,OFFSET MSG_SB_NO
@@ -383,6 +435,14 @@ ST_P4:
     JNE ST_P5
     MOV DX,OFFSET MSG_S_STALE
 ST_P5:
+    CMP AL,ST_RED_LONG
+    JNE ST_NOT_RED
+    MOV DX,OFFSET MSG_S_RLONG
+ST_NOT_RED:
+    CMP AL,ST_BLK_LONG
+    JNE ST_PRINT_STATE
+    MOV DX,OFFSET MSG_S_BLONG
+ST_PRINT_STATE:
     CALL PRINT
     MOV DX,OFFSET MSG_LAST
     CALL PRINT
@@ -474,6 +534,10 @@ RO_LETTER:
     JA RO_UPPER
     SUB AL,20H
 RO_UPPER:
+    CMP AL,'W'
+    JE RO_DONE
+    CMP AL,'A'
+    JE RO_DONE
     CMP AL,'U'
     JE RO_DONE
     CMP AL,'S'
@@ -691,5 +755,6 @@ PRINT_CLOCK PROC NEAR
     RET
 PRINT_CLOCK ENDP
 
+    INCLUDE YJFILES.INC
 CODESEG ENDS
     END START

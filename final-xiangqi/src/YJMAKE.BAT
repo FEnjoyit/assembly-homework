@@ -9,11 +9,13 @@ masm YJMENU.ASM,YJMENU.OBJ,YJMENU.LST;
 if errorlevel 1 goto fail
 masm YJRULE.ASM,YJRULE.OBJ,YJRULE.LST;
 if errorlevel 1 goto fail
+masm YJAI.ASM,YJAI.OBJ,YJAI.LST;
+if errorlevel 1 goto fail
 masm YJDRAW.ASM,YJDRAW.OBJ,YJDRAW.LST;
 if errorlevel 1 goto fail
 masm YJFONT.ASM,YJFONT.OBJ,YJFONT.LST;
 if errorlevel 1 goto fail
-link YJMAIN+YJKEY+YJMOUSE+YJMENU+YJRULE+YJDRAW+YJFONT,YIJIAN.EXE,YIJIAN.MAP /MAP;
+link YJMAIN+YJKEY+YJMOUSE+YJMENU+YJRULE+YJAI+YJDRAW+YJFONT,YIJIAN.EXE,YIJIAN.MAP /MAP;
 if errorlevel 1 goto fail
 echo Build completed: YIJIAN.EXE
 goto end
