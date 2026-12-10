@@ -1,4 +1,4 @@
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-1
 
 
@@ -56,7 +56,7 @@
 				-board squares. 
 			     C	; square = (rank + 2) * 16 + file + 2.  Rank 0 
 				is Red's back rank and 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-2
 
 
@@ -114,12 +114,16 @@
  = 0020                      C	K_D         EQU 20H 
  = 0005                      C	SCR_BOOK    EQU 5 
  = 0006                      C	SCR_SLOT    EQU 6 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-3
 
 
+ = 0007                      C	SCR_PUZZLE  EQU 7                   ; list of e
+				ndgame challenges 
  = 0322                      C	SLOT_BYTES  EQU 2+2*MAX_PLY 
  = 0966                      C	BOOK_BYTES  EQU 3*SLOT_BYTES 
+ = 0968                      C	RECORD_BYTES EQU BOOK_BYTES+2          ; saved 
+				on disk: the slots, then PZ_DONE 
  = 0016                      C	K_U         EQU 16H 
  = 0031                      C	K_N         EQU 31H 
  = 0032                      C	K_M         EQU 32H 
@@ -157,25 +161,22 @@
  = 0004                      C	SCR_AI      EQU 4                   ; level and
 				 side against the computer 
 			     C	 
-			     C	; Game modes, one line each in the mode list.  
-				Two players and the 
-			     C	; computer can be played; the numbers and menu 
-				lines of the others are 
-			     C	; reserved.  The sandbox is not a mode: it is e
-				ntered from the board of 
-			     C	; any mode. 
+			     C	; Game modes, one line each in the mode list; a
+				ll four can be played. 
+			     C	; The sandbox is not a mode: it is entered from
+				 the board of any mode. 
  = 0000                      C	MODE_TWO    EQU 0                   ; two playe
 				rs at one keyboard 
  = 0001                      C	MODE_AI     EQU 1                   ; against t
 				he computer (YJAI.ASM) 
  = 0002                      C	MODE_REPLAY EQU 2                   ; replay a 
-				saved game 
+				saved game (YJBOOK.INC) 
  = 0003                      C	MODE_PUZZLE EQU 3                   ; endgame c
-				hallenges 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-4
 
 
+				hallenges (YJPUZ.INC) 
  = 0004                      C	MODE_COUNT  EQU 4 
 			     C	 
 			     C	; Palette entries (the colours themselves are i
@@ -209,11 +210,13 @@
  = 0018                      C	C_TRY       EQU 24                  ; sandbox t
 				itle and trial move count 
 			     C	 
-			     C	; Text strings: 01H-7FH = ASCII drawn with the 
+			     C	; Text strings: 01H-7EH = ASCII drawn with the 
 				8x16 ROM font, 
-			     C	; GLYPH_TAG + n = glyph n of YJFONT, 00H = end 
-				of string. 
+			     C	; GLYPH_TAG + n = glyph n of YJFONT (n < 128), 
+			     C	; GLYPH_X, n = glyph n for n = 128-255, 00H = e
+				nd of string. 
  = 0080                      C	GLYPH_TAG   EQU 80H 
+ = 007F                      C	GLYPH_X     EQU 7FH 
 				 
 				 
  = 1388				MATE        EQU 5000 
@@ -227,13 +230,13 @@
 				 
  0000				RESSEG SEGMENT PARA PUBLIC 'RES' 
 				    ASSUME CS:RESSEG,DS:RESSEG 
-				    EXTRN BOARD:BYTE,SIDE:BYTE,PLY:WORD,HIST:BY
-				TE 
-				    EXTRN GEN_PSEUDO:NEAR,GEN_LEGAL:NEAR,MAKE_M
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-5
 
 
+				    EXTRN BOARD:BYTE,SIDE:BYTE,PLY:WORD,HIST:BY
+				TE 
+				    EXTRN GEN_PSEUDO:NEAR,GEN_LEGAL:NEAR,MAKE_M
 				OVE:NEAR,UNMAKE_MOVE:NEAR 
 				    EXTRN IN_CHECK:NEAR,LONG_CHECK:NEAR 
 				    PUBLIC AI_LEVEL,AI_SIDE,AI_WAIT,AI_SEED,AI_
@@ -285,13 +288,13 @@
        02			
 				    INCLUDE YJAITAB.INC 
 			     C	; YJAITAB.INC - piece values for YJAI.ASM, gene
-				rated by tests/xqai.py. 
-			     C	; One block of 160 bytes per piece kind (king, 
-				advisor, elephant, horse, 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-6
 
 
+				rated by tests/xqai.py. 
+			     C	; One block of 160 bytes per piece kind (king, 
+				advisor, elephant, horse, 
 			     C	; rook, cannon, pawn), indexed by square - 20H 
 				from the side's own point 
 			     C	; of view: Black squares are mirrored first (ra
@@ -343,13 +346,13 @@
        14 14 14 14 00 00 00  C	
        00 00                 C	
  0103  00 00 14 14 14 14 14  C	    DB 0,0,20,20,20,20,20,20,20,20,20,0,0,0,0,0
-				 
-       14 14 14 14 00 00 00  C	
-       00 00                 C	
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-7
 
 
+				 
+       14 14 14 14 00 00 00  C	
+       00 00                 C	
  0113  00 00 14 14 14 14 14  C	    DB 0,0,20,20,20,20,20,20,20,20,20,0,0,0,0,0
 				 
        14 14 14 14 00 00 00  C	
@@ -401,13 +404,13 @@
        00 00                 C	
  01D3  00 00 14 14 14 14 14  C	    DB 0,0,20,20,20,20,20,20,20,20,20,0,0,0,0,0
 				 
-       14 14 14 14 00 00 00  C	
-       00 00                 C	
- 01E3  00 00 14 14 14 14 14  C	    DB 0,0,20,20,20,20,20,20,20,20,20,0,0,0,0,0
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-8
 
 
+       14 14 14 14 00 00 00  C	
+       00 00                 C	
+ 01E3  00 00 14 14 14 14 14  C	    DB 0,0,20,20,20,20,20,20,20,20,20,0,0,0,0,0
 				 
        14 14 14 14 00 00 00  C	
        00 00                 C	
@@ -459,13 +462,13 @@
  02A3  00 00 28 29 2A 2B 2C  C	    DB 0,0,40,41,42,43,44,43,42,41,40,0,0,0,0,0
 				 
        2B 2A 29 28 00 00 00  C	
-       00 00                 C	
-			     C	; rook 
- 02B3  00 00 5A 5C 5C 5C 5C  C	    DB 0,0,90,92,92,92,92,92,92,92,90,0,0,0,0,0
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-9
 
 
+       00 00                 C	
+			     C	; rook 
+ 02B3  00 00 5A 5C 5C 5C 5C  C	    DB 0,0,90,92,92,92,92,92,92,92,90,0,0,0,0,0
 				 
        5C 5C 5C 5A 00 00 00  C	
        00 00                 C	
@@ -517,13 +520,13 @@
  0373  00 00 2F 2F 2F 2F 32  C	    DB 0,0,47,47,47,47,50,47,47,47,47,0,0,0,0,0
 				 
        2F 2F 2F 2F 00 00 00  C	
-       00 00                 C	
- 0383  00 00 2F 2F 2F 2F 32  C	    DB 0,0,47,47,47,47,50,47,47,47,47,0,0,0,0,0
-				 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-10
 
 
+       00 00                 C	
+ 0383  00 00 2F 2F 2F 2F 32  C	    DB 0,0,47,47,47,47,50,47,47,47,47,0,0,0,0,0
+				 
        2F 2F 2F 2F 00 00 00  C	
        00 00                 C	
  0393  00 00 2F 2F 2F 2F 32  C	    DB 0,0,47,47,47,47,50,47,47,47,47,0,0,0,0,0
@@ -575,13 +578,13 @@
 				 
        17 16 15 14 00 00 00  C	
        00 00                 C	
- 0453  00 00 16 17 18 19 1A  C	    DB 0,0,22,23,24,25,26,25,24,23,22,0,0,0,0,0
-				 
-       19 18 17 16 00 00 00  C	
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-11
 
 
+ 0453  00 00 16 17 18 19 1A  C	    DB 0,0,22,23,24,25,26,25,24,23,22,0,0,0,0,0
+				 
+       19 18 17 16 00 00 00  C	
        00 00                 C	
  0463  00 00 18 19 1A 1B 1C  C	    DB 0,0,24,25,26,27,28,27,26,25,24,0,0,0,0,0
 				 
@@ -633,13 +636,13 @@
  0DB3  98			    CBW 
  0DB4  A3 0012 R		    MOV AI_QDEPTH,AX 
  0DB7  B8 0190			    MOV AX,MAX_PLY                  ; every ply
-				 searched needs a free entry 
- 0DBA  2B 06 0000 E		    SUB AX,PLY                      ; in HIST 
- 0DBE  8B 16 0010 R		    MOV DX,AI_DEPTH 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-12
 
 
+				 searched needs a free entry 
+ 0DBA  2B 06 0000 E		    SUB AX,PLY                      ; in HIST 
+ 0DBE  8B 16 0010 R		    MOV DX,AI_DEPTH 
  0DC2  03 16 0012 R		    ADD DX,AI_QDEPTH 
  0DC6  3B C2			    CMP AX,DX 
  0DC8  73 13			    JAE AC_ROOM 
@@ -691,13 +694,13 @@
  0E42  74 04			    JE AC_RED_MOVED 
  0E44  3C 05			    CMP AL,ST_BLK_LONG 
  0E46  EB 02			    JMP SHORT AC_LOSER 
- 0E48				AC_RED_MOVED: 
- 0E48  3C 04			    CMP AL,ST_RED_LONG 
- 0E4A				AC_LOSER: 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-13
 
 
+ 0E48				AC_RED_MOVED: 
+ 0E48  3C 04			    CMP AL,ST_RED_LONG 
+ 0E4A				AC_LOSER: 
  0E4A  B8 EC79			    MOV AX,1-MATE 
  0E4D  74 35			    JE AC_SCORED 
  0E4F  F7 D8			    NEG AX 
@@ -749,13 +752,13 @@
  0EB8				AC_TAKE: 
  0EB8  8B 07			    MOV AX,[BX] 
  0EBA  A3 0005 R		    MOV AI_BEST,AX 
- 0EBD				AC_NEXT: 
- 0EBD  83 C3 02			    ADD BX,2 
- 0EC0  4A			    DEC DX 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-14
 
 
+ 0EBD				AC_NEXT: 
+ 0EBD  83 C3 02			    ADD BX,2 
+ 0EC0  4A			    DEC DX 
  0EC1  74 03			    JZ AC_DONE 
  0EC3  E9 0E1F R		    JMP AC_MOVE 
  0EC6				AC_DONE: 
@@ -807,13 +810,13 @@
  0F55				AC_RESULT: 
  0F55  A1 0005 R		    MOV AX,AI_BEST 
  0F58  F8			    CLC 
- 0F59  EB 01			    JMP SHORT AC_RET 
- 0F5B				AC_NONE: 
- 0F5B  F9			    STC 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-15
 
 
+ 0F59  EB 01			    JMP SHORT AC_RET 
+ 0F5B				AC_NONE: 
+ 0F5B  F9			    STC 
  0F5C				AC_RET: 
  0F5C  5D			    POP BP 
  0F5D  5F			    POP DI 
@@ -865,13 +868,13 @@
  0F9D  83 C1 06			    ADD CX,6 
  0FA0  83 F9 24			    CMP CX,36 
  0FA3  76 DF			    JBE DL_TRY 
- 0FA5  EB 03			    JMP SHORT DL_DONE 
- 0FA7				DL_REPEAT: 
- 0FA7  2D 000C			    SUB AX,12 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-16
 
 
+ 0FA5  EB 03			    JMP SHORT DL_DONE 
+ 0FA7				DL_REPEAT: 
+ 0FA7  2D 000C			    SUB AX,12 
  0FAA				DL_DONE: 
  0FAA  07			    POP ES 
  0FAB				DL_RET: 
@@ -923,13 +926,13 @@
 				emaining candidates. 
  0FE6  E8 0000 E		    CALL GEN_PSEUDO 
  0FE9  8B D1			    MOV DX,CX 
- 0FEB  59			    POP CX 
- 0FEC  0B D2			    OR DX,DX 
- 0FEE  75 03			    JNZ S_HAVE 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-17
 
 
+ 0FEB  59			    POP CX 
+ 0FEC  0B D2			    OR DX,DX 
+ 0FEE  75 03			    JNZ S_HAVE 
  0FF0  E9 1080 R		    JMP S_LOST 
  0FF3				S_HAVE: 
  0FF3  E8 11BB R		    CALL CAPTURES_FIRST 
@@ -981,13 +984,13 @@
  1054  75 21			    JNE S_ALPHA 
  1056  3B FD			    CMP DI,BP 
  1058  7C 11			    JL S_BELOW 
- 105A  58			    POP AX                          ; discard l
-				egal flag 
- 105B  8B 3E 000E R		    MOV DI,AI_LV 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-18
 
 
+ 105A  58			    POP AX                          ; discard l
+				egal flag 
+ 105B  8B 3E 000E R		    MOV DI,AI_LV 
  105F  D1 E7			    SHL DI,1 
  1061  8B 07			    MOV AX,[BX] 
  1063  89 85 0023 R		    MOV KILLER[DI],AX 
@@ -1039,13 +1042,13 @@
  10A6  EB 04			    JMP SHORT TK_DONE 
  10A8				TK_FOUND: 
  10A8  87 05			    XCHG AX,[DI] 
- 10AA  89 07			    MOV [BX],AX 
- 10AC				TK_DONE: 
- 10AC  59			    POP CX 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-19
 
 
+ 10AA  89 07			    MOV [BX],AX 
+ 10AC				TK_DONE: 
+ 10AC  59			    POP CX 
  10AD  C3			    RET 
  10AE				TRY_KILLER ENDP 
 				 
@@ -1097,13 +1100,13 @@
  10E9  0B D2			    OR DX,DX 
  10EB  75 0B			    JNZ Q_ESCAPES 
  10ED  8B 36 000E R		    MOV SI,AI_LV 
- 10F1  81 EE 1388		    SUB SI,MATE 
- 10F5  EB 79 90			    JMP Q_DONE 
- 10F8				Q_ESCAPES: 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-20
 
 
+ 10F1  81 EE 1388		    SUB SI,MATE 
+ 10F5  EB 79 90			    JMP Q_DONE 
+ 10F8				Q_ESCAPES: 
  10F8  0B C9			    OR CX,CX 
  10FA  75 08			    JNZ Q_TRY 
  10FC  E8 11AE R		    CALL STAND 
@@ -1155,13 +1158,13 @@
  114C  8B F8			    MOV DI,AX 
  114E  E8 0000 E		    CALL UNMAKE_MOVE 
  1151  8F 06 0014 R		    POP WORD PTR SCORE_R 
- 1155  80 3E 000B R 00		    CMP AI_ABORT,0 
- 115A  75 14			    JNE Q_DONE 
- 115C  3B FD			    CMP DI,BP 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-21
 
 
+ 1155  80 3E 000B R 00		    CMP AI_ABORT,0 
+ 115A  75 14			    JNE Q_DONE 
+ 115C  3B FD			    CMP DI,BP 
  115E  7C 04			    JL Q_BELOW 
  1160  8B F5			    MOV SI,BP                       ; cut-off: 
 				beta 
@@ -1213,13 +1216,13 @@
  1195  8B F8			    MOV DI,AX 
  1197  C3			    RET 
  1198				LEVEL_LIST ENDP 
-				 
-				; AL = from, AH = to: make the move and keep SC
-				ORE_R up to date. 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-22
 
 
+				 
+				; AL = from, AH = to: make the move and keep SC
+				ORE_R up to date. 
  1198				AI_MAKE PROC NEAR 
  1198  52			    PUSH DX 
  1199  E8 12ED R		    CALL MOVE_GAIN 
@@ -1271,13 +1274,13 @@
  11DF				CF_DONE: 
  11DF  8B CF			    MOV CX,DI                       ; sort just
 				 the capture prefix 
- 11E1  5F			    POP DI 
- 11E2  2B CF			    SUB CX,DI 
- 11E4  D1 E9			    SHR CX,1 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-23
 
 
+ 11E1  5F			    POP DI 
+ 11E2  2B CF			    SUB CX,DI 
+ 11E4  D1 E9			    SHR CX,1 
  11E6  52			    PUSH DX 
  11E7  8B D1			    MOV DX,CX 
  11E9  E8 11F2 R		    CALL BIGGEST_FIRST 
@@ -1329,13 +1332,13 @@
  1231  8B D6			    MOV DX,SI 
  1233				BF_KEEP: 
  1233  83 C6 02			    ADD SI,2 
- 1236  E2 CE			    LOOP BF_SCAN 
- 1238  59			    POP CX 
- 1239  8B F2			    MOV SI,DX                       ; swap it t
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-24
 
 
+ 1236  E2 CE			    LOOP BF_SCAN 
+ 1238  59			    POP CX 
+ 1239  8B F2			    MOV SI,DX                       ; swap it t
 				o the front 
  123B  8B 04			    MOV AX,[SI] 
  123D  87 05			    XCHG AX,[DI] 
@@ -1387,13 +1390,13 @@
  127A  E8 0000 E		    CALL IN_CHECK 
  127D  9C			    PUSHF 
  127E  E8 0000 E		    CALL UNMAKE_MOVE 
- 1281  9D			    POPF 
- 1282  72 07			    JC GC_DROP 
- 1284  8B 04			    MOV AX,[SI] 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-25
 
 
+ 1281  9D			    POPF 
+ 1282  72 07			    JC GC_DROP 
+ 1284  8B 04			    MOV AX,[SI] 
  1286  89 05			    MOV [DI],AX 
  1288  83 C7 02			    ADD DI,2 
  128B				GC_DROP: 
@@ -1445,13 +1448,13 @@
 				; Evaluation 
 				; ---------------------------------------------
 				--------------------- 
-				 
-				; AL = piece, AH = square -> AX = value of that
-				 piece there (0-255). 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-26
 
 
+				 
+				; AL = piece, AH = square -> AX = value of that
+				 piece there (0-255). 
  12C0				PIECE_VALUE PROC NEAR 
  12C0  53			    PUSH BX 
  12C1  8A DC			    MOV BL,AH 
@@ -1503,13 +1506,13 @@
  130C  8A DD			    MOV BL,CH 
  130E  8A 87 0000 E		    MOV AL,BOARD[BX] 
  1312  0A C0			    OR AL,AL 
- 1314  74 07			    JZ MG_DONE 
- 1316  8A E5			    MOV AH,CH 
- 1318  E8 12C0 R		    CALL PIECE_VALUE 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Page     1-27
 
 
+ 1314  74 07			    JZ MG_DONE 
+ 1316  8A E5			    MOV AH,CH 
+ 1318  E8 12C0 R		    CALL PIECE_VALUE 
  131B  03 D0			    ADD DX,AX                       ; plus what
 				 it takes 
  131D				MG_DONE: 
@@ -1559,7 +1562,7 @@
 				 
  135A				RESSEG ENDS 
 				    END 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Symbols-1
 
 
@@ -1617,7 +1620,7 @@ BF_OUTER . . . . . . . . . . . .  	L NEAR	11FA	RESSEG
 BF_SCAN  . . . . . . . . . . . .  	L NEAR	1206	RESSEG
 BIGGEST_FIRST  . . . . . . . . .  	N PROC	11F2	RESSEG	Length = 005C
 BLACK  . . . . . . . . . . . . .  	NUMBER	0008	
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Symbols-2
 
 
@@ -1675,7 +1678,7 @@ EV_RIGHT . . . . . . . . . . . .  	NUMBER	0008
 
 FIRST_SQ . . . . . . . . . . . .  	NUMBER	0022	
 
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Symbols-3
 
 
@@ -1686,6 +1689,7 @@ GEN_CAPTURES . . . . . . . . . .  	N PROC	124E	RESSEG	Length = 004F
 GEN_LEGAL  . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
 GEN_PSEUDO . . . . . . . . . . .  	L NEAR	0000	RESSEG	External
 GLYPH_TAG  . . . . . . . . . . .  	NUMBER	0080	
+GLYPH_X  . . . . . . . . . . . .  	NUMBER	007F	
 
 HIST . . . . . . . . . . . . . .  	V BYTE	0000	RESSEG	External
 HOTKEY . . . . . . . . . . . . .  	NUMBER	0058	
@@ -1732,11 +1736,11 @@ MOVE_GAIN  . . . . . . . . . . .  	N PROC	12ED	RESSEG	Length = 0034
 NODE_CAP . . . . . . . . . . . .  	NUMBER	2710	
 NO_SQ  . . . . . . . . . . . . .  	NUMBER	0000	
 
-OFFBOARD . . . . . . . . . . . .  	NUMBER	00FF	
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Symbols-4
 
 
+OFFBOARD . . . . . . . . . . . .  	NUMBER	00FF	
 
 PIECE_VALUE  . . . . . . . . . .  	N PROC	12C0	RESSEG	Length = 002D
 PLY  . . . . . . . . . . . . . .  	V WORD	0000	RESSEG	External
@@ -1767,6 +1771,7 @@ Q_ROOM . . . . . . . . . . . . .  	L NEAR	10D8	RESSEG
 Q_TRY  . . . . . . . . . . . . .  	L NEAR	1104	RESSEG
 
 RANDOM_PICK  . . . . . . . . . .  	N PROC	129D	RESSEG	Length = 0023
+RECORD_BYTES . . . . . . . . . .  	NUMBER	0968	
 ROOT_CAPTURE . . . . . . . . . .  	L BYTE	001C	RESSEG
 ROOT_COUNT . . . . . . . . . . .  	L WORD	0021	RESSEG
 RP_DONE  . . . . . . . . . . . .  	L NEAR	12BD	RESSEG
@@ -1778,6 +1783,7 @@ SCR_GAME . . . . . . . . . . . .  	NUMBER	0000
 SCR_HELP . . . . . . . . . . . .  	NUMBER	0003	
 SCR_MENU . . . . . . . . . . . .  	NUMBER	0001	
 SCR_MODES  . . . . . . . . . . .  	NUMBER	0002	
+SCR_PUZZLE . . . . . . . . . . .  	NUMBER	0007	
 SCR_SLOT . . . . . . . . . . . .  	NUMBER	0006	
 SD_RED . . . . . . . . . . . . .  	L NEAR	11BA	RESSEG
 SEARCH . . . . . . . . . . . . .  	N PROC	0FAC	RESSEG	Length = 00DE
@@ -1788,13 +1794,13 @@ SQ_BPALACE . . . . . . . . . . .  	NUMBER	0004
 SQ_ON  . . . . . . . . . . . . .  	NUMBER	0001	
 SQ_RHALF . . . . . . . . . . . .  	NUMBER	0008	
 SQ_RPALACE . . . . . . . . . . .  	NUMBER	0002	
-STAND  . . . . . . . . . . . . .  	N PROC	11AE	RESSEG	Length = 000D
-ST_BLK_LONG  . . . . . . . . . .  	NUMBER	0005	
-ST_CHECK . . . . . . . . . . . .  	NUMBER	0001	
-Microsoft (R) Macro Assembler Version 5.00                  12/10/26 10:55:02
+Microsoft (R) Macro Assembler Version 5.00                  12/11/26 01:35:59
                                                              Symbols-5
 
 
+STAND  . . . . . . . . . . . . .  	N PROC	11AE	RESSEG	Length = 000D
+ST_BLK_LONG  . . . . . . . . . .  	NUMBER	0005	
+ST_CHECK . . . . . . . . . . . .  	NUMBER	0001	
 ST_MATE  . . . . . . . . . . . .  	NUMBER	0002	
 ST_PLAY  . . . . . . . . . . . .  	NUMBER	0000	
 ST_RED_LONG  . . . . . . . . . .  	NUMBER	0004	
@@ -1822,9 +1828,9 @@ UNMAKE_MOVE  . . . . . . . . . .  	L NEAR	0000	RESSEG	External
 @FILENAME  . . . . . . . . . . .  	TEXT  YJAI		
 
 
-   1069 Source  Lines
-   1071 Total   Lines
-    214 Symbols
+   1071 Source  Lines
+   1073 Total   Lines
+    217 Symbols
 
   51010 + 389726 Bytes symbol space free
 

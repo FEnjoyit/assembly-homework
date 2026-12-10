@@ -23,6 +23,9 @@
 ; their own move first.  It waits while the board is hidden or a menu is
 ; up.  Undo takes back the computer's reply and the player's move
 ; together; the sandbox opens only on the player's turn.
+;
+; Endgame challenges (YJPUZ.INC) use the same turns: the player takes Red,
+; the computer defends Black, and R starts the level again.
     INCLUDE YJDEFS.INC
     INCLUDE YJGLYPH.INC
 
@@ -38,7 +41,7 @@ RESSEG SEGMENT PARA PUBLIC 'RES'
     EXTRN GAME_STATUS:NEAR,MOVE_NOTE:NEAR
     EXTRN DRAW_ALL:NEAR,REDRAW_SQ:NEAR,CURSOR_SHOW:NEAR,CURSOR_HIDE:NEAR
     EXTRN IS_HINT:NEAR,DRAW_TURN:NEAR,DRAW_NOTE:NEAR,DRAW_STATUS:NEAR
-    EXTRN DRAW_CLOCK:NEAR
+    EXTRN DRAW_CLOCK:NEAR,DRAW_PZ_ROWS:NEAR
     EXTRN MOUSE_SAVE:NEAR,MOUSE_ATTACH:NEAR,MOUSE_DETACH:NEAR
     EXTRN MOUSE_RESTORE:NEAR,MOUSE_HIDE:NEAR,MOUSE_SHOW:NEAR
     EXTRN SCREEN:BYTE,GAME_ON:BYTE,GAME_MODE:BYTE
@@ -362,6 +365,9 @@ BOARD_ACTION PROC NEAR
     JAE BA_BAD                      ; game over: only undo or a new game
     CALL IS_AI_TURN
     JC BA_BAD                       ; the computer's pieces are not ours
+    CALL PZ_STATE
+    CMP AL,2
+    JE BA_BAD                       ; endgame failed: undo, retry or menu
     MOV BL,CUR_SQ
     XOR BH,BH
     MOV AL,BOARD[BX]
@@ -450,6 +456,7 @@ PM_DONE_MOVE:
     CALL DRAW_TURN
     CALL DRAW_NOTE
     CALL DRAW_STATUS
+    CALL PZ_AFTER                   ; endgame rows and progress
     MOV SI,OFFSET SND_MATE
     CMP GAME_STATE,ST_MATE
     JAE PM_SOUND
@@ -477,7 +484,10 @@ DO_UNDO PROC NEAR
     JMP SHORT DU_FLOOR
 DU_GAME:
     CMP GAME_MODE,MODE_AI
+    JE DU_PAIR
+    CMP GAME_MODE,MODE_PUZZLE
     JNE DU_FLOOR
+DU_PAIR:
     MOV DL,SIDE
     CMP DL,AI_SIDE
     JE DU_FLOOR                     ; the computer to move: one is enough
@@ -510,6 +520,7 @@ DU_TAKE:
     CALL DRAW_TURN
     CALL DRAW_NOTE
     CALL DRAW_STATUS
+    CALL PZ_AFTER
     MOV SI,OFFSET SND_MOVE
     JMP SOUND_START
 DO_UNDO ENDP
@@ -562,7 +573,13 @@ NEW_GAME_KEY ENDP
 
 ; Opening position, clocks at zero, nothing selected or marked, no sandbox.
 RESET_GAME PROC NEAR
+    CMP GAME_MODE,MODE_PUZZLE
+    JE RG_LEVEL
     CALL NEW_GAME
+    JMP SHORT RG_SET
+RG_LEVEL:
+    CALL PZ_LOAD                    ; an endgame starts from its own position
+RG_SET:
     MOV CLOCK,0
     MOV CLOCK+2,0
     MOV SANDBOX,0
@@ -577,7 +594,13 @@ RESET_GAME ENDP
 IS_AI_TURN PROC NEAR
     PUSH AX
     CMP GAME_MODE,MODE_AI
-    JNE IAT_NO
+    JE IAT_MODE
+    CMP GAME_MODE,MODE_PUZZLE       ; endgame: the computer defends until
+    JNE IAT_NO                      ; the level is passed or failed
+    CALL PZ_STATE
+    OR AL,AL
+    JNZ IAT_NO
+IAT_MODE:
     CMP SANDBOX,0
     JNE IAT_NO
     CMP GAME_STATE,ST_MATE
@@ -665,7 +688,11 @@ SANDBOX_KEY ENDP
 ; R in the sandbox: back to the position it started from.
 SB_RESTART PROC NEAR
     CMP SANDBOX,0
-    JE SBR_RET                      ; R means nothing outside the sandbox
+    JNE SBR_SANDBOX
+    CMP GAME_MODE,MODE_PUZZLE
+    JNE SBR_RET                     ; R means nothing in other games
+    JMP PZ_RETRY
+SBR_SANDBOX:
     MOV AX,PLY
     CMP AX,SB_START
     JE SBR_BAD
@@ -1062,6 +1089,9 @@ TT_AI:
     RET
 TT_NORMAL:
     CALL AI_TICK                    ; the computer's move when it is due
+    CMP GAME_MODE,MODE_PUZZLE
+    JNE TT_CLOCK
+    RET                             ; endgames have no clock
 TT_CLOCK:
 IFDEF NOCLOCK
     RET
@@ -1264,5 +1294,6 @@ LP_DONE:
 LOAD_POSITION ENDP
 
     INCLUDE YJBOOK.INC
+    INCLUDE YJPUZ.INC
 RESSEG ENDS
     END

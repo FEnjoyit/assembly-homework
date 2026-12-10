@@ -2,11 +2,13 @@
     EXTRN HIST:BYTE,IS_LEGAL:NEAR,OPEN_BOOK:NEAR
     PUBLIC BOOK_DATA,BOOK_DIRTY,BOOK_IO,BOOK_ID,BOOK_PTR,BOOK_STORE
     PUBLIC REPLAY_OPEN,RP_AUTO,RP_TOTAL,RP_ERROR
-    PUBLIC BOOK_PATH,BOOK_GEN,BOOK_VALID
+    PUBLIC BOOK_PATH,BOOK_GEN,BOOK_VALID,PZ_DONE
 BOOK_PATH   DB 80 DUP(0)
 BOOK_GEN    DW 0
 BOOK_VALID  DB 0
 BOOK_DATA   DB BOOK_BYTES DUP(0)    ; three records: count, then from/to pairs
+PZ_DONE     DW 0                    ; endgame levels passed, bit n-1 = level n;
+                                    ; saved right after the records (YJFILES)
 BOOK_DIRTY  DB 0
 BOOK_IO     DB 0                    ; 0 idle, 1 foreground writer, 2 error
 BOOK_ID     DB 1

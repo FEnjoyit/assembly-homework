@@ -13,11 +13,11 @@
 ; a menu is up.
 ;
 ; Every game mode has a fixed number (MODE_ in YJDEFS.INC) and its own
-; line in MODE_ITEMS.  Two players, the computer and saved games (the
-; shelf in YJSHELF.INC) can be played.  The endgame line is reserved: its
-; start routine is 0, so it is drawn dimmed with the tag "coming" and
-; choosing it only says so.  A new mode needs its start routine in its
-; line, nothing else here.  The sandbox is no mode of its own: it is
+; line in MODE_ITEMS: two players, the computer, saved games (the shelf in
+; YJSHELF.INC) and endgame challenges (the list in YJPZLIST.INC).  A line
+; whose start routine is 0 would be a reserved mode: drawn dimmed with the
+; tag "coming", and choosing it only says so.  A new mode needs its start
+; routine in its line, nothing else here.  The sandbox is no mode of its own: it is
 ; opened from the board (YJKEY.ASM).
     INCLUDE YJDEFS.INC
     INCLUDE YJGLYPH.INC
@@ -127,7 +127,7 @@ MAIN_ITEMS  DW 90,88,229,105,   T_CONTINUE,T_ESC,ACT_RESUME,IT_GAME
 MODE_ITEMS  DW 90,52,229,69,    T_TWO,0,START_TWO,0         ; MODE_TWO
             DW 90,74,229,91,    T_AI,0,ACT_AI,0             ; MODE_AI
             DW 90,96,229,113,   T_REPLAY,0,OPEN_BOOK,0         ; MODE_REPLAY
-            DW 90,118,229,135,  T_PUZZLE,T_SOON,0,0         ; MODE_PUZZLE
+            DW 90,118,229,135,  T_PUZZLE,0,OPEN_PUZZLES,0   ; MODE_PUZZLE
             DW 90,140,229,157,  T_BACK,T_ESC,ACT_MAIN,0
 HELP_ITEMS  DW 112,176,207,193, T_BACK,T_ESC,ACT_MAIN,0
 AI_ITEMS    DW 82,49,145,70,    T_BEGINNER+1,0,AI_PICK,0
@@ -146,6 +146,7 @@ LISTS       DW MAIN_ITEMS,4,DRAW_MAIN_BG,ACT_RESUME
             DW AI_ITEMS,7,DRAW_AI_BG,ACT_TO_MODES
             DW BOOK_ITEMS,4,BOOK_BG,BOOK_BACK
             DW SLOT_ITEMS,4,SLOT_BG,OPEN_BOOK
+            DW PZ_ITEMS,PZ_LINES+1,DRAW_PZ_BG,ACT_PZ_BACK
 
 ; Help page text: x, y, colour, string; 0 ends.
 HELP_TEXT   DW 28,36,C_RTEXT,T_KEYBOARD,    184,36,C_RTEXT,T_MOUSE
@@ -1127,6 +1128,8 @@ FG_MODE:
     CALL APPEND
     CMP SANDBOX,0
     JNE FG_MOVES
+    CMP GAME_MODE,MODE_PUZZLE
+    JE FG_PUZZLE
     CMP GAME_MODE,MODE_AI
     JNE FG_MOVES
     MOV BL,AI_LEVEL                 ; and the computer's level
@@ -1134,6 +1137,17 @@ FG_MODE:
     SHL BX,1
     MOV SI,T_LEVEL[BX]
     CALL APPEND
+    JMP SHORT FG_MOVES
+FG_PUZZLE:
+    MOV BYTE PTR [DI],' '           ; an endgame: and its level
+    MOV BYTE PTR [DI+1],GLYPH_TAG+G_DI
+    ADD DI,2
+    MOV AL,PZ_LEVEL
+    XOR AH,AH
+    CALL APPEND_NUM
+    MOV BYTE PTR [DI],GLYPH_TAG+G_GUAN
+    MOV BYTE PTR [DI+1],0
+    INC DI
 FG_MOVES:
     MOV SI,OFFSET T_MOVED           ; moves played,
     MOV AX,PLY
@@ -1235,5 +1249,6 @@ AN_DIGIT:
 APPEND_NUM ENDP
 
     INCLUDE YJSHELF.INC
+    INCLUDE YJPZLIST.INC
 RESSEG ENDS
     END

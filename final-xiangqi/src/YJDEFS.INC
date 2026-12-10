@@ -46,8 +46,10 @@ K_S         EQU 1FH
 K_D         EQU 20H
 SCR_BOOK    EQU 5
 SCR_SLOT    EQU 6
+SCR_PUZZLE  EQU 7                   ; list of endgame challenges
 SLOT_BYTES  EQU 2+2*MAX_PLY
 BOOK_BYTES  EQU 3*SLOT_BYTES
+RECORD_BYTES EQU BOOK_BYTES+2          ; saved on disk: the slots, then PZ_DONE
 K_U         EQU 16H
 K_N         EQU 31H
 K_M         EQU 32H
@@ -75,14 +77,12 @@ SCR_MODES   EQU 2                   ; list of game modes
 SCR_HELP    EQU 3                   ; keys and mouse buttons
 SCR_AI      EQU 4                   ; level and side against the computer
 
-; Game modes, one line each in the mode list.  Two players and the
-; computer can be played; the numbers and menu lines of the others are
-; reserved.  The sandbox is not a mode: it is entered from the board of
-; any mode.
+; Game modes, one line each in the mode list; all four can be played.
+; The sandbox is not a mode: it is entered from the board of any mode.
 MODE_TWO    EQU 0                   ; two players at one keyboard
 MODE_AI     EQU 1                   ; against the computer (YJAI.ASM)
-MODE_REPLAY EQU 2                   ; replay a saved game
-MODE_PUZZLE EQU 3                   ; endgame challenges
+MODE_REPLAY EQU 2                   ; replay a saved game (YJBOOK.INC)
+MODE_PUZZLE EQU 3                   ; endgame challenges (YJPUZ.INC)
 MODE_COUNT  EQU 4
 
 ; Palette entries (the colours themselves are in PALETTE, YJDRAW.ASM)
@@ -111,6 +111,8 @@ C_SOON      EQU 22                  ; tag of a reserved mode
 C_OFF       EQU 23                  ; label of an item that cannot be used now
 C_TRY       EQU 24                  ; sandbox title and trial move count
 
-; Text strings: 01H-7FH = ASCII drawn with the 8x16 ROM font,
-; GLYPH_TAG + n = glyph n of YJFONT, 00H = end of string.
+; Text strings: 01H-7EH = ASCII drawn with the 8x16 ROM font,
+; GLYPH_TAG + n = glyph n of YJFONT (n < 128),
+; GLYPH_X, n = glyph n for n = 128-255, 00H = end of string.
 GLYPH_TAG   EQU 80H
+GLYPH_X     EQU 7FH

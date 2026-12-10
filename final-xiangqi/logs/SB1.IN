@@ -7,7 +7,7 @@ mov ax,[0026]
 push cs
 pop ds
 push ax
-mov ax,1C8F
+mov ax,1CCF
 push ax
 mov bp,sp
 mov ax,cx
@@ -244,12 +244,12 @@ r cx
 019C
 g=100
 d es:10 l 86
-d es:4210 l E0
-d es:43D0 l 5
+d es:45E0 l E0
+d es:47A0 l 5
 d 40:49 l 1
-d es:2F00 l 4
-d es:3450 l 8
-d es:51E0 l 3
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
 r cx
 0158
 g=100
@@ -257,10 +257,10 @@ r cx
 01D8
 g=100
 d es:10 l 86
-d es:4210 l E0
-d es:43D0 l 5
+d es:45E0 l E0
+d es:47A0 l 5
 d 40:49 l 1
-d es:2F00 l 4
-d es:3450 l 8
-d es:51E0 l 3
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
 q

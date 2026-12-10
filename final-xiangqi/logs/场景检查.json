@@ -85,18 +85,25 @@
   }
  },
  {
-  "step": "reserved_puzzle_selected",
+  "step": "puzzle_selected",
   "checks": {
    "list_sel": true,
    "menu_msg": true
   }
  },
  {
-  "step": "reserved_puzzle_says_coming",
+  "step": "puzzle_list",
   "checks": {
    "screen": true,
    "list_sel": true,
-   "menu_msg": true,
+   "game_on": true
+  }
+ },
+ {
+  "step": "puzzle_list_esc",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
    "game_on": true
   }
  },
@@ -699,6 +706,14 @@
   }
  },
  {
+  "step": "mouse_puzzle_list",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "game_on": true
+  }
+ },
+ {
   "step": "mode_right_button_back",
   "checks": {
    "screen": true,
@@ -1118,6 +1133,97 @@
  },
  {
   "step": "advanced_opening",
+  "checks": {
+   "ply": true,
+   "state": true
+  }
+ },
+ {
+  "step": "list",
+  "checks": {
+   "screen": true,
+   "list_sel": true,
+   "game_on": true
+  }
+ },
+ {
+  "step": "level1",
+  "checks": {
+   "screen": true,
+   "game_mode": true,
+   "ply": true,
+   "fen": true,
+   "ai_level": true,
+   "ai_side": true
+  }
+ },
+ {
+  "step": "level1_mated",
+  "checks": {
+   "ply": true,
+   "state": true
+  }
+ },
+ {
+  "step": "retry",
+  "checks": {
+   "ply": true,
+   "fen": true,
+   "state": true
+  }
+ },
+ {
+  "step": "failed_computer_stops",
+  "checks": {
+   "ply": true,
+   "state": true
+  }
+ },
+ {
+  "step": "failed_no_input",
+  "checks": {
+   "ply": true,
+   "sel": true
+  }
+ },
+ {
+  "step": "undo_after_failure",
+  "checks": {
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "passed_after_undo",
+  "checks": {
+   "ply": true,
+   "state": true
+  }
+ },
+ {
+  "step": "list_after_pass",
+  "checks": {
+   "screen": true,
+   "list_sel": true
+  }
+ },
+ {
+  "step": "level4",
+  "checks": {
+   "screen": true,
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "level4_answered",
+  "checks": {
+   "ply": true,
+   "fen": true
+  }
+ },
+ {
+  "step": "level4_mated",
   "checks": {
    "ply": true,
    "state": true

@@ -1,0 +1,1622 @@
+-a 100
+163C:0100 push cs
+163C:0101 pop es
+163C:0102 xor ax,ax
+163C:0104 mov ds,ax
+163C:0106 mov ax,[0026]
+163C:0109 push cs
+163C:010A pop ds
+163C:010B push ax
+163C:010C mov ax,1CCF
+163C:010F push ax
+163C:0110 mov bp,sp
+163C:0112 mov ax,cx
+163C:0114 call far [bp]
+163C:0117 mov es,[bp+2]
+163C:011A add sp,4
+163C:011D int 3
+163C:011E 
+-a 3A0
+163C:03A0 mov ax,2
+163C:03A3 int 33
+163C:03A5 int 3
+163C:03A6 
+-a 3E0
+163C:03E0 push ds
+163C:03E1 mov ax,40
+163C:03E4 mov ds,ax
+163C:03E6 mov cx,12
+163C:03E9 mov bx,[6c]
+163C:03ED cmp bx,[6c]
+163C:03F1 je 3ed
+163C:03F3 loop 3e9
+163C:03F5 pop ds
+163C:03F6 int 3
+163C:03F7 
+-r cx
+CX 0000  :0158
+-g=100
+Unexpected breakpoint interrupt
+AX=0158 BX=0000 CX=0158 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0158  :01D8
+-g=100
+Unexpected breakpoint interrupt
+AX=01D8 BX=0000 CX=01D8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-g=3A0
+Unexpected breakpoint interrupt
+AX=0002 BX=0000 CX=01D8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=03A6 NV UP EI NG NZ NA PO NC 
+163C:03A6 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 019C  :0150
+-g=100
+Unexpected breakpoint interrupt
+AX=0150 BX=0000 CX=0150 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0150  :01D0
+-g=100
+Unexpected breakpoint interrupt
+AX=01D0 BX=0000 CX=01D0 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D0  :0150
+-g=100
+Unexpected breakpoint interrupt
+AX=0150 BX=0000 CX=0150 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0150  :01D0
+-g=100
+Unexpected breakpoint interrupt
+AX=01D0 BX=0000 CX=01D0 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D0  :0150
+-g=100
+Unexpected breakpoint interrupt
+AX=0150 BX=0000 CX=0150 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0150  :01D0
+-g=100
+Unexpected breakpoint interrupt
+AX=01D0 BX=0000 CX=01D0 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D0  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 12 00-49 00 00 00 00 00 00 00 ........I.......
+0824:0020  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0040  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0050  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0090  00 00 00 00 0A 02      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 05 04 03 02 01 02-03 04 05 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 00 06 00 00 00 00-00 06 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 07 00 07 00-07 00 07 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4660  FF FF 0F 00 0F 00 0F 00-0F 00 0F FF FF FF FF FF ................
+0824:4670  FF FF 00 0E 00 00 00 00-00 0E 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 0D 0C 0B 0A 09 0A-0B 0C 0D FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  00 26 B6 00 00         -                        .&...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  07 00 00 01 00 00 02 00-                        ........
+-d es:55B0 l 3
+0824:55B0  00 08 09               -                        ...
+-r cx
+CX 019C  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 11 00-49 00 00 00 00 00 00 00 ........I.......
+0824:0020  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0040  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0050  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0090  00 00 00 00 00 00      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 03 01 00 02-03 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 00 00 00 00 06 0F-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 00 00 00 00-00 00 07 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 0F 00 00 00 00 04-00 00 00 FF FF FF FF FF ................
+0824:4660  FF FF 00 0D 00 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 05 0B 00-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 0A 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 0B 0A 09 00-00 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  00 25 B6 00 00         -                        .%...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 01 00 00 02 00-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-r cx
+CX 019C  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 019C  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 11 00-B5 00 00 96 94 93 92 A5 ................
+0824:0020  B5 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 ..ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 95 B5 B6 02 00 ................
+0824:0040  00 00 00 00 00 00 00 00-95 96 94 93 92 A5 B5 85 ................
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-87 A1 A5 9D 00 00 00 00 ................
+0824:0090  00 00 00 00 1F 02      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 03 01 00 02-03 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 00 00 00 00 06 0F-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 00 00 00 00-00 00 07 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 0F 00 00 00 00 04-00 00 00 FF FF FF FF FF ................
+0824:4660  FF FF 00 0D 00 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 00 0B 00-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 0A 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 0B 05 09 00-00 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  08 25 B6 01 00         -                        .%...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 01 00 00 02 00-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-r cx
+CX 019C  :0113
+-g=100
+Unexpected breakpoint interrupt
+AX=0113 BX=0000 CX=0113 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0113  :0193
+-g=100
+Unexpected breakpoint interrupt
+AX=0193 BX=0000 CX=0193 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 11 00-49 00 00 96 94 93 92 A5 ........I.......
+0824:0020  B5 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 ..ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0040  00 00 00 00 00 00 00 00-95 96 94 93 92 A5 B5 85 ................
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-00 A1 A5 9D 00 00 00 00 ................
+0824:0090  00 00 00 00 00 00      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 03 01 00 02-03 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 00 00 00 00 06 0F-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 00 00 00 00-00 00 07 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 0F 00 00 00 00 04-00 00 00 FF FF FF FF FF ................
+0824:4660  FF FF 00 0D 00 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 05 0B 00-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 0A 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 0B 0A 09 00-00 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  00 25 B6 00 00         -                        .%...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 01 00 00 02 00-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-r cx
+CX 0193  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 019C  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-g=3E0
+Unexpected breakpoint interrupt
+AX=0040 BX=90B3 CX=0000 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=03F7 NV UP EI NG NZ AC PE CY 
+163C:03F7 0000              ADD     [BX+SI],AL                       DS:90B3=00
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 12 00-62 00 00 62 94 93 92 A5 ........b..b....
+0824:0020  B5 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 ..ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 52 62 00 00 00 ...........Rb...
+0824:0040  00 00 00 00 00 00 00 00-52 62 94 93 92 A5 B5 85 ........Rb......
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-89 A4 A5 9C 00 00 00 00 ................
+0824:0090  00 00 00 00 00 00      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 03 01 00 02-03 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 00 00 00 00 06 0F-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 00 00 00 00 00 00-00 00 07 FF FF FF FF FF ................
+0824:4640  FF FF 07 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 0F 00 00 00 00 04-00 00 00 FF FF FF FF FF ................
+0824:4660  FF FF 00 0D 00 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 05 0B 00-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 0A 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 0B 0A 09 00-00 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  08 25 B6 01 00         -                        .%...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 01 00 00 02 00-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-n d:\tests\yj\PZFAIL.BIN
+-r bx
+BX 90B3  :0
+-r cx
+CX 0000  :FA00
+-w a000:0
+Writing FA00 bytes
+-r cx
+CX FA00  :014D
+-g=100
+Unexpected breakpoint interrupt
+AX=014D BX=0000 CX=014D DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014D  :01CD
+-g=100
+Unexpected breakpoint interrupt
+AX=01CD BX=0000 CX=01CD DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CD  :014D
+-g=100
+Unexpected breakpoint interrupt
+AX=014D BX=0000 CX=014D DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014D  :01CD
+-g=100
+Unexpected breakpoint interrupt
+AX=01CD BX=0000 CX=01CD DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CD  :014D
+-g=100
+Unexpected breakpoint interrupt
+AX=014D BX=0000 CX=014D DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014D  :01CD
+-g=100
+Unexpected breakpoint interrupt
+AX=01CD BX=0000 CX=01CD DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CD  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 12 00-95 00 00 62 94 93 92 A5 ...........b....
+0824:0020  B5 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 ..ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 52 62 00 00 00 ...........Rb...
+0824:0040  00 00 00 00 00 00 00 00-52 62 94 93 92 A5 B5 85 ........Rb......
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-89 A4 A5 9C 00 00 00 00 ................
+0824:0090  00 00 00 00 2C 02      -                        ....,.
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 03 01 00 02-03 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 00 00 00 00 06 0F-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 00 00 00 00 00 00-00 00 07 FF FF FF FF FF ................
+0824:4640  FF FF 07 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 0F 00 00 00 00 04-00 00 00 FF FF FF FF FF ................
+0824:4660  FF FF 00 0D 00 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 05 0B 00-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 0A 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 0B 0A 09 00-00 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  08 25 B6 01 00         -                        .%...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 01 00 00 02 00-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-r cx
+CX 019C  :0116
+-g=100
+Unexpected breakpoint interrupt
+AX=0116 BX=0000 CX=0116 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0116  :0196
+-g=100
+Unexpected breakpoint interrupt
+AX=0196 BX=0000 CX=0196 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 12 00-52 00 00 62 94 93 92 A5 ........R..b....
+0824:0020  B5 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 ..ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0040  00 00 00 00 00 00 00 00-52 62 94 93 92 A5 B5 85 ........Rb......
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-00 A4 A5 9C 00 00 00 00 ................
+0824:0090  00 00 00 00 0A 02      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 03 01 00 02-03 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 00 00 00 00 06 0F-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 00 00 00 00-00 00 07 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 0F 00 00 00 00 04-00 00 00 FF FF FF FF FF ................
+0824:4660  FF FF 00 0D 00 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 05 0B 00-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 0A 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 0B 0A 09 00-00 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  00 25 B6 00 00         -                        .%...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 01 00 00 02 00-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-r cx
+CX 0196  :014D
+-g=100
+Unexpected breakpoint interrupt
+AX=014D BX=0000 CX=014D DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014D  :01CD
+-g=100
+Unexpected breakpoint interrupt
+AX=01CD BX=0000 CX=01CD DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CD  :014D
+-g=100
+Unexpected breakpoint interrupt
+AX=014D BX=0000 CX=014D DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014D  :01CD
+-g=100
+Unexpected breakpoint interrupt
+AX=01CD BX=0000 CX=01CD DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CD  :014D
+-g=100
+Unexpected breakpoint interrupt
+AX=014D BX=0000 CX=014D DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014D  :01CD
+-g=100
+Unexpected breakpoint interrupt
+AX=01CD BX=0000 CX=01CD DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CD  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 019C  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 11 00-B5 00 00 96 94 93 92 A5 ................
+0824:0020  B5 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 ..ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 95 B5 B6 02 00 ................
+0824:0040  00 00 00 00 00 00 00 00-95 96 94 93 92 A5 B5 85 ................
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-87 A1 A5 9D 00 00 00 00 ................
+0824:0090  00 00 00 00 1F 02      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 03 01 00 02-03 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 00 00 00 00 06 0F-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 00 00 00 00-00 00 07 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 0F 00 00 00 00 04-00 00 00 FF FF FF FF FF ................
+0824:4660  FF FF 00 0D 00 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 00 0B 00-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 0A 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 0B 05 09 00-00 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  08 25 B6 01 00         -                        .%...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 01 00 00 02 00-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-r cx
+CX 019C  :0132
+-g=100
+Unexpected breakpoint interrupt
+AX=0132 BX=0000 CX=0132 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0132  :01B2
+-g=100
+Unexpected breakpoint interrupt
+AX=01B2 BX=0000 CX=01B2 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01B2  :0150
+-g=100
+Unexpected breakpoint interrupt
+AX=0150 BX=0000 CX=0150 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0150  :01D0
+-g=100
+Unexpected breakpoint interrupt
+AX=01D0 BX=0000 CX=01D0 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D0  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 019C  :0150
+-g=100
+Unexpected breakpoint interrupt
+AX=0150 BX=0000 CX=0150 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0150  :01D0
+-g=100
+Unexpected breakpoint interrupt
+AX=01D0 BX=0000 CX=01D0 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D0  :0150
+-g=100
+Unexpected breakpoint interrupt
+AX=0150 BX=0000 CX=0150 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0150  :01D0
+-g=100
+Unexpected breakpoint interrupt
+AX=01D0 BX=0000 CX=01D0 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D0  :0150
+-g=100
+Unexpected breakpoint interrupt
+AX=0150 BX=0000 CX=0150 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0150  :01D0
+-g=100
+Unexpected breakpoint interrupt
+AX=01D0 BX=0000 CX=01D0 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D0  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 11 00-B5 00 00 96 94 93 92 A5 ................
+0824:0020  B5 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 ..ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 95 B5 B6 02 00 ................
+0824:0040  00 00 00 00 00 00 00 00-95 96 94 93 92 A5 B5 85 ................
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-87 A1 A5 9D 00 00 00 00 ................
+0824:0090  00 00 00 00 00 00      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 03 01 00 02-03 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 00 00 00 00 06 0F-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 00 00 00 00-00 00 07 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 0F 00 00 00 00 04-00 00 00 FF FF FF FF FF ................
+0824:4660  FF FF 00 0D 00 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 00 0B 00-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 0A 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 0B 05 09 00-00 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  08 25 B6 01 00         -                        .%...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  07 01 03 02 00 00 02 CA-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-n d:\tests\yj\PZLIST.BIN
+-r bx
+BX 0000  :0
+-r cx
+CX 019C  :FA00
+-w a000:0
+Writing FA00 bytes
+-r cx
+CX FA00  :0150
+-g=100
+Unexpected breakpoint interrupt
+AX=0150 BX=0000 CX=0150 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0150  :01D0
+-g=100
+Unexpected breakpoint interrupt
+AX=01D0 BX=0000 CX=01D0 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D0  :0150
+-g=100
+Unexpected breakpoint interrupt
+AX=0150 BX=0000 CX=0150 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0150  :01D0
+-g=100
+Unexpected breakpoint interrupt
+AX=01D0 BX=0000 CX=01D0 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01D0  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 11 00-49 00 00 96 94 93 92 A5 ........I.......
+0824:0020  B5 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 ..ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0040  00 00 00 00 00 00 00 00-95 96 94 93 92 A5 B5 85 ................
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-00 A1 A5 9D 00 00 00 00 ................
+0824:0090  00 00 00 00 00 00      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 00 02 00 01-00 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 03 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 00 00 0B 00 04 00-0C 00 0F FF FF FF FF FF ................
+0824:4660  FF FF 00 00 00 00 0E 00-00 00 00 FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 0A 00 07-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 09 00 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 00 00 00 0A-06 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  00 27 A5 00 00         -                        .'...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 04 00 00 02 CA-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-r cx
+CX 019C  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 019C  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :014B
+-g=100
+Unexpected breakpoint interrupt
+AX=014B BX=0000 CX=014B DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 014B  :01CB
+-g=100
+Unexpected breakpoint interrupt
+AX=01CB BX=0000 CX=01CB DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01CB  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=0000 CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=0000 CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=0000 CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=0000 CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-g=3E0
+Unexpected breakpoint interrupt
+AX=0040 BX=90CA CX=0000 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=03F7 NV UP EI NG NZ AC PE CY 
+163C:03F7 0000              ADD     [BX+SI],AL                       DS:90CA=00
+-g=3E0
+Unexpected breakpoint interrupt
+AX=0040 BX=90DC CX=0000 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=03F7 NV UP EI NG NZ AC PE CY 
+163C:03F7 0000              ADD     [BX+SI],AL                       DS:90DC=00
+-g=3E0
+Unexpected breakpoint interrupt
+AX=0040 BX=90EE CX=0000 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=03F7 NV UP EI NG NZ AC PE CY 
+163C:03F7 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 12 00-84 00 00 55 57 88 68 84 ...........UW.h.
+0824:0020  64 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 d.ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 A5 A6 00 00 00 ................
+0824:0040  00 00 00 00 00 00 00 00-A5 76 84 A6 68 84 64 A5 .........v..h.d.
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-81 34 A7 35 00 00 00 00 .........4.5....
+0824:0090  00 00 00 00 00 00      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 00 02 00 01-00 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 03 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 00 00 0B 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4660  FF FF 00 00 04 00 0E 00-00 00 00 FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 0A 00 07-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 09 00-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 00 00 00 0A-06 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  00 27 A6 02 00         -                        .'...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 04 00 00 02 CA-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-r cx
+CX 0000  :014D
+-g=100
+Unexpected breakpoint interrupt
+AX=014D BX=90EE CX=014D DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 014D  :01CD
+-g=100
+Unexpected breakpoint interrupt
+AX=01CD BX=90EE CX=01CD DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 01CD  :014D
+-g=100
+Unexpected breakpoint interrupt
+AX=014D BX=90EE CX=014D DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 014D  :01CD
+-g=100
+Unexpected breakpoint interrupt
+AX=01CD BX=90EE CX=01CD DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 01CD  :014D
+-g=100
+Unexpected breakpoint interrupt
+AX=014D BX=90EE CX=014D DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 014D  :01CD
+-g=100
+Unexpected breakpoint interrupt
+AX=01CD BX=90EE CX=01CD DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 01CD  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=90EE CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=90EE CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=90EE CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=90EE CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 019C  :0148
+-g=100
+Unexpected breakpoint interrupt
+AX=0148 BX=90EE CX=0148 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 0148  :01C8
+-g=100
+Unexpected breakpoint interrupt
+AX=01C8 BX=90EE CX=01C8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 01C8  :011C
+-g=100
+Unexpected breakpoint interrupt
+AX=011C BX=90EE CX=011C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-r cx
+CX 011C  :019C
+-g=100
+Unexpected breakpoint interrupt
+AX=019C BX=90EE CX=019C DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:90EE=00
+-d es:10 l 86
+0824:0010  01 00 00 00 00 12 12 00-A7 00 00 A7 98 96 68 84 ..............h.
+0824:0020  64 85 75 65 55 45 35 00-00 00 00 00 00 00 00 00 d.ueUE5.........
+0824:0030  00 00 00 00 00 00 00 00-00 00 00 97 A7 A6 02 00 ................
+0824:0040  00 00 00 00 00 00 00 00-97 A7 98 96 A5 A6 64 A5 ..............d.
+0824:0050  75 65 55 45 35 B6 00 00-00 00 00 00 00 00 00 00 ueUE5...........
+0824:0060  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0070  00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 ................
+0824:0080  00 00 00 00 00 00 00 00-89 9F A5 9C 00 00 00 00 ................
+0824:0090  00 00 00 00 1F 02      -                        ......
+-d es:45E0 l E0
+0824:45E0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:45F0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:4600  FF FF 00 00 00 02 00 01-00 00 00 FF FF FF FF FF ................
+0824:4610  FF FF 00 00 00 00 02 00-00 00 00 FF FF FF FF FF ................
+0824:4620  FF FF 03 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4630  FF FF 07 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4640  FF FF 00 00 00 00 00 00-00 00 00 FF FF FF FF FF ................
+0824:4650  FF FF 00 00 0B 00 00 00-0C 00 0F FF FF FF FF FF ................
+0824:4660  FF FF 00 00 04 00 0E 00-00 00 00 FF FF FF FF FF ................
+0824:4670  FF FF 00 00 00 0A 00 00-00 00 00 FF FF FF FF FF ................
+0824:4680  FF FF 00 00 00 00 09 07-00 00 00 FF FF FF FF FF ................
+0824:4690  FF FF 00 00 00 00 00 0A-06 00 00 FF FF FF FF FF ................
+0824:46A0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+0824:46B0  FF FF FF FF FF FF FF FF-FF FF FF FF FF FF FF FF ................
+-d es:47A0 l 5
+0824:47A0  08 27 A6 03 00         -                        .'...
+-d 40:49 l 1
+0040:0040                         -   13                            .
+-d es:3140 l 4
+0824:3140  01 01 01 00            -                        ....
+-d es:3690 l 8
+0824:3690  00 01 03 04 00 00 02 CA-                        ........
+-d es:55B0 l 3
+0824:55B0  02 08 09               -                        ...
+-n d:\tests\yj\PZWON.BIN
+-r bx
+BX 90EE  :0
+-r cx
+CX 019C  :FA00
+-w a000:0
+Writing FA00 bytes
+-r cx
+CX FA00  :0158
+-g=100
+Unexpected breakpoint interrupt
+AX=0158 BX=0000 CX=0158 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-r cx
+CX 0158  :01D8
+-g=100
+Unexpected breakpoint interrupt
+AX=01D8 BX=0000 CX=01D8 DX=0000 SP=FFFE BP=FFFA SI=0000 DI=0000 
+DS=163C ES=0824 SS=163C CS=163C IP=011E NV UP EI NG NZ NA PO NC 
+163C:011E 0000              ADD     [BX+SI],AL                       DS:0000=CD
+-q

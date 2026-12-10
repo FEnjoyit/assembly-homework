@@ -26,6 +26,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / 'tests'))
 import xqref  # noqa: E402
 import xqai  # noqa: E402
+import xqpuzzle  # noqa: E402
 
 MODULES = ('YJMAIN', 'YJKEY', 'YJMOUSE', 'YJMENU', 'YJRULE', 'YJAI', 'YJDRAW', 'YJFONT')
 SHOW = subprocess.SW_HIDE                   # DOSBox-X window state for test runs
@@ -52,7 +53,23 @@ class Dos:
 
     def run(self, tag, lines, timeout=120, fast=False):
         """Run DOS batch `lines` in DOSBox-X; return True when it reached the end.
-        Each line is followed by a step number in <tag>.TRC, to locate a hang."""
+        The tests install YIJIAN in d:\\work, where the launcher installs it too, and
+        an installation reads and writes saved games (YIJIAN0.YJR, YIJIAN1.YJR)
+        there.  So every run starts without them, and afterwards the files the run
+        wrote are removed and the player's own files are put back."""
+        kept = {f.name: f.read_bytes() for f in self.work.glob('YIJIAN?.YJR')}
+        for f in self.work.glob('YIJIAN?.YJR'):
+            f.unlink()
+        try:
+            return self._run(tag, lines, timeout, fast)
+        finally:
+            for f in self.work.glob('YIJIAN?.YJR'):
+                f.unlink()
+            for name, data in kept.items():
+                (self.work / name).write_bytes(data)
+
+    def _run(self, tag, lines, timeout, fast):
+        """Each line is followed by a step number in <tag>.TRC, to locate a hang."""
         marker = self.scratch / (tag + '.OK')
         marker.unlink(missing_ok=True)
         trace = 'd:\\tests\\yj\\%s.TRC' % tag
@@ -455,6 +472,8 @@ def ai(dos, logs):
         'G %d %d %d 140 %s\n' % (*pair, xqref.START_FEN) for pair in matches))
     checks['advanced.matches_finished'] = dos.run(
         'DEEP', [r'YJPERFT < d:\tests\yj\DEEP.IN > d:\tests\yj\DEEP.OUT'], fast=True, timeout=240)
+    shutil.copyfile(dos.scratch / 'DEEP.IN', logs / 'DEEP.IN')     # the samples come from here
+    shutil.copyfile(dos.scratch / 'DEEP.OUT', logs / 'DEEP.OUT')   # (tests/make_samples.py)
     stream = iter(dos.out('DEEP.OUT').splitlines())
     for red, black, seed in matches:
         board, side = xqref.parse_fen(xqref.START_FEN)
@@ -491,11 +510,33 @@ def ai(dos, logs):
         print('game %s (Red) vs %s (Black): %d plies, %s, winner %s' % (g['red'], g['black'], g['plies'],
                                                                      g['result'], g['winner']))
     matches = level_matches(dos, checks)
+    puzzles = endgame_proofs(checks)
     (logs / '人机对照.json').write_text(json.dumps({'positions': rows, 'advanced': advanced, 'games': game_rows, 'timing': summary,
                                                   'repeat': again, 'seeds': [' '.join(p) for p in seeded],
-                                                  'matches': matches},
+                                                  'matches': matches, 'endgames': puzzles},
                                                  ensure_ascii=False, indent=1), encoding='utf-8')
     return checks
+
+
+def endgame_proofs(checks):
+    """Every endgame level: a forced win in exactly its limit (no quicker one),
+    with the stored solution among the winning first moves; the menu has one
+    line per level and src/YJPUZZLE.INC is what tests/xqpuzzle.py writes."""
+    rows = []
+    for i, (fen, n, sol, game) in enumerate(xqpuzzle.LEVELS, 1):
+        ok, why, first = xqpuzzle.check_level(fen, n)
+        names = sorted(xqref.iccs(m) for m in first)
+        checks['endgame.level%d.proven' % i] = ok and sol in names
+        rows.append({'level': i, 'fen': fen, 'red_moves': n, 'solution': sol, 'winning_first_moves': names,
+                     'game': game, 'problem': why})
+    lines = re.search(r'^PZ_LINES\s+EQU\s+(\d+)', (HERE / 'src/YJPZLIST.INC').read_text(encoding='ascii'), re.M)
+    checks['endgame.menu_lines_match'] = lines is not None and int(lines.group(1)) == len(xqpuzzle.LEVELS)
+    inc = HERE / 'src/YJPUZZLE.INC'
+    before = inc.read_bytes()
+    xqpuzzle.write_include()
+    checks['endgame.include_up_to_date'] = inc.read_bytes() == before
+    inc.write_bytes(before)
+    return rows
 
 
 def level_matches(dos, checks):
@@ -783,6 +824,14 @@ def scenario_checks(syms, script, out_text, checks, rows, prefix):
         rows.append(row)
 
 
+def leaves_no_reply(board, move):
+    """True when Red's `move` leaves Black without a legal move."""
+    cap = xqref.make(board, move)
+    done = not xqref.legal_moves(board, 'b')
+    xqref.unmake(board, move, cap)
+    return done
+
+
 def same_outside_clocks(a, b):
     """Two mode 13H screens are equal apart from the two clock fields."""
     clock_rows = set(range(24, 40)) | set(range(42, 58))   # BLACK_Y, RED_Y in YJDRAW.ASM
@@ -1033,11 +1082,12 @@ def tsr(dos, logs, images):
     api.keys('down', 'enter')
     api.snap('record_list', {'screen': 5, 'list_sel': 1})
     api.key('esc')
-    for n, name in ((4, 'puzzle'),):
-        api.key('down')
-        api.snap('reserved_%s_selected' % name, {'list_sel': n, 'menu_msg': 0})
-        api.key('enter')
-        api.snap('reserved_%s_says_coming' % name, {'screen': 2, 'list_sel': n, 'menu_msg': 2, 'game_on': 0})
+    api.key('down')
+    api.snap('puzzle_selected', {'list_sel': 4, 'menu_msg': 0})
+    api.key('enter')                        # 残局闯关: the list of levels
+    api.snap('puzzle_list', {'screen': 7, 'list_sel': 1, 'game_on': 0})
+    api.key('esc')
+    api.snap('puzzle_list_esc', {'screen': 2, 'list_sel': 4, 'game_on': 0})
     api.key('down')
     api.key('enter')                        # 返回
     api.snap('mode_list_back', {'screen': 1, 'list_sel': 2})
@@ -1335,8 +1385,11 @@ def tsr(dos, logs, images):
     ms.snap('computer_right_button_back', {'screen': 2, 'list_sel': 2})
     ms.click(160, 104)
     ms.snap('mouse_record_list', {'screen': 5, 'list_sel': 1, 'game_on': 0})
-    ms.mouse(8, 160, 104)
-    ms.mouse(8, 160, 104)
+    ms.mouse(8, 160, 104)                   # back to the mode list
+    ms.click(160, 126)
+    ms.snap('mouse_puzzle_list', {'screen': 7, 'list_sel': 1, 'game_on': 0})
+    ms.mouse(8, 160, 126)                   # back to the mode list
+    ms.mouse(8, 160, 126)                   # and to the main menu
     ms.snap('mode_right_button_back', {'screen': 1, 'list_sel': 2})
     ms.click(160, 118)
     ms.click(160, 60)
@@ -1629,6 +1682,74 @@ def tsr(dos, logs, images):
     checks['status_reports_computer_level_and_side'] = re.search(
         r'^Mode\s*: against the computer, advanced, computer plays Red\s*$', stai, re.M) is not None
 
+    # ---------- run 9: endgame challenges.  From the menu: level 1 solved
+    # with the stored mate; R retries it, a wrong move fails it (the
+    # computer stops, no more input), undo and the mate pass it.  Level 4,
+    # a mate in two: the computer (advanced) answers, the second move mates.
+    # /S reports the level and the levels passed ----------
+    levels = xqpuzzle.LEVELS
+    pz = ApiScript(syms)
+    pz.stub(0x3A0, 'mov ax,2', 'int 33')
+    pz.wait_stub()
+    pz.key('f12')
+    pz.lines.append('g=3A0')
+    pz.keys('enter', 'down', 'down', 'down', 'enter')     # 新的对局, 残局闯关
+    pz.snap('list', {'screen': 7, 'list_sel': 1, 'game_on': 0})
+    pz.key('enter')                                     # 第1关
+    pz.snap('level1', {'screen': 0, 'game_mode': 3, 'ply': 0, 'fen': levels[0][0], 'ai_level': 2, 'ai_side': 8})
+    pz.move(levels[0][2])
+    pz.snap('level1_mated', {'ply': 1, 'state': 2})
+    pz.key('r')
+    pz.cursor = sq('h2')
+    pz.snap('retry', {'ply': 0, 'fen': levels[0][0], 'state': 0})
+    pz.move('a3a4')                                     # not the mate: the one move is used up
+    pz.wait()
+    pz.snap('failed_computer_stops', {'ply': 1, 'state': 0})
+    pz.save('PZFAIL.BIN')
+    pz.goto('d7')
+    pz.key('enter')
+    pz.snap('failed_no_input', {'ply': 1, 'sel': 0})
+    pz.key('u')
+    pz.cursor = sq('a3')
+    pz.snap('undo_after_failure', {'ply': 0, 'fen': levels[0][0]})
+    pz.move(levels[0][2])
+    pz.snap('passed_after_undo', {'ply': 1, 'state': 2})
+    pz.keys('m', 'down', 'enter', 'down', 'down', 'down', 'enter')
+    pz.snap('list_after_pass', {'screen': 7, 'list_sel': 2})
+    pz.save('PZLIST.BIN')
+    pz.keys('down', 'down', 'enter')                   # 第4关
+    pz.cursor = sq('h2')
+    pz.snap('level4', {'screen': 0, 'ply': 0, 'fen': levels[3][0]})
+    b4, _ = xqref.parse_fen(levels[3][0])
+    xqref.make(b4, parse_move(levels[3][2]))
+    replies = xqref.legal_moves(b4, 'b')               # forced: one legal reply
+    pz.move(levels[3][2])
+    pz.wait()
+    pz.wait()
+    pz.wait()
+    checks['endgame.level4_reply_is_forced'] = len(replies) == 1
+    xqref.make(b4, replies[0])
+    mate = [m for m in xqref.legal_moves(b4, 'r') if leaves_no_reply(b4, m)][0]
+    pz.snap('level4_answered', {'ply': 2, 'fen': xqref.to_fen(b4, 'r')})
+    pz.move(xqref.iccs(mate))
+    pz.snap('level4_mated', {'ply': 3, 'state': 2})
+    pz.save('PZWON.BIN')
+    pz.key('f12')
+    pz.lines.append('q')
+    dos_text(sc / 'PUZ.IN', '\n'.join(pz.lines) + '\n')
+    for name in ('PUZ.OUT', 'STATPZ.OUT'):
+        (sc / name).unlink(missing_ok=True)
+    run9 = ['cls', 'YIJIAN > nul', 'if errorlevel 1 goto fail',
+            'debug < %sPUZ.IN > %sPUZ.OUT' % (y, y),
+            'YIJIAN /S > %sSTATPZ.OUT' % y,
+            'YIJIAN /U > nul', 'if errorlevel 1 goto fail']
+    checks['run9_finished'] = dos.run_retry('T9', run9, timeout=240)
+    pzout = read(sc / 'PUZ.OUT') if (sc / 'PUZ.OUT').exists() else ''
+    scenario_checks(syms, pz, pzout, checks, scenario_rows, 'endgame')
+    stpz = read(sc / 'STATPZ.OUT') if (sc / 'STATPZ.OUT').exists() else ''
+    checks['status_reports_endgame_level'] = re.search(r'^Mode\s*: endgame challenge, level 4\s*$', stpz, re.M) is not None
+    checks['status_reports_levels_passed'] = re.search(r'^Endgames\s*: passed 1 4\s*$', stpz, re.M) is not None
+
     # ---------- run 8: saved games (tests/replay_io.py), in a directory of
     # their own: save a game in a slot, YIJIAN /W writes it to disk, a new
     # installation reads it back, replay by hand and automatically, the
@@ -1646,7 +1767,8 @@ def tsr(dos, logs, images):
         dos.extra = saved_extra
 
     (logs / '场景检查.json').write_text(json.dumps(scenario_rows, ensure_ascii=False, indent=1), encoding='utf-8')
-    for name in ('API.IN', 'API.OUT', 'MOUSE.IN', 'MOUSE.OUT', 'STAT2.OUT', 'STAT3.OUT', 'STAT5.OUT', 'UN2.OUT',
+    for name in ('PUZ.IN', 'PUZ.OUT', 'STATPZ.OUT',
+                 'API.IN', 'API.OUT', 'MOUSE.IN', 'MOUSE.OUT', 'STAT2.OUT', 'STAT3.OUT', 'STAT5.OUT', 'UN2.OUT',
                  'MEM0.OUT', 'MEM1.OUT', 'MEM2.OUT', 'HELP.OUT', 'STATP.OUT', 'SB1.IN', 'SB1.OUT', 'SB2.IN',
                  'SB2.OUT', 'STATSB.OUT', 'COMP.IN', 'COMP.OUT', 'STATAI.OUT'):
         shutil.copyfile(sc / name, logs / name)
@@ -1679,7 +1801,9 @@ def render_images(sc, images):
                       ('MENUG.BIN', '11_对局中打开菜单.png'), ('SANDBOX.BIN', '12_推演沙盘.png'),
                       ('AILIST.BIN', '14_人机对弈.png'), ('AITHINK.BIN', '15_电脑思考.png'),
                       ('AIGAME.BIN', '16_电脑应着.png'), ('LONG.BIN', '17_长将判负.png'),
-                      ('SHELF.BIN', '18_棋谱架.png'), ('REPLAY.BIN', '19_棋谱复盘.png')):
+                      ('SHELF.BIN', '18_棋谱架.png'), ('REPLAY.BIN', '19_棋谱复盘.png'),
+                      ('PZLIST.BIN', '20_残局闯关.png'), ('PZFAIL.BIN', '21_闯关失败.png'),
+                      ('PZWON.BIN', '22_闯关成功.png')):
         data = (sc / name).read_bytes()
         img = Image.frombytes('P', (320, 200), data)
         img.putpalette(sand_rgb if name == 'SANDBOX.BIN' else rgb)

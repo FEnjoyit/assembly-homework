@@ -48,6 +48,9 @@ GLYPHS = [
     ('G_CHANG', '长'), ('G_FU_L', '负'),
     ('G_BAO', '保'), ('G_CUN', '存'), ('G_SHAN_D', '删'), ('G_CHU_D', '除'),
     ('G_ZI_D', '自'), ('G_KONG', '空'),
+    # endgame challenges (残局闯关).  Glyphs from 128 on are written GLYPH_X, n.
+    ('G_DI', '第'), ('G_CHENG', '成'), ('G_GONG', '功'), ('G_SHI_L', '失'),
+    ('G_BAI', '败'), ('G_TONG', '通'), ('G_GUO_P', '过'),
 ]
 
 

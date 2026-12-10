@@ -1,0 +1,623 @@
+a 100
+push cs
+pop es
+xor ax,ax
+mov ds,ax
+mov ax,[0026]
+push cs
+pop ds
+push ax
+mov ax,1CCF
+push ax
+mov bp,sp
+mov ax,cx
+call far [bp]
+mov es,[bp+2]
+add sp,4
+int 3
+
+a 3A0
+mov ax,2
+int 33
+int 3
+
+a 3E0
+push ds
+mov ax,40
+mov ds,ax
+mov cx,12
+mov bx,[6c]
+cmp bx,[6c]
+je 3ed
+loop 3e9
+pop ds
+int 3
+
+r cx
+0158
+g=100
+r cx
+01D8
+g=100
+g=3A0
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+r cx
+0113
+g=100
+r cx
+0193
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+g=3E0
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+n d:\tests\yj\PZFAIL.BIN
+r bx
+0
+r cx
+FA00
+w a000:0
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+r cx
+0116
+g=100
+r cx
+0196
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+r cx
+0132
+g=100
+r cx
+01B2
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+n d:\tests\yj\PZLIST.BIN
+r bx
+0
+r cx
+FA00
+w a000:0
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+0150
+g=100
+r cx
+01D0
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+014B
+g=100
+r cx
+01CB
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+g=3E0
+g=3E0
+g=3E0
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+014D
+g=100
+r cx
+01CD
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+r cx
+0148
+g=100
+r cx
+01C8
+g=100
+r cx
+011C
+g=100
+r cx
+019C
+g=100
+d es:10 l 86
+d es:45E0 l E0
+d es:47A0 l 5
+d 40:49 l 1
+d es:3140 l 4
+d es:3690 l 8
+d es:55B0 l 3
+n d:\tests\yj\PZWON.BIN
+r bx
+0
+r cx
+FA00
+w a000:0
+r cx
+0158
+g=100
+r cx
+01D8
+g=100
+q

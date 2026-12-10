@@ -798,7 +798,7 @@
    "move": "b1b6",
    "score": 25,
    "nodes": 1711,
-   "ticks": 7
+   "ticks": 6
   },
   {
    "name": "game1_ply80",
@@ -806,7 +806,7 @@
    "move": "i2g1",
    "score": -9,
    "nodes": 4890,
-   "ticks": 19
+   "ticks": 20
   },
   {
    "name": "game2_ply12",
@@ -1317,7 +1317,7 @@
   "AI h0g2 7 57 0",
   "AI h0g2 7 57 0",
   "AI h0g2 0 1634 9",
-  "AI h0g2 0 1634 9"
+  "AI h0g2 0 1634 10"
  ],
  "seeds": [
   "AI h0g2 7 57 0",
@@ -1600,5 +1600,73 @@
     "winner": "advanced"
    }
   ]
- }
+ },
+ "endgames": [
+  {
+   "level": 1,
+   "fen": "2bak4/4a4/3Rb4/1r4n1p/p4N3/9/P7P/4Cp3/4A4/2BK1AB2 w",
+   "red_moves": 1,
+   "solution": "d7d9",
+   "winning_first_moves": [
+    "d7d9"
+   ],
+   "game": "CHEN De - HO Wing Kit, Hong Kong Individual Championship 1996",
+   "problem": ""
+  },
+  {
+   "level": 2,
+   "fen": "3k5/4P2N1/3Nb1c1b/8p/9/2B6/P7P/4B4/4A4/3AK4 w",
+   "red_moves": 1,
+   "solution": "d7b8",
+   "winning_first_moves": [
+    "d7b8"
+   ],
+   "game": "QUYANG Peng - WU ShiGen, Hong Kong Individual Championship 1996",
+   "problem": ""
+  },
+  {
+   "level": 3,
+   "fen": "5ab2/3k1C3/2N2R3/p7p/9/5n3/P7P/Bc1rC3B/4K4/5A3 w",
+   "red_moves": 1,
+   "solution": "e2e8",
+   "winning_first_moves": [
+    "e2e8"
+   ],
+   "game": "LIU Hong Shiou - GAO YiPing, World Xiangqi Championships 1997",
+   "problem": ""
+  },
+  {
+   "level": 4,
+   "fen": "5aC2/3k5/3a1P3/4c4/2b1N1n1p/9/P8/B8/4A4/3A1K3 w",
+   "red_moves": 2,
+   "solution": "e5c6",
+   "winning_first_moves": [
+    "e5c6"
+   ],
+   "game": "LIU DaHua - LIU YiCi, Chinese National Championship 1956",
+   "problem": ""
+  },
+  {
+   "level": 5,
+   "fen": "3ak1b2/3Pa2N1/4b4/p4R2p/4p4/6B2/2n2c2P/4B4/4A1n2/3K1A3 w",
+   "red_moves": 2,
+   "solution": "f6f9",
+   "winning_first_moves": [
+    "f6f9"
+   ],
+   "game": "YU AiQin - HUANG BingWei, Hong Kong Individual Championship 1996",
+   "problem": ""
+  },
+  {
+   "level": 6,
+   "fen": "3k1a3/2Pna4/3Nb4/p7p/3r2b2/4C4/2c1P2cP/7CB/4A4/2BAKR3 w",
+   "red_moves": 2,
+   "solution": "f0f9",
+   "winning_first_moves": [
+    "f0f9"
+   ],
+   "game": "WONG Chi Keung - LU BaoCheng, Hong Kong Individual Championship 1996",
+   "problem": ""
+  }
+ ]
 }

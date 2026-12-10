@@ -7,5 +7,6 @@ Moves      : 1
 State      : playing
 Last move  : h2e2
 Clocks     : Red 00:01  Black 00:00
+Endgames   : passed none
 Mouse      : INT 33H driver found, the board takes mouse clicks
 FEN        : rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C4/9/RNBAKABNR b
